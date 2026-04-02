@@ -375,25 +375,38 @@ export const en = {
   catch_notes: {
     title: "CatchNotes",
     badge: "MOBILE APP",
-    desc: "The most perfect record of the moment, the most secure personal cloud notepad",
-    download_btn: "Start Now",
-    tech_tagline: "Next-gen notes where Apple-style minimalism meets powerful synchronization.",
+    desc: "Archive every moment perfectly, the safest private cloud memo system.",
+    download_btn: "Get Started Now",
+    tech_tagline: "The next-gen note where Apple-style minimalism meets powerful sync.",
     sync_title: "Your Data, Your Drive",
-    sync_desc: "CatchNotes does not store user data on the company's server. It syncs and backs up directly to your own Google Drive personal space.",
-    feat_title: "Features for Perfect Productivity",
-    feat_subtitle: "Smart features that provide value beyond recording.",
-    feat_1: "Smart Rich Text",
-    feat_1_desc: "An intuitive editing environment where various formats, stickers, and voice memos blend together.",
-    feat_2: "Ultra-precise Moment Logging",
-    feat_2_desc: "Record thoughts instantly and support second-level timestamps and voice recognition.",
-    feat_3: "Smart Search & Organize",
-    feat_3_desc: "Instantly find the information you need among countless notes with powerful filtering and search functions.",
-    feat_4: "Integrated Life Manager",
-    feat_4_desc: "Todo and routine trackers integrated within your notes.",
-    feat_5: "Strict Security System",
-    feat_5_desc: "FaceID/Fingerprint biometric authentication and master key encryption.",
-    feat_6: "Google Drive Sync",
-    feat_6_desc: "Ensures data control by securely syncing to your own Google Drive.",
+    sync_desc: "CatchNotes does not store your data on company servers. It securely syncs and backups only to your personal Google Drive space.",
+    feat_title: "Productivity Reimagined",
+    feat_subtitle: "Value beyond features, 6 core systems of CatchNotes.",
+
+    // 1. Smart Multi-Note System
+    feat_1: "Smart Multi-Note System",
+    feat_1_desc: "Supports 4 modes (Memo, Diary, Board, Scrap) with rich text editor and voice-to-text.",
+
+    // 2. AI Productivity Assistant
+    feat_2: "AI Productivity Assistant",
+    feat_2_desc: "Maximize productivity with AI-driven Q&A based on your notes and smart writing tools.",
+
+    // 3. Perfect Cloud Sync
+    feat_3: "Perfect Cloud Sync",
+    feat_3_desc: "100% secure cross-device data merging and backup through Google Drive integration.",
+
+    // 4. Routine & Todo Management
+    feat_4: "Routine & Todo Manager",
+    feat_4_desc: "Visualize your growth with integrated todo lists, routine trackers, and precision reports.",
+
+    // 5. Ultimate Security & Privacy
+    feat_5: "Ultimate Privacy Guard",
+    feat_5_desc: "Perfectly protect your records with FaceID/Fingerprint login and Master Key system.",
+
+    // 6. Premium Customization
+    feat_6: "Premium Customization",
+    feat_6_desc: "Experience dozens of themes like Strawberry/Dark mode and dynamic Bloom Menu UI.",
+
     cta_title: "Experience CatchNotes now.",
     cta_desc: "The safest and smartest way to keep your thoughts.",
     cta_btn: "Download on App Store"

@@ -29,29 +29,24 @@ export const CatchNotesBento: React.FC = () => {
                   </p>
                </div>
 
-               {/* Abstract Mobile UI Mockup */}
-               <div className="relative w-full h-48 flex items-center justify-center">
-                  <div className="w-32 h-64 bg-[#121215] rounded-[32px] border-4 border-white/5 shadow-2xl relative overflow-hidden flex flex-col p-4 gap-3 transform rotate-[-5deg] group-hover:rotate-0 transition-transform duration-700">
-                     <div className="w-12 h-1 bg-white/10 rounded-full mx-auto mb-2" />
-                     <div className="h-4 w-full bg-white/5 rounded-md" />
-                     <div className="h-20 w-full bg-gradient-to-br from-[#FF6B4A]/20 to-[#AB47BC]/20 rounded-xl border border-white/5" />
-                     <div className="space-y-2">
-                        <div className="h-2 w-3/4 bg-white/10 rounded-full" />
-                        <div className="h-2 w-1/2 bg-white/10 rounded-full" />
+               {/* Real App Screenshot Showcase */}
+               <div className="relative w-full h-48 flex items-center justify-center mt-4">
+                  <div className="relative group/device">
+                     <div className="absolute -inset-1 bg-gradient-to-r from-[#FF6B4A] to-[#AB47BC] rounded-[2rem] blur opacity-20 group-hover/device:opacity-40 transition duration-1000"></div>
+                     <div className="relative bg-[#0A0A0C] rounded-[1.8rem] p-1.5 border border-white/10 shadow-2xl overflow-hidden transform rotate-[-3deg] group-hover/device:rotate-0 transition-all duration-700">
+                        <img 
+                           src="/img/catch_notes_mobile.png" 
+                           alt="CatchNotes Mobile" 
+                           className="w-24 h-auto rounded-[1.4rem] border border-white/5" 
+                        />
                      </div>
-                     <div className="mt-auto flex justify-between">
-                        <div className="w-6 h-6 rounded-lg bg-[#FF6B4A]/20" />
-                        <div className="w-6 h-6 rounded-lg bg-[#AB47BC]/20" />
-                     </div>
-                     {/* Scanning Line */}
-                     <div className="absolute inset-x-0 h-px bg-[#FF6B4A] animate-[scan-line_3s_linear_infinite] blur-[1px] opacity-30" />
                   </div>
                   
                   {/* Floating Elements */}
                   <div className="absolute top-0 right-10 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl animate-bounce-slow">
                      <Icon icon="solar:microphone-3-bold" className="text-[#FF6B4A]" width="20" />
                   </div>
-                  <div className="absolute bottom-10 left-0 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl animate-bounce-slow" style={{ animationDelay: '1s' }}>
+                  <div className="absolute bottom-4 left-4 p-3 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl animate-bounce-slow" style={{ animationDelay: '1s' }}>
                      <Icon icon="solar:sticker-smiley-bold" className="text-[#AB47BC]" width="20" />
                   </div>
                </div>

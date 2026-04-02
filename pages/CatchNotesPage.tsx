@@ -11,112 +11,158 @@ export const CatchNotesPage: React.FC = () => {
     return (
         <div className="w-full bg-[#0F0F12] text-white selection:bg-[#FF6B4A]/30 selection:text-white overflow-x-hidden font-outfit">
             
-            {/* 1. Hero Section - Premium Dark Mode */}
-            <section className="relative pt-32 pb-24 overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-gradient-to-b from-[#FF6B4A]/10 via-[#AB47BC]/5 to-transparent blur-[120px] pointer-events-none opacity-60"></div>
-                
-                <div className="max-w-7xl mx-auto px-6 relative z-10 flex flex-col items-center text-center">
-                    <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-xl mb-12 animate-fade-in">
-                        <span className="flex h-2 w-2 rounded-full bg-[#FF6B4A] animate-pulse"></span>
-                        <span className="text-xs font-black tracking-widest uppercase text-slate-400">Grand Launch v1.0</span>
-                    </div>
+            {/* 1. Hero Section - Premium Split Layout */}
+            <section className="relative pt-24 pb-12 overflow-hidden bg-[#0F0F12]">
+                <div className="absolute top-0 left-1/4 w-[800px] h-[400px] bg-[#FF6B4A]/10 blur-[150px] opacity-40"></div>
+                <div className="absolute bottom-0 right-1/4 w-[800px] h-[400px] bg-[#AB47BC]/10 blur-[150px] opacity-40"></div>
 
-                    <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-none mb-8 animate-fade-in-up">
-                        {t('catch_notes.title')}<br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] to-[#AB47BC] italic">
-                            The Private Cloud Note
-                        </span>
-                    </h1>
-
-                    <p className="text-xl md:text-2xl text-slate-400 font-medium max-w-2xl mb-12 animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-                        {t('catch_notes.desc')}
-                    </p>
-
-                    <div className="flex flex-col sm:flex-row gap-5 mb-24 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                        <Button size="lg" className="!bg-[#FF6B4A] !text-white px-12 py-5 text-xl font-black rounded-2xl shadow-2xl shadow-[#FF6B4A]/20 hover:scale-105 transition-transform border-none">
-                            {t('catch_notes.download_btn')}
-                        </Button>
-                        <Button size="lg" variant="outline" className="px-12 py-5 text-xl font-black rounded-2xl border-white/10 text-white hover:bg-white/5 backdrop-blur-md">
-                            Watch Demo
-                        </Button>
-                    </div>
-
-                    {/* Dashboard Preview - Bento Fragmented Style */}
-                    <div className="relative w-full max-w-5xl group animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            {/* Pro Editor Mockup */}
-                            <div className="md:col-span-2 h-[450px] relative rounded-[40px] border border-white/10 bg-white/5 backdrop-blur-2xl overflow-hidden p-8 shadow-2xl group/sub">
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF6B4A] opacity-5 rounded-full blur-[80px]"></div>
-                                <div className="relative z-10 flex flex-col h-full">
-                                    <div className="flex justify-between items-center mb-10">
-                                        <div className="px-5 py-2 rounded-2xl bg-white/5 border border-white/10 text-[10px] font-black uppercase text-slate-400 tracking-widest">Editor Logic</div>
-                                        <div className="flex gap-2">
-                                            <div className="w-2 h-2 rounded-full bg-red-500"></div>
-                                            <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
-                                            <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                                        </div>
+                <div className="max-w-7xl mx-auto px-6 relative z-10">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        
+                        {/* Left: App Showcase (Mobile Screenshot) */}
+                        <div className="order-2 lg:order-1 flex justify-center lg:justify-start animate-fade-in-up">
+                            <div className="relative group">
+                                <div className="absolute -inset-1 bg-gradient-to-r from-[#FF6B4A] to-[#AB47BC] rounded-[3rem] blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                                <div className="relative bg-[#0A0A0C] rounded-[2.8rem] p-2 border border-white/10 shadow-2xl overflow-hidden">
+                                    <img 
+                                        src="/img/catch_notes_mobile.png" 
+                                        alt="CatchNotes Mobile" 
+                                        className="w-72 md:w-80 h-auto rounded-[2.4rem] border border-white/5" 
+                                    />
+                                    {/* Floating Tag */}
+                                    <div className="absolute top-10 right-[-20px] bg-white text-black text-[10px] font-black px-4 py-2 rounded-full rotate-12 shadow-2xl">
+                                        v1.0 STABLE
                                     </div>
-                                    <div className="flex-1 space-y-6">
-                                        <div className="h-8 w-2/3 bg-white/10 rounded-full"></div>
-                                        <div className="h-4 w-full bg-white/5 rounded-full"></div>
-                                        <div className="h-4 w-5/6 bg-white/5 rounded-full"></div>
-                                        <div className="pt-8 grid grid-cols-4 gap-4">
-                                            {[...Array(8)].map((_, i) => (
-                                                <div key={i} className="aspect-square rounded-2xl bg-white/5 border border-white/5 flex items-center justify-center text-slate-500 group-hover/sub:text-[#FF6B4A] transition-colors">
-                                                    <Icon icon="solar:sticker-smile-square-bold" width="20" />
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="absolute bottom-0 right-0 w-1/2 h-1 bg-gradient-to-r from-transparent via-[#FF6B4A] to-transparent"></div>
-                            </div>
-
-                            {/* Mobile Tool Mockup */}
-                            <div className="h-[450px] relative rounded-[40px] border border-white/10 bg-[#121215] overflow-hidden p-8 flex flex-col justify-between group/tool">
-                                <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:15px_15px]" />
-                                <div className="relative z-10">
-                                    <Icon icon="solar:smartphone-2-bold" width="40" className="text-[#AB47BC] mb-6 group-hover/tool:scale-110 transition-transform" />
-                                    <h4 className="text-xl font-black mb-2 uppercase tracking-tighter italic">Mobile Pro</h4>
-                                    <p className="text-slate-500 text-xs font-bold leading-relaxed tracking-wider">Engineered for iOS & Android systems with high-speed indexing.</p>
-                                </div>
-                                <div className="relative z-10 w-full aspect-square rounded-full border-2 border-dashed border-[#AB47BC]/20 flex items-center justify-center">
-                                    <div className="w-24 h-24 rounded-3xl bg-[#AB47BC]/10 flex items-center justify-center text-[#AB47BC] shadow-3xl shadow-[#AB47BC]/20">
-                                        <Icon icon="solar:verified-check-bold" width="40" />
-                                    </div>
-                                    <div className="absolute inset-0 animate-spin-slow opacity-20 border-t-2 border-[#AB47BC] rounded-full"></div>
                                 </div>
                             </div>
                         </div>
+
+                        {/* Right: Content & Bento Highlights */}
+                        <div className="order-1 lg:order-2 space-y-10 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                            <div>
+                                <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-xl mb-6">
+                                    <Icon icon="solar:star-fall-bold" className="text-[#FF6B4A]" width="14" />
+                                    <span className="text-[10px] font-black tracking-widest uppercase text-slate-400">Mobile First Approach</span>
+                                </div>
+                                <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[1.05] mb-6">
+                                    {t('catch_notes.title')}<br />
+                                    <span className="text-3xl md:text-4xl text-slate-500 font-medium tracking-tight mt-2 block">
+                                        Private Cloud Memo
+                                    </span>
+                                </h1>
+                                <p className="text-lg text-slate-400 font-medium max-w-xl leading-relaxed">
+                                    {t('catch_notes.desc')}
+                                </p>
+                            </div>
+
+                            {/* Buttons */}
+                            <div className="flex flex-wrap gap-4">
+                                <Button className="!bg-[#FF6B4A] !text-white px-10 py-5 rounded-2xl font-black text-lg shadow-xl shadow-[#FF6B4A]/20 hover:scale-105 transition-all border-none">
+                                    {t('catch_notes.download_btn')}
+                                </Button>
+                                <Button variant="ghost" className="!text-white !bg-white/5 border border-white/10 px-10 py-5 rounded-2xl font-black text-lg hover:bg-white/10 backdrop-blur-md">
+                                    Watch Video
+                                </Button>
+                            </div>
+
+                            {/* Mini Bento Grid Highlights */}
+                            <div className="grid grid-cols-2 gap-4 pt-6">
+                                <div className="p-6 rounded-[2rem] bg-white/5 border border-white/5 hover:border-white/10 transition-colors group">
+                                    <Icon icon="solar:shield-keyhole-bold-duotone" className="text-[#AB47BC] mb-4" width="28" />
+                                    <h4 className="text-sm font-black text-white uppercase tracking-tight">Security First</h4>
+                                    <p className="text-[11px] text-slate-500 font-bold uppercase mt-1">FaceID Enabled</p>
+                                </div>
+                                <div className="p-6 rounded-[2rem] bg-white/5 border border-white/5 hover:border-white/10 transition-colors group">
+                                    <Icon icon="logos:google-drive" className="mb-4" width="28" />
+                                    <h4 className="text-sm font-black text-white uppercase tracking-tight">Drive Sync</h4>
+                                    <p className="text-[11px] text-slate-500 font-bold uppercase mt-1">Encrypted Tunnel</p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </section>
 
-            {/* 2. Feature Grid - 3x2 Grid */}
+            {/* 2. The 6 Core Ecosystems */}
             <section className="py-32 bg-[#0A0A0C]">
                 <div className="max-w-7xl mx-auto px-6">
-                    <div className="mb-20 text-center">
-                        <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-4">{t('catch_notes.feat_title')}</h2>
-                        <p className="text-slate-500 text-lg">{t('catch_notes.feat_subtitle')}</p>
+                    <div className="text-center mb-24">
+                        <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">{t('catch_notes.feat_title')}</h2>
+                        <p className="text-slate-500 text-lg font-medium">{t('catch_notes.feat_subtitle')}</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {[
-                            { id: 1, icon: "solar:pen-new-square-bold", title: t('catch_notes.feat_1'), desc: t('catch_notes.feat_1_desc'), color: "bg-[#FF6B4A]" },
-                            { id: 2, icon: "solar:stopwatch-bold", title: t('catch_notes.feat_2'), desc: t('catch_notes.feat_2_desc'), color: "bg-[#AB47BC]" },
-                            { id: 3, icon: "solar:magnifer-bold", title: t('catch_notes.feat_3'), desc: t('catch_notes.feat_3_desc'), color: "bg-blue-500" },
-                            { id: 4, icon: "solar:checklist-minimalistic-bold", title: t('catch_notes.feat_4'), desc: t('catch_notes.feat_4_desc'), color: "bg-emerald-500" },
-                            { id: 5, icon: "solar:shield-keyhole-bold", title: t('catch_notes.feat_5'), desc: t('catch_notes.feat_5_desc'), color: "bg-slate-700" },
-                            { id: 6, icon: "logos:google-drive", title: t('catch_notes.feat_6'), desc: t('catch_notes.feat_6_desc'), color: "bg-white/5", customIcon: true },
-                        ].map((feat) => (
-                            <div key={feat.id} className="group p-10 rounded-[3rem] bg-[#121215] border border-white/5 hover:border-white/15 transition-all duration-500 hover:-translate-y-2">
-                                <div className={`w-16 h-16 rounded-2xl ${feat.color} flex items-center justify-center mb-8 shadow-xl group-hover:scale-110 transition-transform`}>
-                                   {feat.customIcon ? <Icon icon={feat.icon} width="32" /> : <Icon icon={feat.icon} width="32" className="text-white" />}
-                                </div>
-                                <h3 className="text-2xl font-black mb-4 group-hover:text-[#FF6B4A] transition-colors">{feat.title}</h3>
-                                <p className="text-slate-500 font-medium leading-relaxed">{feat.desc}</p>
+                        {/* 1. Smart Note */}
+                        <div className="group rounded-[3rem] bg-[#121215] border border-white/5 p-10 hover:bg-[#16161a] transition-all hover:-translate-y-2">
+                            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500 mb-8 group-hover:scale-110 transition-transform">
+                                <Icon icon="solar:pen-new-square-bold" width="32" />
                             </div>
-                        ))}
+                            <h3 className="text-2xl font-black mb-4">{t('catch_notes.feat_1')}</h3>
+                            <p className="text-slate-500 font-medium leading-relaxed mb-6">{t('catch_notes.feat_1_desc')}</p>
+                            <div className="flex flex-wrap gap-2">
+                                {['Memo', 'Diary', 'Board', 'Scrap'].map(t => <span key={t} className="px-3 py-1 bg-white/5 rounded-lg text-[10px] font-black text-slate-400 uppercase">{t}</span>)}
+                            </div>
+                        </div>
+
+                        {/* 2. AI Assistant */}
+                        <div className="group rounded-[3rem] bg-[#121215] border border-white/5 p-10 hover:bg-[#16161a] transition-all hover:-translate-y-2">
+                            <div className="w-14 h-14 rounded-2xl bg-[#FF6B4A]/10 flex items-center justify-center text-[#FF6B4A] mb-8 group-hover:scale-110 transition-transform">
+                                <Icon icon="solar:magic-stick-3-bold" width="32" />
+                            </div>
+                            <h3 className="text-2xl font-black mb-4">{t('catch_notes.feat_2')}</h3>
+                            <p className="text-slate-500 font-medium leading-relaxed mb-6">{t('catch_notes.feat_2_desc')}</p>
+                            <div className="flex items-center gap-2 text-[#FF6B4A] text-xs font-black uppercase tracking-widest">
+                                <span className="flex h-2 w-2 rounded-full bg-[#FF6B4A] animate-pulse"></span>
+                                AI Core Active
+                            </div>
+                        </div>
+
+                        {/* 3. Global Sync */}
+                        <div className="group rounded-[3rem] bg-[#121215] border border-white/5 p-10 hover:bg-[#16161a] transition-all hover:-translate-y-2">
+                            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 mb-8 group-hover:scale-110 transition-transform">
+                                <Icon icon="logos:google-drive" width="32" />
+                            </div>
+                            <h3 className="text-2xl font-black mb-4">{t('catch_notes.feat_3')}</h3>
+                            <p className="text-slate-500 font-medium leading-relaxed mb-6">{t('catch_notes.feat_3_desc')}</p>
+                            <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                                <div className="w-2/3 h-full bg-emerald-500"></div>
+                            </div>
+                        </div>
+
+                        {/* 4. Routine & Todo */}
+                        <div className="group rounded-[3rem] bg-[#121215] border border-white/5 p-10 hover:bg-[#16161a] transition-all hover:-translate-y-2">
+                            <div className="w-14 h-14 rounded-2xl bg-[#AB47BC]/10 flex items-center justify-center text-[#AB47BC] mb-8 group-hover:scale-110 transition-transform">
+                                <Icon icon="solar:checklist-minimalistic-bold" width="32" />
+                            </div>
+                            <h3 className="text-2xl font-black mb-4">{t('catch_notes.feat_4')}</h3>
+                            <p className="text-slate-500 font-medium leading-relaxed mb-6">{t('catch_notes.feat_4_desc')}</p>
+                            <div className="flex gap-1">
+                                {[...Array(7)].map((_, i) => <div key={i} className={`w-3 h-3 rounded-full ${i < 5 ? 'bg-[#AB47BC]' : 'bg-white/10'}`}></div>)}
+                            </div>
+                        </div>
+
+                        {/* 5. Security */}
+                        <div className="group rounded-[3rem] bg-[#121215] border border-white/5 p-10 hover:bg-[#16161a] transition-all hover:-translate-y-2">
+                            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500 mb-8 group-hover:scale-110 transition-transform">
+                                <Icon icon="solar:shield-keyhole-bold" width="32" />
+                            </div>
+                            <h3 className="text-2xl font-black mb-4">{t('catch_notes.feat_5')}</h3>
+                            <p className="text-slate-500 font-medium leading-relaxed mb-6">{t('catch_notes.feat_5_desc')}</p>
+                            <div className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 rounded-full text-[10px] font-black uppercase inline-block">Secure Tunnel Active</div>
+                        </div>
+
+                        {/* 6. Themes & Customization */}
+                        <div className="group rounded-[3rem] bg-[#121215] border border-white/5 p-10 hover:bg-[#16161a] transition-all hover:-translate-y-2">
+                            <div className="w-14 h-14 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-500 mb-8 group-hover:scale-110 transition-transform">
+                                <Icon icon="solar:pallete-2-bold" width="32" />
+                            </div>
+                            <h3 className="text-2xl font-black mb-4">{t('catch_notes.feat_6')}</h3>
+                            <p className="text-slate-500 font-medium leading-relaxed mb-6">{t('catch_notes.feat_6_desc')}</p>
+                            <div className="flex -space-x-2">
+                                {['bg-[#FF6B4A]', 'bg-[#AB47BC]', 'bg-blue-500', 'bg-emerald-500'].map(c => <div key={c} className={`w-6 h-6 rounded-full border-2 border-[#121215] ${c}`}></div>)}
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -154,7 +200,7 @@ export const CatchNotesPage: React.FC = () => {
                             <div className="inline-block px-5 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-black tracking-widest uppercase">
                                 Advanced Search
                             </div>
-                            <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-tight">
+                            <h2 className="text-4xl md:text-5xl font-black tracking-tighter leading-tight">
                                 Smart<br />
                                 <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-[#AB47BC] to-blue-400">Organization</span>
                             </h2>
@@ -182,7 +228,7 @@ export const CatchNotesPage: React.FC = () => {
                     <div className="inline-block px-5 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-black tracking-widest uppercase mb-12">
                         Privacy First
                     </div>
-                    <h2 className="text-5xl md:text-6xl font-black tracking-tighter mb-12 leading-tight">
+                    <h2 className="text-4xl md:text-5xl font-black tracking-tighter mb-12 leading-tight">
                         {t('catch_notes.sync_title')}
                     </h2>
                     <p className="text-slate-400 text-xl max-w-3xl mx-auto mb-20 leading-relaxed">
@@ -226,7 +272,7 @@ export const CatchNotesPage: React.FC = () => {
             <section className="py-40 relative">
                 <div className="absolute inset-0 bg-gradient-to-t from-[#FF6B4A]/10 to-transparent blur-3xl opacity-30"></div>
                 <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-                    <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-[1.1] mb-10">
+                    <h2 className="text-4xl md:text-6xl font-black tracking-tighter leading-[1.1] mb-10">
                         The Future of Notes<br />
                         <span className="text-[#FF6B4A]">Starts Today.</span>
                     </h2>
