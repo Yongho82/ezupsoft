@@ -35,11 +35,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         </div>
         
         <div className="flex-1 p-8 overflow-y-auto custom-scrollbar">
-          <div className="prose prose-slate max-w-none">
-            <div className="whitespace-pre-wrap text-slate-600 leading-relaxed text-sm md:text-base">
-              {t(contentKey)}
-            </div>
-          </div>
+                        <div 
+                            className="text-slate-600 leading-relaxed text-sm md:text-base prose prose-slate max-w-none prose-headings:text-slate-900 prose-strong:text-slate-900"
+                            dangerouslySetInnerHTML={{ __html: t(contentKey) }}
+                        />
         </div>
 
         <div className="p-6 border-t border-slate-100 bg-slate-50 flex justify-end">

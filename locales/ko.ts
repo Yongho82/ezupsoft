@@ -277,8 +277,132 @@ export const ko = {
     close: "닫기",
     privacy_title: "개인정보처리방침",
     terms_title: "이용약관",
-    privacy_content: "<strong>1. 개인정보 수집</strong><br/>저희 서비스는 사용자의 파일이나 개인 데이터를 서버에 저장하지 않습니다. 모든 파일 처리는 사용자의 브라우저(Client-side)에서 이루어지므로 정보 유출 위험이 없습니다.<br/><br/><strong>2. 사용 데이터</strong><br/>서비스 개선을 위해 익명화된 방문 통계(예: 변환 횟수)를 수집할 수 있으나, 이는 개인을 식별할 수 없는 데이터입니다.<br/><br/><strong>3. 제3자 제공</strong><br/>Google Analytics를 통해 트래픽 분석을 수행할 수 있으나, 제3자에게 개인정보를 판매하거나 제공하지 않습니다.",
-    terms_content: "<strong>1. 약관의 승낙</strong><br/>EZUP 서비스를 이용함으로써 귀하는 본 약관에 동의하게 됩니다.<br/><br/><strong>2. 서비스 이용</strong><br/>불법적인 목적으로 서비스를 이용할 수 없으며, 처리하는 콘텐츠에 대한 책임은 사용자에게 있습니다.<br/><br/><strong>3. 면책 조항</strong><br/>본 서비스는 '있는 그대로' 제공됩니다. 서비스의 중단이나 오류가 없음을 보장하지 않습니다."
+    privacy_content: `
+      <div class="space-y-8">
+        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 mb-10">
+           <h3 class="text-slate-900 font-black mb-3">1. 로컬 기반 서비스 안내 (HTML Studio, PDF Tool, CatchCapture)</h3>
+           <p class="text-sm text-slate-600 mb-2"><strong>Live HTML Studio & Live PDF Tool</strong>: 본 서비스들은 웹 브라우저 상에서 모든 데이터가 처리되는 <strong>로컬 기반(Client-side) 도구</strong>입니다. 사용자의 파일을 서버로 업로드하거나 어떠한 개인정보도 수집하지 않습니다.</p>
+           <p class="text-sm text-slate-600"><strong>CatchCapture (캐치캡처)</strong>: PC 설치형 프로그램으로, <strong>별도의 회원가입이나 로그인 시스템이 존재하지 않으며</strong> 어떠한 사용자 정보도 수집하거나 저장하지 않는 안전한 도구입니다.</p>
+        </div>
+
+        <h2 class="text-2xl font-black text-slate-900 border-b-2 border-indigo-500 pb-2 mb-6 tracking-tight">2. 캐치노트(CatchNotes) 개인정보 처리방침</h2>
+        <p class="text-slate-600 mb-8 leading-relaxed"><strong>BKSoft</strong>(이하 "회사")는 사용자의 개인정보를 소중히 다루며, 『개인정보 보호법』 및 관련 법령을 준수하기 위해 다음과 같은 처리방침을 수립하여 공지합니다. 본 방침은 사용자가 <strong>캐치노트(CatchNotes)</strong> 서비스를 안심하고 이용할 수 있도록 회사가 수집하는 정보와 그 이용 목적, 보안 조치 등을 투명하게 공개하는 것을 목적으로 합니다.</p>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제1조 (수집하는 개인정보 항목)</h3>
+          <p class="text-slate-600 mb-4">회사는 원활한 서비스 제공 및 사용자 식별을 위해 아래와 같은 정보를 수집할 수 있습니다.</p>
+          <div class="pl-4 space-y-3 border-l-2 border-slate-200">
+             <p>1. <strong>로그인 시 (필수)</strong>: 이메일 주소, 이름(닉네임), 프로필 사진 (Google 로그인 등 소셜 로그인 연동 시 제공되는 정보)</p>
+             <p>2. <strong>구독 및 유료 결제 시</strong>: 결제 여부, 기간, 영수증 번호 (단, 신용카드 번호 등 민감한 결제 정보는 Apple/Google 스토어에서 직접 관리하며 회사는 이를 수집하거나 저장하지 않음)</p>
+             <p>3. <strong>서비스 이용 과정 (자동 수집)</strong>: 기기 고유 번호(Device ID), 기기 모델명, OS 버전, 접속 로그, 서비스 이용 통계, 광고 식별자(ADID/IDFA)</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제2조 (개인정보의 수집 및 이용 목적)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-slate-200">
+             <p>1. <strong>서비스 제공 및 관리</strong>: 회원 가입 및 식별, 기기간 데이터 동기화, 고객 문의 응대</p>
+             <p>2. <strong>프리미엄 혜택 제공</strong>: 유료 구독 상태 확인, 구매 복원 처리 및 프리미엄 기능 활성화</p>
+             <p>3. <strong>서비스 개선 및 보안</strong>: 비정상적 이용 행위 방지, 앱 오류 분석 및 신규 기능 개발을 위한 통계 활용</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제3조 (제3자에게 제공 및 위탁)</h3>
+          <div class="p-6 bg-slate-50 rounded-2xl space-y-4">
+             <p>1. <strong>Google Firebase</strong>: 사용자 인증(Auth), 실시간 데이터베이스 연동, 앱 로그 분석 및 푸시 알림 전송</p>
+             <p>2. <strong>Google Drive</strong>: <strong>사용자의 개인 Google Drive 공간을 활용한 데이터 동기화 및 백업 서비스 제공</strong> (회사는 사용자의 드라이브에 저장된 데이터 원본을 직접 수집하거나 열람하지 않으며, 사용자의 통제하에 데이터가 전송됨)</p>
+             <p>3. <strong>RevenueCat</strong>: 인앱 결제 영수증 검증 및 구독 상태 관리</p>
+             <p>4. <strong>App Stores</strong>: 인앱 결제 처리 및 앱 배포 관리</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제4조 (개인정보의 보유 및 파기)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-slate-200 text-slate-600">
+            <p>1. 회사는 회원 탈퇴 시 사용자의 개인정보를 지체 없이 파기하는 것을 원칙으로 합니다.</p>
+            <p>2. 단, 관련 법령에 따라 보존할 필요가 있는 결제 증빙 정보 등은 해당 법령에서 정한 기간 동안 보관한 후 파기합니다.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제5조 (사용자의 권리)</h3>
+          <p class="pl-4 border-l-2 border-slate-200 text-slate-600">사용자는 언제든지 계정 탈퇴를 통해 개인정보 제공 동의를 철회할 수 있으며, 앱 내 설정을 통해 정보를 확인 및 수정할 수 있습니다.</p>
+        </section>
+
+        <section class="p-6 bg-indigo-50 rounded-2xl border border-indigo-100">
+          <h3 class="text-lg font-black text-indigo-900 mb-2">제6조 (개인정보 보호책임자 및 연락처)</h3>
+          <p class="text-indigo-800 mb-1 font-bold">BKSoft 운영팀</p>
+          <p class="text-indigo-700">이메일: <strong>ezupsoft@gmail.com</strong></p>
+        </section>
+
+        <div class="pt-8 text-[11px] text-slate-400 font-bold uppercase">
+           <span>공고/시행 일자: 2024년 4월 2일</span>
+        </div>
+      </div>
+    `,
+    terms_content: `
+      <div class="space-y-8">
+        <div class="p-6 bg-emerald-50 rounded-2xl border border-emerald-100 mb-6">
+           <h3 class="text-emerald-900 font-black mb-1">기본 서비스 안내</h3>
+           <p class="text-xs text-emerald-700 leading-normal">본 서비스들(HTML Studio, PDF Tool, CatchCapture)은 명시된 기능을 충실히 수행하며, 사용자의 동의 없이 시스템 정보를 탈취하지 않는 안전한 도구임을 보증합니다.</p>
+        </div>
+
+        <h2 class="text-2xl font-black text-slate-900 border-b-2 border-emerald-500 pb-2 mb-6 tracking-tight">캐치노트(CatchNotes) 이용약관</h2>
+        <p class="text-slate-600 mb-8">본 약관은 <strong>BKSoft</strong>(이하 "회사")가 제공하는 <strong>캐치노트(CatchNotes)</strong> 서비스 이용을 위해 회사와 회원 간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.</p>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제1조 (서비스의 내용 및 제공)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-emerald-100">
+            <p>1. 회사는 회원에게 디지털 기반의 노트 작성, AI 비서 기능, 할 일/루틴 관리, 클라우드 동기화 및 백업 서비스를 제공합니다.</p>
+            <p>2. 품질 향상을 위해 내용은 기술적 필요에 따라 사전 공지 후 변경될 수 있습니다.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제2조 (유료 결제 및 구독)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-emerald-100 text-slate-600">
+            <p>1. 모든 유료 결제는 <strong>Apple App Store</strong> 또는 <strong>Google Play Store</strong>를 통해 이루어집니다.</p>
+            <p>2. <strong>환불 정책</strong>: <strong>모든 환불 요청은 각 스토어 정책에 따라 해당 스토어 고객센터를 통해서만 처리 가능합니다.</strong></p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제3조 (사용자 콘텐츠의 권리)</h3>
+          <p class="pl-4 border-l-2 border-emerald-100 text-slate-600">사용자가 작성한 콘텐츠의 저작권 및 소유권은 <strong>사용자 본인</strong>에게 있으며, 회사는 무단 열람하거나 활용하지 않습니다.</p>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제4조 (데이터 백업 및 면책)</h3>
+          <p class="pl-4 border-l-2 border-emerald-100 text-slate-600">데이터 백업의 책임은 사용자에게 있으며, 회사는 천재지변이나 외부 클라우드 서버 장애로 인한 손실에 대해 책임을 지지 않습니다.</p>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제5조 (이용 제한 및 서비스 종료)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-emerald-100 text-slate-600">
+            <p>1. 회사는 사용자가 다음 각 호에 해당하는 경우 사전 통지 없이 서비스 이용을 제한하거나 회원 자격을 상실시킬 수 있습니다.</p>
+            <ul class="list-disc list-inside pl-4 space-y-1">
+               <li>타인의 정보를 도용하거나 허위 사실을 기재한 경우</li>
+               <li>서비스 시스템을 비정상적인 방법으로 공격하거나 운영을 방해하는 경우</li>
+               <li>법령 또는 본 약관을 위반하는 부정 이용 행위</li>
+            </ul>
+            <p>2. 회사가 경영상의 이유로 서비스를 종료하게 될 경우, 최소 30일 이전에 앱 내 공지사항을 통해 고지하고 회원의 데이터 백업을 지원합니다.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">제6조 (준거법 및 재판관할)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-emerald-100 text-slate-600">
+            <p>1. 회사와 회원 간에 발생한 분쟁에 대하여는 대한민국 법을 준거법으로 합니다.</p>
+            <p>2. 서비스 이용과 관련하여 발생한 분쟁의 소송은 회사의 본점 소재지를 관할하는 법원을 전속 관할 법원으로 합니다.</p>
+          </div>
+        </section>
+
+        <div class="pt-8 text-[11px] text-slate-400 font-bold uppercase tracking-wider">
+           <span>공고/시행 일자: 2025년 1월 3일</span>
+        </div>
+      </div>
+    `
   },
   faq: {
     html: {
@@ -382,27 +506,27 @@ export const ko = {
     sync_desc: "캐치노트는 사용자의 데이터를 회사의 서버에 저장하지 않습니다. 오직 사용자 본인의 Google Drive 개인 공간에 직접 동기화하여 백업합니다.",
     feat_title: "Productivity Reimagined",
     feat_subtitle: "기능 그 이상의 가치, 캐치노트의 6가지 핵심 시스템.",
-    
+
     // 1. 스마트 멀티 노트 시스템
     feat_1: "스마트 멀티 노트 시스템",
     feat_1_desc: "메모, 다이어리, 보드, 스크랩 4가지 모드와 리치 텍스트 편집기, 보이스 변환까지 지원합니다.",
-    
+
     // 2. AI 지능형 생산성 비서
     feat_2: "AI 지능형 생산성 비서",
     feat_2_desc: "내 노트를 기반으로 한 지능형 질문/답변과 글쓰기 도구로 생산성을 극대화하세요.",
-    
+
     // 3. 완벽한 클라우드 동기화
     feat_3: "완벽한 클라우드 동기화",
     feat_3_desc: "구글 드라이브(Google Drive) 연동으로 기기 간 100% 안전한 데이터 병합과 백업을 보장합니다.",
-    
+
     // 4. 루틴 및 할 일 관리
     feat_4: "루틴 & 할 일 관리",
     feat_4_desc: "할 일 리스트와 루틴 트래커, 정밀 데이터 리포트로 당신의 성장을 시각화합니다.",
-    
+
     // 5. 철통 보안 및 프라이버시
     feat_5: "철통 보안 프라이버시",
     feat_5_desc: "FaceID/지문 인식 연동과 마스터 키 시스템으로 당신의 기록을 완벽하게 보호합니다.",
-    
+
     // 6. 프리미엄 커스터마이징
     feat_6: "프리미엄 커스터마이징",
     feat_6_desc: "딸기 테마, 다크 모드 등 수십 가지 테마와 역동적인 블룸 메뉴 UI를 경험하세요.",

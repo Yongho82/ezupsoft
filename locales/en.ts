@@ -277,8 +277,105 @@ export const en = {
     close: "Close",
     privacy_title: "Privacy Policy",
     terms_title: "Terms of Service",
-    privacy_content: "<strong>1. Information Collection</strong><br/>We do not store your uploaded files on our servers. Files are processed locally in your browser (Client-side) to ensure maximum privacy.<br/><br/><strong>2. Usage Data</strong><br/>We may collect anonymous usage statistics (e.g., number of conversions) to improve our service, but this data is not linked to your personal identity.<br/><br/><strong>3. Third-party Services</strong><br/>We use Google Analytics to understand traffic patterns. We do not sell your data to third parties.",
-    terms_content: "<strong>1. Acceptance of Terms</strong><br/>By accessing and using EZUP tools, you accept and agree to be bound by the terms and provision of this agreement.<br/><br/><strong>2. Use of Service</strong><br/>You agree not to use the service for any illegal purposes. You are responsible for the content you process using our tools.<br/><br/><strong>3. Disclaimer</strong><br/>The tools are provided 'as is'. We do not guarantee that the service will be uninterrupted or error-free."
+    privacy_content: `
+      <div class="space-y-8">
+        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 mb-10">
+           <h3 class="text-slate-900 font-black mb-3">1. Local-based Services (HTML Studio, PDF Tool, CatchCapture)</h3>
+           <p class="text-sm text-slate-600 mb-2"><strong>Live HTML Studio & Live PDF Tool</strong>: These are <strong>local-based (Client-side) tools</strong> where all data is processed within your web browser. We do not upload your files to our servers or collect any personal information.</p>
+           <p class="text-sm text-slate-600"><strong>CatchCapture</strong>: A desktop application with <strong>no registration or login system</strong>. It is a secure tool that does not collect or store any user information.</p>
+        </div>
+
+        <h2 class="text-2xl font-black text-slate-900 border-b-2 border-indigo-500 pb-2 mb-6 tracking-tight">2. CatchNotes Privacy Policy</h2>
+        <p class="text-slate-600 mb-8 leading-relaxed"><strong>BKSoft</strong> (hereinafter referring to as "the Company") values the privacy of our users and establishes this Privacy Policy to comply with relevant laws and regulations.</p>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">Article 1 (Collected Information)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-slate-200 text-slate-600">
+             <p>1. <strong>At Login</strong>: Email address, Name/Nickname, Profile picture (provided via social logins like Google).</p>
+             <p>2. <strong>At Purchase</strong>: Subscription status, period, and receipt number (Sensitive info like Card numbers are managed by Stores only).</p>
+             <p>3. <strong>Automatic Collection</strong>: Device ID, Model, OS version, Access logs, and usage statistics.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">Article 2 (Purpose of Collection)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-slate-200 text-slate-600">
+             <p>1. <strong>Service Management</strong>: Account identification, Cross-device data synchronization, Customer support.</p>
+             <p>2. <strong>Premium Benefits</strong>: Subscription verification and feature activation.</p>
+             <p>3. <strong>Improvements</strong>: Prevention of abnormal use, crash analysis, and feature development.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">Article 3 (Third-Party Services)</h3>
+          <div class="p-6 bg-slate-50 rounded-2xl space-y-4 text-slate-600 text-sm">
+             <p>1. <strong>Google Firebase</strong>: Authentication, Real-time Database, and App analytics.</p>
+             <p>2. <strong>Google Drive</strong>: <strong>Data synchronization and backup using the user's private Google Drive.</strong> (The Company does not access or collect original data from your drive).</p>
+             <p>3. <strong>App Stores</strong>: In-app purchase processing and distribution.</p>
+          </div>
+        </section>
+
+        <section class="p-6 bg-indigo-50 rounded-2xl border border-indigo-100 italic">
+          <h3 class="text-xl font-black text-indigo-900 mb-4">Article 6 (Contact Information)</h3>
+          <p class="text-indigo-900">Email: <strong>ezupsoft@gmail.com</strong></p>
+        </section>
+
+        <div class="pt-8 text-[11px] text-slate-400 font-bold uppercase">
+           <span>Effective Date: April 2, 2024</span>
+        </div>
+      </div>
+    `,
+    terms_content: `
+      <div class="space-y-8">
+        <div class="p-6 bg-emerald-50 rounded-2xl border border-emerald-100 mb-6">
+           <h3 class="text-emerald-900 font-black mb-1">General Service Note</h3>
+           <p class="text-xs text-emerald-700 leading-normal">These tools (HTML Studio, PDF Tool, CatchCapture) are secure and do not extract system information without user consent.</p>
+        </div>
+
+        <h2 class="text-2xl font-black text-slate-900 border-b-2 border-emerald-500 pb-2 mb-6 tracking-tight">CatchNotes Terms of Service</h2>
+        <p class="text-slate-600 mb-8 leading-relaxed">This agreement governs the use of the **CatchNotes** service provided by **BKSoft**.</p>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">Article 1 (Services)</h3>
+          <p class="pl-4 border-l-2 border-emerald-100 text-slate-600">Provides rich-text note-taking, AI assistant, Todo/Routine management, and cloud synchronization.</p>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">Article 2 (Payments)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-emerald-100 text-slate-600">
+            <p>1. All payments are processed via <strong>Apple App Store</strong> or <strong>Google Play Store</strong>.</p>
+            <p>2. <strong>Refunds</strong>: All refund requests must be handled through the respective Store's customer center.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">Article 4 (Backup & Disclaimer)</h3>
+          <p class="pl-4 border-l-2 border-emerald-100 text-slate-600">Users are responsible for data backup. The Company is not liable for data loss due to force majeure or third-party service failures.</p>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">Article 5 (Limitation & Termination)</h3>
+          <div class="pl-4 space-y-3 border-l-2 border-emerald-100 text-slate-600">
+            <p>1. Service may be restricted or membership terminated without notice if:</p>
+            <ul class="list-disc list-inside pl-4 space-y-1">
+               <li>Identity theft or false information occurred.</li>
+               <li>Abnormal system attacks or interference.</li>
+               <li>Violation of laws or these Terms.</li>
+            </ul>
+            <p>2. If services end due to business reasons, notice will be provided 30 days in advance along with backup support.</p>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xl font-black text-slate-900 mb-4">Article 6 (Governing Law & Jurisdiction)</h3>
+          <p class="pl-4 border-l-2 border-emerald-100 text-slate-600">This agreement is governed by the laws of the Republic of Korea. Disputes will be settled in the court of competent jurisdiction for the Company’s headquarters.</p>
+        </section>
+
+        <div class="pt-8 text-[11px] text-slate-400 font-bold uppercase tracking-wider">
+           <span>Effective Date: April 2, 2024</span>
+        </div>
+      </div>
+    `
   },
   faq: {
     html: {
