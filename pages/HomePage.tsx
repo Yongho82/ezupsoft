@@ -9,6 +9,7 @@ import { TestimonialSlider } from '../components/TestimonialSlider';
 import { CatchBento } from '../components/CatchBento';
 import { LiveHtmlBento } from '../components/LiveHtmlBento';
 import { LivePdfBento } from '../components/LivePdfBento';
+import { CatchNotesBento } from '../components/CatchNotesBento';
 
 export const HomePage: React.FC = () => {
    const { t } = useLanguage();
@@ -82,6 +83,28 @@ export const HomePage: React.FC = () => {
          features: [
             { title: "Record", icon: "solar:videocamera-record-bold" },
             { title: "Capture", icon: "solar:crop-minimalistic-bold" },
+         ]
+      },
+      {
+         id: 'notes',
+         themeColor: '#FF6B4A',
+         gradient: 'from-[#FF6B4A] to-[#AB47BC]',
+         bgGlow: 'bg-orange-500/20',
+         title: t('catch_notes.title'),
+         tagline: t('home.bento.catch_notes_tagline'),
+         desc: t('catch_notes.desc'),
+         mainImage: ASSETS.PREVIEW_CATCHNOTES,
+         path: '/catch-notes',
+         version: "v1.0",
+         gridItems: [
+            { label: "Search", sub: "Quick", icon: "solar:magnifer-bold" },
+            { label: "Sync", sub: "Drive", icon: "solar:cloud-upload-bold" },
+            { label: t('home.bento.item_free'), sub: "Start", icon: "solar:star-bold" },
+            { label: "Security", sub: "FaceID", icon: "solar:shield-check-bold" }
+         ],
+         features: [
+            { title: "Smart Note", icon: "solar:pen-new-square-bold" },
+            { title: "Smart Life", icon: "solar:magic-stick-3-bold" },
          ]
       }
    ];
@@ -176,6 +199,10 @@ export const HomePage: React.FC = () => {
                   ) : currentSlide.id === 'pdf' ? (
                      <div key="pdf-bento" className="animate-fade-in-up">
                         <LivePdfBento />
+                     </div>
+                  ) : currentSlide.id === 'notes' ? (
+                     <div key="notes-bento" className="animate-fade-in-up">
+                        <CatchNotesBento />
                      </div>
                   ) : (
                      <div key="other-bento" className="grid grid-cols-1 md:grid-cols-4 grid-rows-auto md:grid-rows-[200px_200px_100px_80px] gap-4 animate-fade-in-up">

@@ -6,11 +6,13 @@ export const ASSETS = {
   SLIDE_HTML: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2672&auto=format&fit=crop",
   SLIDE_PDF: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2670&auto=format&fit=crop",
   SLIDE_CATCH: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2670&auto=format&fit=crop",
+  SLIDE_CATCHNOTES: "https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=2670&auto=format&fit=crop",
 
   // Tool Previews
   PREVIEW_HTML: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop", 
   PREVIEW_PDF: "https://images.unsplash.com/photo-1618044733300-9472054094ee?q=80&w=2670&auto=format&fit=crop", 
   PREVIEW_CATCH: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=2070&auto=format&fit=crop", 
+  PREVIEW_CATCHNOTES: "https://images.unsplash.com/photo-1512314889357-e157c22f938d?q=80&w=2071&auto=format&fit=crop", 
 
   // Thumbnails
   THUMB_DEV: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=800&auto=format&fit=crop", 
@@ -54,6 +56,18 @@ export const TOOLS: Tool[] = [
     imageUrl: ASSETS.THUMB_PROD,
     url: '/catch-capture',
     tags: ['Capture', 'OCR'],
+    isPaid: false,
+    isTrending: true
+  },
+  {
+    id: 'catch-notes',
+    title: 'catch_notes.title',
+    description: 'catch_notes.desc',
+    category: 'productivity',
+    subcategory: 'MOBILE APP',
+    imageUrl: ASSETS.THUMB_PROD,
+    url: '/catch-notes',
+    tags: ['Notes', 'Smart', 'Google Drive'],
     isPaid: false,
     isTrending: true
   }

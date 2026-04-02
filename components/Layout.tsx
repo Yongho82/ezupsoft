@@ -83,6 +83,7 @@ const Header: React.FC = () => {
     { name: t('nav.html'), path: '/live-html', icon: "solar:monitor-play-bold" },
     { name: t('nav.pdf'), path: '/live-pdf', icon: "solar:file-text-bold" },
     { name: t('nav.catch'), path: '/catch-capture', icon: "solar:crop-minimalistic-bold" },
+    { name: t('nav.catch_notes'), path: '/catch-notes', icon: "solar:pen-new-square-bold" },
   ];
 
   const isAppPage = location.pathname.endsWith('/app');

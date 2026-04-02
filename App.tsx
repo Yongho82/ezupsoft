@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage';
 import { LiveHtmlPage, LiveHtmlApp } from './pages/LiveHtmlPage';
 import { LivePdfPage, LivePdfApp } from './pages/LivePdfPage';
 import { CatchCapturePage } from './pages/CatchCapturePage';
+import { CatchNotesPage } from './pages/CatchNotesPage';
 import { SubmitPage } from './pages/SubmitPage';
 import { ContactPage } from './pages/ContactPage';
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -37,6 +38,7 @@ const App: React.FC = () => {
 
                 {/* Catch Capture Routes */}
                 <Route path="/catch-capture" element={<CatchCapturePage />} />
+                <Route path="/catch-notes" element={<CatchNotesPage />} />
 
                 <Route path="/submit" element={<SubmitPage />} />
                 <Route path="/contact" element={<ContactPage />} />
