@@ -279,6 +279,14 @@ export const ko = {
     terms_title: "이용약관",
     privacy_content: `
       <div class="space-y-8">
+        <div class="bg-indigo-600 p-4 rounded-xl flex items-center justify-between text-white shadow-lg mb-8">
+           <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24 text-white"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93c0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41c0 2.08-.8 3.97-2.1 5.39z"/></svg>
+              <span class="text-sm font-bold">Google Play 정책 준수를 위한 외부 링크</span>
+           </div>
+           <a href="/catchnotes/privacy.html" target="_blank" class="px-4 py-1.5 bg-white text-indigo-600 rounded-lg text-xs font-black hover:bg-indigo-50 transition-colors shadow-sm">문서 열기</a>
+        </div>
+
         <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 mb-10">
            <h3 class="text-slate-900 font-black mb-3">1. 로컬 기반 서비스 안내 (HTML Studio, PDF Tool, CatchCapture)</h3>
            <p class="text-sm text-slate-600 mb-2"><strong>Live HTML Studio & Live PDF Tool</strong>: 본 서비스들은 웹 브라우저 상에서 모든 데이터가 처리되는 <strong>로컬 기반(Client-side) 도구</strong>입니다. 사용자의 파일을 서버로 업로드하거나 어떠한 개인정보도 수집하지 않습니다.</p>

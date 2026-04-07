@@ -271,9 +271,23 @@ const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
             </div>
             <span className="text-xl font-bold text-white">EZUP.</span>
           </div>
-          <div className="flex items-center gap-6">
-            <button onClick={() => onOpenLegal('terms')} className="text-sm font-medium text-slate-400 hover:text-[#6C5CE7] transition-colors">{t('legal.terms_title')}</button>
-            <button onClick={() => onOpenLegal('privacy')} className="text-sm font-bold text-slate-300 hover:text-[#6C5CE7] transition-colors">{t('legal.privacy_title')}</button>
+          <div className="flex items-center gap-6 text-slate-400">
+            <a 
+              href="/catchnotes/terms.html" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm font-medium hover:text-[#6C5CE7] transition-colors"
+            >
+              {t('legal.terms_title')}
+            </a>
+            <a 
+              href="/catchnotes/privacy.html" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm font-bold text-slate-300 hover:text-[#6C5CE7] transition-colors underline underline-offset-4 decoration-indigo-500/50"
+            >
+              {t('legal.privacy_title')}
+            </a>
           </div>
         </div>
         <div className="border-t border-white/10 pt-8 flex flex-col items-center">
