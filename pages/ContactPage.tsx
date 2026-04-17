@@ -152,7 +152,7 @@ export const ContactPage: React.FC = () => {
                                 <Icon icon="solar:letter-bold" width="20" />
                             </div>
                             <h3 className="font-bold text-slate-900 text-lg mb-1">{t('contact.info_email')}</h3>
-                            <p className="text-slate-500 font-medium text-sm">ezupsoft@gmail.com</p>
+                            <p className="text-slate-500 font-medium text-sm">dev@bksw.co.kr</p>
                         </div>
 
                         <div className="bg-white p-6 rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100">

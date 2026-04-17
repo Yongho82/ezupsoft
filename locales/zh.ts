@@ -22,8 +22,8 @@ export const zh = {
     reliability_privacy: "可靠性与隐私",
     click_to_upload: "点击上传或拖拽文件",
     file_types: "SVG, PNG, JPG 或 GIF (最大 10MB)",
-    copyright: "EZUP. 保留所有权利。",
-    demo_note: "EZUP 是一个演示项目。所有商标均属于其各自所有者。"
+    copyright: "BKSOFT. 保留所有权利。",
+    demo_note: "BKSOFT 是一个演示项目。所有商标均属于其各自所有者。"
   },
   home: {
     core_tech: "核心",
@@ -57,7 +57,7 @@ export const zh = {
     read_more: "了解更多",
     product_html_label: "HTML Studio",
     product_html_sub: "开发者工具",
-    product_html_title: "EZUP STUDIO v2.1",
+    product_html_title: "BKSOFT STUDIO v2.1",
     product_html_desc: "实时 HTML/CSS 渲染器",
     product_pdf_label: "PDF Tools",
     product_pdf_sub: "设计与实用工具",
@@ -68,9 +68,9 @@ export const zh = {
     product_catch_title: "WINDOWS 版 CATCH 应用",
     product_catch_desc: "OCR & 滚动截图",
     cta_main_title: "更快地完成工作。",
-    cta_main_desc: "加入成千上万使用 EZUP 简化日常视觉工作流程的创作者。",
+    cta_main_desc: "加入成千上万使用 BKSOFT 简化日常视觉工作流程的创作者。",
     cta_main_btn: "免费开始",
-    footer_rights: "EZUP. 保留所有权利。"
+    footer_rights: "BKSOFT. 保留所有权利。"
   },
   html: {
     title: "Live HTML Studio",
@@ -221,7 +221,7 @@ export const zh = {
   },
   testimonials: {
     title: "受到所有重视效率\n的人的喜爱",
-    subtitle: "了解 EZUP 工具如何成为成千上万日常工作流程中不可或缺的一部分。",
+    subtitle: "了解 BKSOFT 工具如何成为成千上万日常工作流程中不可或缺的一部分。",
     roles: {
       frontend: "前端开发人员",
       pm: "产品经理",
@@ -238,7 +238,7 @@ export const zh = {
     r4: "将 HTML 转换为图像时的视觉保真度令人印象深刻。",
     r5: "合并月度报告 PDF 以前很麻烦，现在很简单。",
     r6: "Catch Capture 很轻量，不会拖慢系统。",
-    r7: "EZUP 在不损失质量的情况下将我的 PDF 缩小了 70%。",
+    r7: "BKSOFT 在不损失质量的情况下将我的 PDF 缩小了 70%。",
     r8: "从截图中提取文本加快了文档编写速度。"
   },
   submit: {

@@ -26,7 +26,7 @@ const getEditorLanguage = (): 'en' | 'ko' => {
 };
 
 const getFilenameBase = () => {
-  return getEditorLanguage() === 'en' ? 'EzupEditor' : '이지업에디터';
+  return getEditorLanguage() === 'en' ? 'BKSOFTEditor' : '이지업에디터';
 };
 
 const pad2 = (n: number) => String(n).padStart(2, '0');

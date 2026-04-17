@@ -22,8 +22,8 @@ export const es = {
     reliability_privacy: "FIABILIDAD Y PRIVACIDAD",
     click_to_upload: "Clic para subir o arrastrar",
     file_types: "SVG, PNG, JPG o GIF (máx. 10MB)",
-    copyright: "EZUP. Todos los derechos reservados.",
-    demo_note: "EZUP es un proyecto demo. Todas las marcas pertenecen a sus dueños."
+    copyright: "BKSOFT. Todos los derechos reservados.",
+    demo_note: "BKSOFT es un proyecto demo. Todas las marcas pertenecen a sus dueños."
   },
   home: {
     core_tech: "Tecnologías",
@@ -57,7 +57,7 @@ export const es = {
     read_more: "Leer más",
     product_html_label: "HTML Studio",
     product_html_sub: "Herramientas Dev",
-    product_html_title: "EZUP STUDIO v2.1",
+    product_html_title: "BKSOFT STUDIO v2.1",
     product_html_desc: "Renderizado HTML/CSS en tiempo real",
     product_pdf_label: "PDF Tools",
     product_pdf_sub: "Diseño y Utilidad",
@@ -68,9 +68,9 @@ export const es = {
     product_catch_title: "APP CATCH PARA WINDOWS",
     product_catch_desc: "OCR y Captura de scroll",
     cta_main_title: "Haz tu trabajo. Más rápido.",
-    cta_main_desc: "Únete a miles de creadores que usan EZUP cada día.",
+    cta_main_desc: "Únete a miles de creadores que usan BKSOFT cada día.",
     cta_main_btn: "Empezar gratis",
-    footer_rights: "EZUP. Todos los derechos reservados."
+    footer_rights: "BKSOFT. Todos los derechos reservados."
   },
   html: {
     title: "Live HTML Studio",
@@ -221,7 +221,7 @@ export const es = {
   },
   testimonials: {
     title: "Amado por todos los que\nvaloran la eficiencia",
-    subtitle: "Por qué EZUP es esencial para miles.",
+    subtitle: "Por qué BKSOFT es esencial para miles.",
     roles: {
       frontend: "Dév Frontend",
       pm: "Gerente de Producto",
@@ -238,7 +238,7 @@ export const es = {
     r4: "Calidad top en conversión.",
     r5: "Unir PDFs es muy fácil ahora.",
     r6: "Capture es ligero y rápido.",
-    r7: "EZUP redujo mis PDFs un 70%.",
+    r7: "BKSOFT redujo mis PDFs un 70%.",
     r8: "OCR ahorra mucho tiempo."
   },
   submit: {

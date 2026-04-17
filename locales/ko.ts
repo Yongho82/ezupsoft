@@ -23,8 +23,8 @@ export const ko = {
     reliability_privacy: "신뢰성 및 개인정보 보호",
     click_to_upload: "클릭하여 업로드하거나 드래그하세요",
     file_types: "SVG, PNG, JPG 또는 GIF (최대 10MB)",
-    copyright: "EZUP. All rights reserved.",
-    demo_note: "EZUP은 데모용 프로젝트입니다. 모든 상표는 해당 소유자의 자산입니다."
+    copyright: "BKSOFT. All rights reserved.",
+    demo_note: "BKSOFT은 데모용 프로젝트입니다. 모든 상표는 해당 소유자의 자산입니다."
   },
   home: {
     core_tech: "ADVANCED",
@@ -59,7 +59,7 @@ export const ko = {
     read_more: "자세히 보기",
     product_html_label: "HTML 스튜디오",
     product_html_sub: "개발자 도구",
-    product_html_title: "EZUP STUDIO v2.1",
+    product_html_title: "BKSOFT STUDIO v2.1",
     product_html_desc: "실시간 HTML/CSS 렌더러",
     product_pdf_label: "PDF 도구",
     product_pdf_sub: "디자인 & 유틸리티",
@@ -70,9 +70,9 @@ export const ko = {
     product_catch_title: "윈도우용 캐치 앱",
     product_catch_desc: "OCR & 스크롤 캡처",
     cta_main_title: "작업을 더 빠르게 끝내세요.",
-    cta_main_desc: "매일 EZUP을 사용하여 시각적 워크플로우를 간소화하는 수천 명의 크리에이터와 함께하세요.",
+    cta_main_desc: "매일 BKSOFT을 사용하여 시각적 워크플로우를 간소화하는 수천 명의 크리에이터와 함께하세요.",
     cta_main_btn: "무료로 시작하기",
-    footer_rights: "EZUP. All rights reserved."
+    footer_rights: "BKSOFT. All rights reserved."
   },
   html: {
     title: "라이브 HTML 스튜디오",
@@ -232,14 +232,14 @@ export const ko = {
     info_time: "응답 시간",
     info_time_val: "24시간 이내",
     limit_warning: "이미지 및 텍스트 파일만 가능하며, 최대 2개(각 2MB 이내)까지 첨부할 수 있습니다.",
-    direct_email_note: "2MB 이상의 고용량 파일 첨부가 필요하신 경우, ezupsoft@gmail.com으로 직접 메일을 보내주시기 바랍니다.",
+    direct_email_note: "2MB 이상의 고용량 파일 첨부가 필요하신 경우, dev@bksw.co.kr으로 직접 메일을 보내주시기 바랍니다.",
     err_file_size: "파일 용량이 2MB를 초과합니다.",
     err_file_type: "이미지 및 텍스트 파일만 첨부 가능합니다.",
     err_file_count: "첨부파일은 최대 2개까지만 가능합니다."
   },
   testimonials: {
     title: "효율성을 중시하는 \n모든 이들에게 사랑받는 도구",
-    subtitle: "그저 말뿐이 아닙니다. 매일 수천 명의 사용자가 EZUP을 필수 도구로 사용하는 이유를 확인하세요.",
+    subtitle: "그저 말뿐이 아닙니다. 매일 수천 명의 사용자가 BKSOFT을 필수 도구로 사용하는 이유를 확인하세요.",
     roles: {
       frontend: "프론트엔드 개발자",
       pm: "프로덕트 매니저",
@@ -256,7 +256,7 @@ export const ko = {
     r4: "HTML을 고해상도 이미지로 변환할 때의 시각적 품질은 놀랍습니다.",
     r5: "월간 보고서 PDF를 합치는 게 이제는 드래그 앤 드롭만 하면 됩니다.",
     r6: "캐치 캡처는 가벼워서 시스템을 느리게 하지 않습니다.",
-    r7: "EZUP은 이미지 흐림 없이 용량을 70%나 줄여주었습니다.",
+    r7: "BKSOFT은 이미지 흐림 없이 용량을 70%나 줄여주었습니다.",
     r8: "스크린샷에서 클릭 한 번으로 텍스트를 추출할 수 있어 편리합니다."
   },
   submit: {
@@ -341,7 +341,7 @@ export const ko = {
         <section class="p-6 bg-indigo-50 rounded-2xl border border-indigo-100">
           <h3 class="text-lg font-black text-indigo-900 mb-2">제6조 (개인정보 보호책임자 및 연락처)</h3>
           <p class="text-indigo-800 mb-1 font-bold">BKSoft 운영팀</p>
-          <p class="text-indigo-700">이메일: <strong>ezupsoft@gmail.com</strong></p>
+          <p class="text-indigo-700">이메일: <strong>dev@bksw.co.kr</strong></p>
         </section>
 
         <div class="pt-8 text-[11px] text-slate-400 font-bold uppercase">

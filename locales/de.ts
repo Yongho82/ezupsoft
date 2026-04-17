@@ -22,8 +22,8 @@ export const de = {
     reliability_privacy: "ZUVERLÄSSIGKEIT & DATENSCHUTZ",
     click_to_upload: "Klicken oder Dateien hierher ziehen",
     file_types: "SVG, PNG, JPG oder GIF (max. 10MB)",
-    copyright: "EZUP. Alle Rechte vorbehalten.",
-    demo_note: "EZUP ist ein Demo-Projekt. Alle Marken gehören ihren Besitzern."
+    copyright: "BKSOFT. Alle Rechte vorbehalten.",
+    demo_note: "BKSOFT ist ein Demo-Projekt. Alle Marken gehören ihren Besitzern."
   },
   home: {
     core_tech: "Kern",
@@ -57,7 +57,7 @@ export const de = {
     read_more: "Mehr lesen",
     product_html_label: "HTML Studio",
     product_html_sub: "Entwickler-Tools",
-    product_html_title: "EZUP STUDIO v2.1",
+    product_html_title: "BKSOFT STUDIO v2.1",
     product_html_desc: "Echtzeit-HTML/CSS-Renderer",
     product_pdf_label: "PDF Tools",
     product_pdf_sub: "Design & Utility",
@@ -68,9 +68,9 @@ export const de = {
     product_catch_title: "CATCH APP FÜR WINDOWS",
     product_catch_desc: "OCR & Scroll-Aufnahme",
     cta_main_title: "Arbeit schneller erledigen.",
-    cta_main_desc: "Schließen Sie sich Tausenden an, die EZUP täglich nutzen.",
+    cta_main_desc: "Schließen Sie sich Tausenden an, die BKSOFT täglich nutzen.",
     cta_main_btn: "Kostenlos starten",
-    footer_rights: "EZUP. Alle Rechte vorbehalten."
+    footer_rights: "BKSOFT. Alle Rechte vorbehalten."
   },
   html: {
     title: "Live HTML Studio",
@@ -221,7 +221,7 @@ export const de = {
   },
   testimonials: {
     title: "Beliebt bei allen,\ndie Effizienz schätzen",
-    subtitle: "Warum EZUP für Tausende unverzichtbar ist.",
+    subtitle: "Warum BKSOFT für Tausende unverzichtbar ist.",
     roles: {
       frontend: "Frontend Entwickler",
       pm: "Produktmanager",
@@ -238,7 +238,7 @@ export const de = {
     r4: "Die Qualität bei der Konvertierung ist top.",
     r5: "PDFs mergen ist jetzt super einfach.",
     r6: "Capture ist leicht und bremst das System nicht.",
-    r7: "EZUP hat meine PDFs um 70% verkleinert.",
+    r7: "BKSOFT hat meine PDFs um 70% verkleinert.",
     r8: "Textextraktion spart mir viel Zeit."
   },
   submit: {

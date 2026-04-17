@@ -434,7 +434,7 @@ export const LivePdfBento: React.FC = () => {
                         <div className="mt-8 flex items-center gap-4">
                             <div className="flex flex-col">
                                 <span className="text-[8px] font-mono text-slate-600 uppercase">Verification_ID</span>
-                                <span className="text-[10px] font-mono text-blue-400 font-bold">#EZUP-SIGN-PREMIUM</span>
+                                <span className="text-[10px] font-mono text-blue-400 font-bold">#BKSOFT-SIGN-PREMIUM</span>
                             </div>
                             <div className="w-px h-8 bg-white/10" />
                             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-500 text-white shadow-lg shadow-blue-500/20 cursor-pointer hover:scale-105 transition-transform">

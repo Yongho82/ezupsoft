@@ -23,8 +23,8 @@ export const en = {
     reliability_privacy: "RELIABILITY & PRIVACY",
     click_to_upload: "Click to upload or drag and drop",
     file_types: "SVG, PNG, JPG or GIF (max. 10MB)",
-    copyright: "EZUP. All rights reserved.",
-    demo_note: "EZUP is a project for demo purposes. All trademarks belong to their respective owners."
+    copyright: "BKSOFT. All rights reserved.",
+    demo_note: "BKSOFT is a project for demo purposes. All trademarks belong to their respective owners."
   },
   home: {
     core_tech: "ADVANCED",
@@ -59,7 +59,7 @@ export const en = {
     read_more: "Read more",
     product_html_label: "HTML Studio",
     product_html_sub: "Developer Tools",
-    product_html_title: "EZUP STUDIO v2.1",
+    product_html_title: "BKSOFT STUDIO v2.1",
     product_html_desc: "Real-time HTML/CSS Renderer",
     product_pdf_label: "PDF Tools",
     product_pdf_sub: "Design & Utility",
@@ -70,9 +70,9 @@ export const en = {
     product_catch_title: "CATCH APP FOR WINDOWS",
     product_catch_desc: "OCR & Scroll Capture",
     cta_main_title: "Get your work done. Faster.",
-    cta_main_desc: "Join thousands of creators using EZUP to simplify their visual workflow every day.",
+    cta_main_desc: "Join thousands of creators using BKSOFT to simplify their visual workflow every day.",
     cta_main_btn: "Start for Free",
-    footer_rights: "EZUP. All rights reserved."
+    footer_rights: "BKSOFT. All rights reserved."
   },
   html: {
     title: "Live HTML Studio",
@@ -232,14 +232,14 @@ export const en = {
     info_time: "Response Time",
     info_time_val: "Within 24 hours",
     limit_warning: "Only image and text files are allowed. You can attach up to 2 files (max 2MB each).",
-    direct_email_note: "If you need to attach files larger than 2MB, please send your email directly to ezupsoft@gmail.com.",
+    direct_email_note: "If you need to attach files larger than 2MB, please send your email directly to dev@bksw.co.kr.",
     err_file_size: "File size exceeds 2MB limit.",
     err_file_type: "Only image and text files are supported.",
     err_file_count: "You can only attach up to 2 files."
   },
   testimonials: {
     title: "Loved by everyone who \nvalues efficiency",
-    subtitle: "See how EZUP tools have become essential for thousands of daily workflows.",
+    subtitle: "See how BKSOFT tools have become essential for thousands of daily workflows.",
     roles: {
       frontend: "Frontend Developer",
       pm: "Product Manager",
@@ -256,7 +256,7 @@ export const en = {
     r4: "The visual fidelity when converting HTML to images is impressive.",
     r5: "Merging monthly report PDFs used to be a pain. Now it's easy.",
     r6: "Catch Capture is lightweight and doesn't bloat my system.",
-    r7: "EZUP reduced my PDF by 70% without quality loss.",
+    r7: "BKSOFT reduced my PDF by 70% without quality loss.",
     r8: "Extracting text from screenshots speeds up documentation."
   },
   submit: {
@@ -325,7 +325,7 @@ export const en = {
 
         <section class="p-6 bg-indigo-50 rounded-2xl border border-indigo-100 italic">
           <h3 class="text-xl font-black text-indigo-900 mb-4">Article 6 (Contact Information)</h3>
-          <p class="text-indigo-900">Email: <strong>ezupsoft@gmail.com</strong></p>
+          <p class="text-indigo-900">Email: <strong>dev@bksw.co.kr</strong></p>
         </section>
 
         <div class="pt-8 text-[11px] text-slate-400 font-bold uppercase">

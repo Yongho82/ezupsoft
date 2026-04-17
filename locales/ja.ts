@@ -22,8 +22,8 @@ export const ja = {
     reliability_privacy: "信頼性とプライバシー",
     click_to_upload: "クリックしてアップロード、またはドラッグ＆ドロップ",
     file_types: "SVG, PNG, JPG または GIF (最大 10MB)",
-    copyright: "EZUP. All rights reserved.",
-    demo_note: "EZUP はデモ用プロジェクトです。すべての商標はそれぞれの所有者に帰属します。"
+    copyright: "BKSOFT. All rights reserved.",
+    demo_note: "BKSOFT はデモ用プロジェクトです。すべての商標はそれぞれの所有者に帰属します。"
   },
   home: {
     core_tech: "コア",
@@ -57,7 +57,7 @@ export const ja = {
     read_more: "詳細を見る",
     product_html_label: "HTML Studio",
     product_html_sub: "開発者ツール",
-    product_html_title: "EZUP STUDIO v2.1",
+    product_html_title: "BKSOFT STUDIO v2.1",
     product_html_desc: "リアルタイム HTML/CSS レンダラー",
     product_pdf_label: "PDF Tools",
     product_pdf_sub: "デザイン & ユーティリティ",
@@ -68,9 +68,9 @@ export const ja = {
     product_catch_title: "WINDOWS用 CATCH アプリ",
     product_catch_desc: "OCR & スクロールキャプチャ",
     cta_main_title: "作業をより速く。",
-    cta_main_desc: "毎日 EZUP を使用してビジュアルワークフローを簡素化している数千人のクリエイターに参加しましょう。",
+    cta_main_desc: "毎日 BKSOFT を使用してビジュアルワークフローを簡素化している数千人のクリエイターに参加しましょう。",
     cta_main_btn: "無料で始める",
-    footer_rights: "EZUP. All rights reserved."
+    footer_rights: "BKSOFT. All rights reserved."
   },
   html: {
     title: "Live HTML Studio",
@@ -221,7 +221,7 @@ export const ja = {
   },
   testimonials: {
     title: "効率を重視する\nすべての人に愛されています",
-    subtitle: "EZUP ツールが数千人の日常業務に不可欠になった理由をご覧ください。",
+    subtitle: "BKSOFT ツールが数千人の日常業務に不可欠になった理由をご覧ください。",
     roles: {
       frontend: "フロントエンドエンジニア",
       pm: "プロダクトマネージャー",
@@ -238,7 +238,7 @@ export const ja = {
     r4: "HTML を画像に変換した際のビジュアル品質は素晴らしいです。",
     r5: "月次レポートの PDF 結合が簡単になりました。",
     r6: "Catch Capture は軽量でシステムを重くしません。",
-    r7: "EZUP は品質を落とさずに PDF サイズを 70% 削減しました。",
+    r7: "BKSOFT は品質を落とさずに PDF サイズを 70% 削減しました。",
     r8: "スクリーンショットからテキストを抽出できるので文書化が速いです。"
   },
   submit: {

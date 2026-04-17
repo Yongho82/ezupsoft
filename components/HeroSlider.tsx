@@ -92,7 +92,7 @@ export const HeroSlider: React.FC = () => {
           playsInline
           className="w-full h-full object-cover opacity-50 blur-[3px] scale-110"
         >
-          <source src="https://ezupsoft.com/img/main_hero.webm" type="video/webm" />
+          <source src="https://bksw.co.kr/img/main_hero.webm" type="video/webm" />
         </video>
       </div>
 

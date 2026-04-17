@@ -109,7 +109,7 @@ const Header: React.FC = () => {
                 <div className="w-8 h-8 md:w-9 md:h-9 rounded-lg bg-[#6C5CE7] flex items-center justify-center shadow-lg shadow-purple-500/20 transition-all group-hover:scale-105">
                   <Icon icon="solar:code-square-bold" className="text-white" width="20" />
                 </div>
-                <span className="text-lg md:text-xl font-bold text-white tracking-tight">EZUP<span className="text-[#6C5CE7]">.</span></span>
+                <span className="text-lg md:text-xl font-bold text-white tracking-tight">BKSOFT<span className="text-[#6C5CE7]">.</span></span>
               </NavLink>
             </div>
 
@@ -260,39 +260,63 @@ interface FooterProps {
 }
 
 const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <footer className="bg-[#050505] border-t border-white/10 py-12 mt-auto text-white">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded bg-[#6C5CE7] flex items-center justify-center">
-              <Icon icon="solar:code-square-bold" className="text-white" width="20" />
+        <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 mb-8 text-center md:text-left">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-2 justify-center md:justify-start">
+              <div className="w-8 h-8 rounded bg-[#6C5CE7] flex items-center justify-center">
+                <Icon icon="solar:code-square-bold" className="text-white" width="20" />
+              </div>
+              <span className="text-xl font-bold text-white">BKSOFT.</span>
             </div>
-            <span className="text-xl font-bold text-white">EZUP.</span>
+            {language === 'ko' ? (
+              <div className="text-slate-400 text-sm leading-relaxed max-w-2xl">
+                <p>비케이소프트 | 대표자: 백수현 | 사업자등록번호: 268-86-02836</p>
+                <p>대표전화: 070-4209-0119 | E Mail : dev@bksw.co.kr</p>
+                <p>주소 : 의왕시 7층 703호</p>
+              </div>
+            ) : (
+              <div className="text-slate-400 text-sm leading-relaxed max-w-2xl">
+                <p>Company: BK Soft Co., Ltd. (formerly EzUpSoft)</p>
+                <p>Address: 703, 82 Anyangpangyo-ro, Uiwang-si, Gyeonggi-do</p>
+                <p>Email: dev@bksw.co.kr</p>
+              </div>
+            )}
           </div>
-          <div className="flex items-center gap-6 text-slate-400">
-            <a 
-              href="/catchnotes/terms.html" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-sm font-medium hover:text-[#6C5CE7] transition-colors"
-            >
-              {t('legal.terms_title')}
-            </a>
-            <a 
-              href="/catchnotes/privacy.html" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-sm font-bold text-slate-300 hover:text-[#6C5CE7] transition-colors underline underline-offset-4 decoration-indigo-500/50"
-            >
-              {t('legal.privacy_title')}
+
+          <div className="flex flex-col gap-4 items-center md:items-end">
+            <div className="flex items-center gap-6 text-slate-400">
+              <a 
+                href="/catchnotes/terms.html" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-sm font-medium hover:text-[#6C5CE7] transition-colors"
+              >
+                {t('legal.terms_title')}
+              </a>
+              <a 
+                href="/catchnotes/privacy.html" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-sm font-bold text-slate-300 hover:text-[#6C5CE7] transition-colors underline underline-offset-4 decoration-indigo-500/50"
+              >
+                {t('legal.privacy_title')}
+              </a>
+            </div>
+            
+            <a href="https://www.bksw.co.kr/" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-slate-400 hover:text-white border border-white/10 px-4 py-2 rounded flex items-center gap-2 transition-colors">
+              <Icon icon="solar:link-bold" /> Family Site: BKSW
             </a>
           </div>
         </div>
+        
         <div className="border-t border-white/10 pt-8 flex flex-col items-center">
-          <p className="text-slate-500 text-sm text-center">&copy; {new Date().getFullYear()} {t('common.copyright')}</p>
-          <p className="text-slate-600 text-xs mt-2 text-center max-w-lg mx-auto">{t('common.demo_note')}</p>
+          <p className="text-slate-500 text-sm text-center">
+            Copyright &copy; 2021 (주)비케이소프트 All rights reserved. Designed By ADS&SOFT.
+          </p>
         </div>
       </div>
     </footer>

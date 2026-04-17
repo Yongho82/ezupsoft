@@ -22,8 +22,8 @@ export const fr = {
     reliability_privacy: "FIABILITÉ & CONFIDENTIALITÉ",
     click_to_upload: "Cliquer pour uploader ou glisser-déposer",
     file_types: "SVG, PNG, JPG ou GIF (max. 10Mo)",
-    copyright: "EZUP. Tous droits réservés.",
-    demo_note: "EZUP est un projet de démonstration. Toutes les marques appartiennent à leurs propriétaires respectifs."
+    copyright: "BKSOFT. Tous droits réservés.",
+    demo_note: "BKSOFT est un projet de démonstration. Toutes les marques appartiennent à leurs propriétaires respectifs."
   },
   home: {
     core_tech: "Technologies",
@@ -57,7 +57,7 @@ export const fr = {
     read_more: "En savoir plus",
     product_html_label: "HTML Studio",
     product_html_sub: "Outils Développeur",
-    product_html_title: "EZUP STUDIO v2.1",
+    product_html_title: "BKSOFT STUDIO v2.1",
     product_html_desc: "Rendu HTML/CSS en temps réel",
     product_pdf_label: "PDF Tools",
     product_pdf_sub: "Design & Utilitaire",
@@ -68,9 +68,9 @@ export const fr = {
     product_catch_title: "APPLICATION CATCH POUR WINDOWS",
     product_catch_desc: "OCR & Capture défilante",
     cta_main_title: "Travaillez plus vite.",
-    cta_main_desc: "Rejoignez des milliers de créateurs qui utilisent EZUP chaque jour.",
+    cta_main_desc: "Rejoignez des milliers de créateurs qui utilisent BKSOFT chaque jour.",
     cta_main_btn: "Commencer gratuitement",
-    footer_rights: "EZUP. Tous droits réservés."
+    footer_rights: "BKSOFT. Tous droits réservés."
   },
   html: {
     title: "Live HTML Studio",
@@ -221,7 +221,7 @@ export const fr = {
   },
   testimonials: {
     title: "Apprécié par tous ceux qui\nvalorisent l'efficacité",
-    subtitle: "Découvrez pourquoi les outils EZUP sont essentiels au quotidien.",
+    subtitle: "Découvrez pourquoi les outils BKSOFT sont essentiels au quotidien.",
     roles: {
       frontend: "Dév Frontend",
       pm: "Chef de Produit",
@@ -238,7 +238,7 @@ export const fr = {
     r4: "La fidélité visuelle du HTML vers image est bluffante.",
     r5: "Fusionner les PDF est devenu un jeu d'enfant.",
     r6: "Capture est léger et ne ralentit pas mon système.",
-    r7: "EZUP a réduit mes PDF de 70% sans perte de qualité.",
+    r7: "BKSOFT a réduit mes PDF de 70% sans perte de qualité.",
     r8: "L'extraction de texte accélère ma documentation."
   },
   submit: {

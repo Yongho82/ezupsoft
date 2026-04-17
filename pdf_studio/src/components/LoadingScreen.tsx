@@ -40,7 +40,7 @@ export const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
             <div className="text-red-500 w-20 h-20 mb-6">
                 {ICONS.pdfFile} 
             </div>
-            <h1 className="text-2xl font-bold text-slate-800 mb-4">EZUP PDF STUDIO</h1>
+            <h1 className="text-2xl font-bold text-slate-800 mb-4">BKSOFT PDF STUDIO</h1>
             <p className="text-lg text-slate-600 mb-8">
                 {t('loadingScreen.message')}
             </p>
