@@ -10,69 +10,72 @@ export const CatchNotesPage: React.FC = () => {
     return (
         <div className="w-full bg-[#f8f9ff] text-[#0b1c30] selection:bg-[#004ac6]/20 overflow-x-hidden font-sans">
             
-            {/* --- Hero Section --- */}
-            <section className="relative pt-32 pb-32 md:pt-48 md:pb-56 px-6 overflow-hidden bg-[radial-gradient(circle_at_top_right,_rgba(98,250,227,0.08),_transparent),radial-gradient(circle_at_bottom_left,_rgba(0,74,198,0.05),_transparent)]">
-                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
-                    <div className="space-y-8 animate-fade-in-up">
-                        <div className="inline-flex items-center gap-2 bg-[#62fae3]/10 text-[#006b5f] px-4 py-1.5 rounded-full border border-[#62fae3]/30">
-                            <Icon icon="material-symbols:auto-awesome-rounded" className="text-sm" />
-                            <span className="text-[11px] font-bold uppercase tracking-widest">{t('catch_notes.badge')}</span>
-                        </div>
-                        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1]">
-                            {t('catch_notes.hero_title')},<br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#004ac6] to-[#006b5f]">캐치노트</span>
+            {/* --- Hero Section (Image Reference Style) --- */}
+            <section className="relative min-h-[90vh] flex items-center bg-[#6B99FE] overflow-hidden px-8 py-20">
+                {/* Background Large Arrow Pattern */}
+                <div className="absolute right-[-10%] top-1/2 -translate-y-1/2 w-[70%] h-full opacity-20 pointer-events-none select-none">
+                    <svg viewBox="0 0 100 100" className="w-full h-full fill-white">
+                        <path d="M0,45 L70,45 L70,25 L100,50 L70,75 L70,55 L0,55 Z" />
+                    </svg>
+                </div>
+
+                <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+                    
+                    {/* Left: Huge Text */}
+                    <div className="text-white space-y-1 animate-fade-in-up">
+                        <h1 className="text-7xl md:text-8xl lg:text-[10rem] font-black leading-[0.85] tracking-tighter mix-blend-overlay">
+                            {t('catch_notes.hero_text_1')}<br />
+                            {t('catch_notes.hero_text_2')}<br />
+                            {t('catch_notes.hero_text_3')}<br />
                         </h1>
-                        <p className="text-lg text-slate-500 max-w-lg leading-relaxed">
-                            {t('catch_notes.hero_desc')}
-                        </p>
-                        <div className="flex flex-col gap-8 pt-4">
-                            <div className="flex flex-col sm:flex-row gap-4">
-                                <button className="bg-gradient-to-r from-[#004ac6] to-[#3cddc7] text-white px-10 py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 hover:shadow-2xl hover:shadow-blue-600/30 transition-all active:scale-95">
-                                    {t('catch_notes.download_btn')}
-                                    <Icon icon="material-symbols:download-rounded" />
-                                </button>
-                                <button className="border border-[#004ac6] text-[#004ac6] px-10 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-all">
-                                    {t('catch_notes.explore_btn')}
-                                </button>
+                        <h2 className="text-4xl md:text-5xl lg:text-[5rem] font-black leading-none tracking-tight pt-4">
+                            {t('catch_notes.hero_text_4')}<br />
+                            {t('catch_notes.hero_text_5')}
+                        </h2>
+                    </div>
+
+                    {/* Center: Floating Phones */}
+                    <div className="relative flex items-center justify-center h-[500px] md:h-[700px] w-full max-w-2xl">
+                        {/* Rear Phone */}
+                        <div className="absolute transform -translate-x-12 -translate-y-10 -rotate-6 animate-float" style={{ animationDelay: '0.5s' }}>
+                            <div className="w-[260px] md:w-[320px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-3 border-[4px] border-slate-800">
+                                <div className="w-full h-full bg-[#1A1A1A] rounded-[2rem] overflow-hidden flex flex-col items-center justify-center p-4">
+                                    <Icon icon="solar:camera-bold" className="text-white/20 mb-4" width="48" />
+                                    <p className="text-white/20 text-[10px] font-bold tracking-widest text-center">YOUR UI HERE</p>
+                                </div>
                             </div>
-                            <div className="flex flex-col gap-3">
-                                <a className="flex items-center gap-2 text-slate-500 hover:text-[#004ac6] transition-colors" href="#">
-                                    <Icon icon="material-symbols:smartphone-outline" className="text-lg" />
-                                    <span className="text-sm font-medium">{t('catch_notes.mobile_app')}</span>
-                                </a>
-                                <a className="flex items-center gap-2 text-slate-500 hover:text-[#004ac6] transition-colors" href="#">
-                                    <Icon icon="material-symbols:laptop-mac-outline" className="text-lg" />
-                                    <span className="text-sm font-medium">{t('catch_notes.pc_app')}</span>
-                                </a>
+                        </div>
+                        {/* Front Phone */}
+                        <div className="absolute transform translate-x-16 translate-y-10 rotate-3 animate-float-slow">
+                            <div className="w-[270px] md:w-[340px] aspect-[9/19.5] bg-black rounded-[3rem] p-3 border-[4px] border-slate-800">
+                                <div className="w-full h-full bg-[#F5F5F5] rounded-[2.5rem] overflow-hidden flex flex-col items-center justify-center p-6">
+                                    <div className="w-16 h-16 rounded-full bg-[#6B99FE]/10 flex items-center justify-center mb-6">
+                                         <Icon icon="solar:chart-square-bold" className="text-[#6B99FE]" width="40" />
+                                    </div>
+                                    <p className="text-[#6B99FE]/40 text-xs font-black tracking-widest text-center uppercase">App Experience</p>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <div className="relative flex justify-center lg:justify-end animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                        <div className="relative w-full max-w-md animate-float">
-                            <div className="rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.15)] border-[12px] border-white bg-white">
-                                <img 
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2wIGrDqAg84IcRqEXO0QJZdVb5oRLukx-oka09jIvclr9u-vMKUMLELoObLFGw7fyQdpH8WG8GTPFfF4At_8IbOSC37CjNNdxg8qmHL8MIzB5cTTJRnPuG36uFqX3oYb7dTFnoZkb51npLlkx9cIW2rN0l866DFYWxj68Trfv90hH3W2x7Ho_LMibQfU7SWEJBDXLRn99IxUwXkfux3QPKcRUw5wMRrwuXrSehcxo-uritSnuTbRYR7f71Eh-IMKmaIgR_TNnhwt5" 
-                                    alt="Hero Illustration" 
-                                    className="w-full h-auto" 
-                                />
-                            </div>
-                            {/* Floating elements */}
-                            <div className="absolute -top-10 -right-10 bg-white/60 backdrop-blur-xl p-5 rounded-2xl shadow-xl border border-white/60 hidden md:block">
-                                <Icon icon="material-symbols:edit-note-rounded" className="text-[#004ac6] text-4xl" />
-                            </div>
-                            <div className="absolute -bottom-12 -left-12 bg-white/60 backdrop-blur-xl p-6 rounded-3xl shadow-2xl border border-white/60 hidden md:block max-w-xs">
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#004ac6] to-[#3cddc7] flex items-center justify-center text-white">
-                                        <Icon icon="material-symbols:cloud-sync-rounded" width="24" />
-                                    </div>
-                                    <div>
-                                        <div className="text-sm font-bold text-[#004ac6]">기록 동기화 완료</div>
-                                        <div className="text-[11px] text-slate-500">모든 디바이스 실시간 연동 중</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    {/* Bottom Right: Store Badges */}
+                    <div className="absolute bottom-8 right-8 flex gap-6 items-end animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
+                         {/* App Store Mockup */}
+                         <div className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors">
+                             <Icon icon="solar:apple-bold" className="text-white text-3xl" />
+                             <div className="text-left">
+                                 <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Download on the</p>
+                                 <p className="text-lg font-black text-white leading-tight">App Store</p>
+                             </div>
+                         </div>
+                         {/* Website Mockup */}
+                         <div className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors">
+                             <Icon icon="solar:globus-bold" className="text-white text-3xl" />
+                             <div className="text-left">
+                                 <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Download on the</p>
+                                 <p className="text-lg font-black text-white leading-tight">Website</p>
+                             </div>
+                         </div>
                     </div>
                 </div>
             </section>

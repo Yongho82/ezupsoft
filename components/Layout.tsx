@@ -94,9 +94,7 @@ const Header: React.FC = () => {
       ? 'bg-transparent border-transparent py-2'
       : 'bg-black border-b border-white/5 py-2';
 
-  const roundedClass = isAppPage
-    ? ''
-    : 'rounded-bl-[30px] rounded-br-[30px] md:rounded-bl-none md:rounded-br-[50px]';
+  const roundedClass = '';
 
   return (
     <>

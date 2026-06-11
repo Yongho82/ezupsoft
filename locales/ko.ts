@@ -561,6 +561,13 @@ export const ko = {
     cta_stats: "30,000명 이상의 유저가 캐치노트와 함께 성장하고 있습니다.",
 
     // Footer
-    copyright_desc: "© 2024 CatchNotes. Designed for Intelligent Flow. All rights reserved."
+    copyright_desc: "© 2024 CatchNotes. Designed for Intelligent Flow. All rights reserved.",
+    
+    // Hero New Style (Image Request)
+    hero_text_1: "LOOK",
+    hero_text_2: "AT",
+    hero_text_3: "YOUR",
+    hero_text_4: "EXPERIENCE &",
+    hero_text_5: "REMIND"
   }
 };
