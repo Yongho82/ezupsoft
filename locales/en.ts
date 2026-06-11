@@ -490,10 +490,10 @@ export const en = {
     pc_app: "PC Sync Program - Microsoft Store",
 
     // Section 1: All-in-one Diary
-    feat_1_title: "All-in-one Diary",
-    feat_1_desc: "From diaries, memos, notes, to scraps. Integrate all scattered records into a single workflow. It is an intelligent repository that stores your thoughts and information most systematically.",
-    feat_1_item1: "Integrated Record Management",
-    feat_1_item2: "Powerful Smart Search & Tagging",
+    feat_1_title: "Why isn't there an all-in-one diary?",
+    feat_1_desc: "You need to write a diary, take notes, scrap interesting things, and jot down ideas... But why isn't there a single app that manages it all perfectly? CatchNotes was born to solve this. From integrated search to intuitive classification, we connect all your fragmented records into one seamless experience.",
+    feat_1_item1: "Integrated Recording System",
+    feat_1_item2: "Powerful Filtering & Search",
 
     // Section 2: Chat Notes
     feat_2_title: "Chat Notes",

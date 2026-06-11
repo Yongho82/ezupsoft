@@ -86,35 +86,93 @@ export const CatchNotesPage: React.FC = () => {
                     <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
                 </svg>
             </div>
-
-            {/* --- Section 1: All-in-one Diary --- */}
-            <section className="py-32 px-6 bg-white relative">
-                <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-                        <div className="order-2 lg:order-1 relative">
-                            <div className="absolute -inset-4 bg-[#004ac6]/5 rounded-[40px] rotate-2"></div>
-                            <img 
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdnoR5r-tMGOKJyLHyZ6lxrRgG7LhpTHdT4fQUPZczEqoStx8bXJ9qshu_8Oee7kH_5OnYCYzC9IYHmrFkZNe6qm_uBYMTsga_2cM__5MqSUuITq6qI-sPatNX7kUChw_Hr6NV_D3_WGlwKV6Bu74k5sF7qug94NV2tUIGX-FnTGewNN_t2dd78SNOXpqyK403OQioYn6buoKQPKyzey_wWRoTfIVOo6WFfrRnqGm-ox_JFXfIjDKWq8jOEcnYi_Kp5NXtFPGJSeMf" 
-                                alt="All-in-one diary" 
-                                className="relative z-10 rounded-3xl shadow-2xl border border-slate-100" 
-                            />
-                        </div>
-                        <div className="order-1 lg:order-2 space-y-8 animate-fade-in-up">
-                            <Icon icon="material-symbols:auto-stories-rounded" className="text-6xl text-[#004ac6]" />
-                            <h2 className="text-4xl lg:text-5xl font-bold tracking-tight leading-tight">{t('catch_notes.feat_1_title')}</h2>
-                            <p className="text-xl text-slate-500 leading-relaxed max-w-xl">
-                                {t('catch_notes.feat_1_desc')}
-                            </p>
-                            <div className="grid grid-cols-1 gap-4 pt-4">
-                                {[t('catch_notes.feat_1_item1'), t('catch_notes.feat_1_item2')].map((item, i) => (
-                                    <div key={i} className="flex items-center gap-4 p-5 bg-[#f8f9ff] rounded-2xl transition-transform hover:scale-105">
-                                        <Icon icon={i === 0 ? "material-symbols:dynamic-feed-rounded" : "material-symbols:search-insights-rounded"} className="text-2xl text-[#004ac6]" />
-                                        <span className="text-lg font-bold">{item}</span>
+            {/* --- Section 1: All-in-one Diary (Overview Style) --- */}
+            <section className="py-32 px-6 bg-white overflow-hidden">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    
+                    {/* Left: Circle & Floating 3D Objects (Static) */}
+                    <div className="relative flex items-center justify-center h-[500px] md:h-[650px] order-2 lg:order-1">
+                        {/* Large Background Circle */}
+                        <div className="absolute left-[-100px] md:left-[-150px] w-[500px] h-[500px] md:w-[700px] md:h-[700px] bg-slate-100 rounded-full" />
+                        
+                        {/* Static elements */}
+                        <div className="relative w-full h-full flex items-center justify-center">
+                            
+                            {/* Main iPhone */}
+                            <div className="z-20 transform -translate-x-10 translate-y-4">
+                                <div className="w-[200px] md:w-[280px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-2.5 shadow-xl border-[3px] border-slate-300">
+                                    <div className="w-full h-full bg-white rounded-[2rem] overflow-hidden flex flex-col items-center justify-center">
+                                         <div className="text-[#FF8C00] font-black text-2xl tracking-tighter">캐치노트</div>
                                     </div>
-                                ))}
+                                </div>
+                            </div>
+
+                            {/* Secondary iPhone */}
+                            <div className="absolute z-10 transform translate-x-20 translate-y-10 rotate-12">
+                                <div className="w-[200px] md:w-[280px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-2.5 shadow-xl border-[3px] border-slate-300">
+                                    <div className="w-full h-full bg-slate-50 rounded-[2rem] overflow-hidden p-4">
+                                        <div className="w-full h-32 bg-slate-200 rounded-xl mb-4" />
+                                        <div className="space-y-2">
+                                            <div className="w-full h-3 bg-slate-300 rounded" />
+                                            <div className="w-2/3 h-3 bg-slate-300 rounded" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Icons (Static) */}
+                            <div className="absolute top-10 right-20 z-0">
+                                <div className="w-32 h-32 rounded-full bg-blue-500 shadow-inner flex items-center justify-center p-4">
+                                    <Icon icon="twemoji:globe-showing-asia-australia" width="80" />
+                                </div>
+                            </div>
+                            <div className="absolute left-10 top-1/4 z-30">
+                                <Icon icon="twemoji:trophy" width="70" />
+                            </div>
+                            <div className="absolute bottom-1/4 left-20 z-30">
+                                <div className="p-4 bg-white rounded-2xl shadow-lg flex flex-col items-center border border-slate-100">
+                                     <span className="text-[10px] font-black text-blue-500">OCT</span>
+                                     <span className="text-3xl font-black text-slate-800">25</span>
+                                </div>
+                            </div>
+                            <div className="absolute bottom-10 right-10 z-30">
+                                <Icon icon="twemoji:books" width="90" />
                             </div>
                         </div>
                     </div>
+
+                    {/* Right: Storytelling Text */}
+                    <div className="space-y-8 order-1 lg:order-2">
+                        <div className="space-y-4">
+                            <span className="text-[#FF8C00] font-black text-xl uppercase tracking-widest block">Overview</span>
+                            <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">
+                                {t('catch_notes.feat_1_title')}
+                            </h2>
+                        </div>
+                        <div className="space-y-6 text-slate-600 text-lg leading-relaxed max-w-xl">
+                            <p className="font-bold text-slate-800">
+                                {t('catch_notes.feat_1_desc').split('? ')[0]}?
+                            </p>
+                            <p>
+                                {t('catch_notes.feat_1_desc').split('? ')[1]}
+                            </p>
+                        </div>
+                        <div className="flex flex-col gap-4 pt-4">
+                            <div className="flex items-center gap-4 group">
+                                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#FF8C00] transition-colors group-hover:bg-[#FF8C00] group-hover:text-white">
+                                    <Icon icon="solar:check-read-linear" width="24" />
+                                </div>
+                                <span className="text-lg font-bold text-slate-800">{t('catch_notes.feat_1_item1')}</span>
+                            </div>
+                            <div className="flex items-center gap-4 group">
+                                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#FF8C00] transition-colors group-hover:bg-[#FF8C00] group-hover:text-white">
+                                    <Icon icon="solar:magnifer-linear" width="24" />
+                                </div>
+                                <span className="text-lg font-bold text-slate-800">{t('catch_notes.feat_1_item2')}</span>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </section>
 
