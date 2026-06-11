@@ -478,42 +478,62 @@ export const en = {
     }
   },
   catch_notes: {
+    badge: "Smart Intelligent Flow",
     title: "CatchNotes",
-    badge: "MOBILE APP",
-    desc: "Archive every moment perfectly, the safest private cloud memo system.",
-    download_btn: "Get Started Now",
-    tech_tagline: "The next-gen note where Apple-style minimalism meets powerful sync.",
-    sync_title: "Your Data, Your Drive",
-    sync_desc: "CatchNotes does not store your data on company servers. It securely syncs and backups only to your personal Google Drive space.",
-    feat_title: "Productivity Reimagined",
-    feat_subtitle: "Value beyond features, 6 core systems of CatchNotes.",
+    hero_title: "All records and management in one place",
+    hero_desc: "Write a diary like chatting, and manage your habits and schedules systematically. We will organize your thoughts perfectly.",
+    
+    download_btn: "Download",
+    explore_btn: "Explore Features",
+    
+    mobile_app: "Mobile App - Google Play Store",
+    pc_app: "PC Sync Program - Microsoft Store",
 
-    // 1. Smart Multi-Note System
-    feat_1: "Smart Multi-Note System",
-    feat_1_desc: "Supports 4 modes (Memo, Diary, Board, Scrap) with rich text editor and voice-to-text.",
+    // Section 1: All-in-one Diary
+    feat_1_title: "All-in-one Diary",
+    feat_1_desc: "From diaries, memos, notes, to scraps. Integrate all scattered records into a single workflow. It is an intelligent repository that stores your thoughts and information most systematically.",
+    feat_1_item1: "Integrated Record Management",
+    feat_1_item2: "Powerful Smart Search & Tagging",
 
-    // 2. AI Productivity Assistant
-    feat_2: "AI Productivity Assistant",
-    feat_2_desc: "Maximize productivity with AI-driven Q&A based on your notes and smart writing tools.",
+    // Section 2: Chat Notes
+    feat_2_title: "Chat Notes",
+    feat_2_desc: "Write as comfortably as talking to a friend. A continuous recording system that perfectly logs in chronological order builds your informal short thoughts into a precious daily life.",
+    feat_2_item1_title: "Stress-free Recording",
+    feat_2_item1_desc: "Immediately whenever you think of it with a familiar messenger-like UI.",
+    feat_2_item2_title: "Auto Timeline Creation",
+    feat_2_item2_desc: "The writing time is automatically recorded to understand the flow of the day at a glance.",
 
-    // 3. Perfect Cloud Sync
-    feat_3: "Perfect Cloud Sync",
-    feat_3_desc: "100% secure cross-device data merging and backup through Google Drive integration.",
+    // Section 3: My Routine
+    feat_3_title: "My Routine",
+    feat_3_desc: "Daily habits for a better tomorrow. Beyond simple checklists, set routines tailored to your lifestyle and visually check your achievement rates. Steady practice becomes growth.",
+    feat_3_item1: "Daily Habit Tracker",
+    feat_3_item2: "Achievement Data Dashboard",
 
-    // 4. Routine & Todo Management
-    feat_4: "Routine & Todo Manager",
-    feat_4_desc: "Visualize your growth with integrated todo lists, routine trackers, and precision reports.",
+    // Section 4: Todo Board
+    feat_4_title: "Todo Board",
+    feat_4_desc: "Manage today's tasks more intuitively. Freely arrange and manage tasks on the board according to importance and deadline. We help you stay on top of priorities even in busy schedules.",
+    feat_4_item1: "Intuitive Drag & Drop Board",
+    feat_4_item2: "Customized Notifications by Priority",
+    feat_4_item3: "Task Grouping by Project Units",
 
-    // 5. Ultimate Security & Privacy
-    feat_5: "Ultimate Privacy Guard",
-    feat_5_desc: "Perfectly protect your records with FaceID/Fingerprint login and Master Key system.",
+    // Section 5: Security
+    feat_5_title: "Thorough Security",
+    feat_5_desc: "Your records should belong only to you. We provide a multi-layered security system that allows you to lock individual menus, posts, or important memos.",
+    feat_5_item1: "Menu Lock",
+    feat_5_item2: "Post Hiding",
+    feat_5_item3: "Individual Passwords",
 
-    // 6. Premium Customization
-    feat_6: "Premium Customization",
-    feat_6_desc: "Experience dozens of themes like Strawberry/Dark mode and dynamic Bloom Menu UI.",
+    // Section 6: Privacy
+    feat_6_title: "Data Privacy",
+    feat_6_desc: "CatchNotes does not store your data on any separate server. All records are stored only on your device (local storage) and safely backed up/synced only through personal Google Drive integration.",
+    feat_6_sync_label: "Google Drive Sync Enabled",
 
-    cta_title: "Experience CatchNotes now.",
-    cta_desc: "The safest and smartest way to keep your thoughts.",
-    cta_btn: "Download on App Store"
+    // Final CTA
+    cta_title: "Experience the joy of new seamless recording right now!",
+    cta_btn: "Start for Free",
+    cta_stats: "Over 30,000 users are growing with CatchNotes.",
+
+    // Footer
+    copyright_desc: "© 2024 CatchNotes. Designed for Intelligent Flow. All rights reserved."
   }
 };

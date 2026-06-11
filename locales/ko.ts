@@ -505,42 +505,62 @@ export const ko = {
     }
   },
   catch_notes: {
+    badge: "Smart Intelligent Flow",
     title: "캐치노트 (CatchNotes)",
-    badge: "모바일 앱",
-    desc: "가장 완벽한 순간의 기록, 가장 안전한 개인용 클라우드 메모장",
-    download_btn: "지금 시작하기",
-    tech_tagline: "애플 스타일의 미니멀리즘과 강력한 동기화가 만난 차세대 노트.",
-    sync_title: "Your Data, Your Drive",
-    sync_desc: "캐치노트는 사용자의 데이터를 회사의 서버에 저장하지 않습니다. 오직 사용자 본인의 Google Drive 개인 공간에 직접 동기화하여 백업합니다.",
-    feat_title: "Productivity Reimagined",
-    feat_subtitle: "기능 그 이상의 가치, 캐치노트의 6가지 핵심 시스템.",
+    hero_title: "일상의 모든 기록과 관리를 한곳에",
+    hero_desc: "채팅하듯 일기를 쓰고, 습관과 일정을 체계적으로 관리해 보세요. 당신의 생각을 가장 완벽하게 정리해 드립니다.",
+    
+    download_btn: "다운로드",
+    explore_btn: "기능 둘러보기",
+    
+    mobile_app: "모바일앱 - 구글 플레이스토어",
+    pc_app: "PC연동프로그램 - 마이크로소프트 스토어",
 
-    // 1. 스마트 멀티 노트 시스템
-    feat_1: "스마트 멀티 노트 시스템",
-    feat_1_desc: "메모, 다이어리, 보드, 스크랩 4가지 모드와 리치 텍스트 편집기, 보이스 변환까지 지원합니다.",
+    // Section 1: All-in-one Diary
+    feat_1_title: "올인원 다이어리",
+    feat_1_desc: "일기, 메모, 노트, 그리고 스크랩까지. 분산된 모든 기록을 하나의 워크플로우로 통합하세요. 당신의 생각과 정보를 가장 체계적으로 보관하는 지능형 저장소입니다.",
+    feat_1_item1: "통합 기록 관리 시스템",
+    feat_1_item2: "강력한 스마트 검색 및 태깅",
 
-    // 2. AI 지능형 생산성 비서
-    feat_2: "AI 지능형 생산성 비서",
-    feat_2_desc: "내 노트를 기반으로 한 지능형 질문/답변과 글쓰기 도구로 생산성을 극대화하세요.",
+    // Section 2: Chat Notes
+    feat_2_title: "채팅노트",
+    feat_2_desc: "친구와 대화하듯 편하게 적으세요. 시간 순서대로 완벽하게 기록되는 연속 기록장 시스템이 당신의 격식 없는 짧은 생각들을 소중한 일상으로 쌓아줍니다.",
+    feat_2_item1_title: "스트레스 없는 기록",
+    feat_2_item1_desc: "메신저처럼 익숙한 UI로 생각날 때마다 바로바로.",
+    feat_2_item2_title: "자동 타임라인 생성",
+    feat_2_item2_desc: "작성 시점이 자동으로 기록되어 하루의 흐름을 한눈에 파악.",
 
-    // 3. 완벽한 클라우드 동기화
-    feat_3: "완벽한 클라우드 동기화",
-    feat_3_desc: "구글 드라이브(Google Drive) 연동으로 기기 간 100% 안전한 데이터 병합과 백업을 보장합니다.",
+    // Section 3: My Routine
+    feat_3_title: "마이루틴",
+    feat_3_desc: "더 나은 내일을 만드는 매일의 습관. 단순한 체크리스트를 넘어, 당신의 생활 패턴에 맞춘 루틴을 설정하고 달성률을 시각적으로 확인하세요. 꾸준한 실천이 성장이 됩니다.",
+    feat_3_item1: "데일리 습관 트래커",
+    feat_3_item2: "성취 데이터 대시보드",
 
-    // 4. 루틴 및 할 일 관리
-    feat_4: "루틴 & 할 일 관리",
-    feat_4_desc: "할 일 리스트와 루틴 트래커, 정밀 데이터 리포트로 당신의 성장을 시각화합니다.",
+    // Section 4: Todo Board
+    feat_4_title: "투두보드",
+    feat_4_desc: "오늘 할 일을 더 직관적으로. 할 일의 중요도와 기한에 따라 보드 위에서 자유롭게 배치하고 관리하세요. 복잡한 일정 속에서도 우선순위를 놓치지 않게 도와드립니다.",
+    feat_4_item1: "직관적인 드래그 앤 드롭 보드",
+    feat_4_item2: "중요도별 맞춤 알림 설정",
+    feat_4_item3: "프로젝트 단위의 태스크 그룹화",
 
-    // 5. 철통 보안 및 프라이버시
-    feat_5: "철통 보안 프라이버시",
-    feat_5_desc: "FaceID/지문 인식 연동과 마스터 키 시스템으로 당신의 기록을 완벽하게 보호합니다.",
+    // Section 5: Security
+    feat_5_title: "철저한 보안",
+    feat_5_desc: "당신의 기록은 당신만의 것이어야 합니다. 메뉴별 잠금은 물론, 특정 게시물이나 중요한 메모를 개별적으로 잠그거나 숨길 수 있는 다층 보안 시스템을 제공합니다.",
+    feat_5_item1: "메뉴 잠금",
+    feat_5_item2: "게시물 숨김",
+    feat_5_item3: "개별 비밀번호",
 
-    // 6. 프리미엄 커스터마이징
-    feat_6: "프리미엄 커스터마이징",
-    feat_6_desc: "딸기 테마, 다크 모드 등 수십 가지 테마와 역동적인 블룸 메뉴 UI를 경험하세요.",
+    // Section 6: Privacy
+    feat_6_title: "데이터 프라이버시",
+    feat_6_desc: "캐치노트는 별도의 서버에 당신의 데이터를 저장하지 않습니다. 모든 기록은 오직 당신의 기기(로컬 스토리지)에 보관되며, 개인 구글 드라이브 연동을 통해서만 안전하게 백업 및 동기화됩니다.",
+    feat_6_sync_label: "Google Drive Sync Enabled",
 
-    cta_title: "지금 캐치노트를 경험해보세요.",
-    cta_desc: "당신의 생각을 가장 안전하고 똑똑하게 보관하는 방법.",
-    cta_btn: "앱 스토어 다운로드"
+    // Final CTA
+    cta_title: "지금 바로 끊김 없는 새로운 기록의 즐거움을 경험해 보세요!",
+    cta_btn: "무료로 시작하기",
+    cta_stats: "30,000명 이상의 유저가 캐치노트와 함께 성장하고 있습니다.",
+
+    // Footer
+    copyright_desc: "© 2024 CatchNotes. Designed for Intelligent Flow. All rights reserved."
   }
 };
