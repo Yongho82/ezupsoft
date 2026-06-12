@@ -3,11 +3,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Icon } from '@iconify/react';
 
 const IMAGES = [
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDJBN9smdg6Ec4gKDnerWopPEN-n9K6vuuqoe1xVbIBdnPC0yZOLDLQKW6Rj_oQb_Tbg8HBCbGxWOi9qM5WAQpBip-w1MQTuGYvTS2XV920qOASgqjSPACkhtbW9aQescwgfkC6WQdzPaBehc2VwKv0K_LoO34RVznLZ-HhTVpvZFgiRzWq3MnsT8S8SjrSEv_FxjCuW5IOrtMf1Yms1sLZAfsspyxSMKLoCuskOg_ewR89D5h8Yemoyha9M6Mbv_ZxwUH1xzr_26fR",
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDEfd8B-8cWD_peJd3vpbFvcGbgqKCDKJKdWV-8lvb0qD2prDOO05JtjP83tjW4zZ59WYBoEzMZ3E2CdoK8nJtF7cjdBZwVIeI75SqKO7tj-IEEwFT8GuxzKDxitjzTg0xz8CSBiBGFco3yBbJzUz_KpiXDTq28sziwqo1d0mK3aIxGf8GoUDvl2aLpKDrzvfGsLPUYO8DSnhhV1tmLDGh3r7FbWf6TcE6O7ngS3K9RlmCFy-S6U05naQzUoyWfbuSS-nuRUs3ajlZy",
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBqI3Hxqdp6bubIoXjztYYVv6aK786S4eBJ3qlraHHcA0r06izne-raZbgC1vpXifBR0Nnqi7KxrrkJrLhbiuYtOqPvHzkpDF95Y2t_WBYAs9qkYchGM4ss8-Wqoxk9G1YKel9DDeS3R3bjh76wZFROHYKCy01gB0m1RjIRT-VIyCI1Rvk8x--WSu6VmJCfPGHUhPZ8fc_Un1Kw_1sIbpi-AC1JHjHSSTYp4uQ6D8Wd2QK8osXbBgsn04EwaA-Mn_Tv41-jP68NWtGR",
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDJBN9smdg6Ec4gKDnerWopPEN-n9K6vuuqoe1xVbIBdnPC0yZOLDLQKW6Rj_oQb_Tbg8HBCbGxWOi9qM5WAQpBip-w1MQTuGYvTS2XV920qOASgqjSPACkhtbW9aQescwgfkC6WQdzPaBehc2VwKv0K_LoO34RVznLZ-HhTVpvZFgiRzWq3MnsT8S8SjrSEv_FxjCuW5IOrtMf1Yms1sLZAfsspyxSMKLoCuskOg_ewR89D5h8Yemoyha9M6Mbv_ZxwUH1xzr_26fR",
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDEfd8B-8cWD_peJd3vpbFvcGbgqKCDKJKdWV-8lvb0qD2prDOO05JtjP83tjW4zZ59WYBoEzMZ3E2CdoK8nJtF7cjdBZwVIeI75SqKO7tj-IEEwFT8GuxzKDxitjzTg0xz8CSBiBGFco3yBbJzUz_KpiXDTq28sziwqo1d0mK3aIxGf8GoUDvl2aLpKDrzvfGsLPUYO8DSnhhV1tmLDGh3r7FbWf6TcE6O7ngS3K9RlmCFy-S6U05naQzUoyWfbuSS-nuRUs3ajlZy"
+    "/img/diary_main.png",
+    "/img/diary_note.png",
+    "/img/catch_main.jpg",
+    "/img/diary_memo.png",
+    "/img/diary_scrap.png"
 ];
 
 const TOTAL = IMAGES.length;
@@ -19,22 +19,22 @@ function getCardStyle(offset: number) {
     if (abs > 2) {
         return {
             opacity: 0,
-            x: offset > 0 ? 600 : -600,
+            x: offset > 0 ? 700 : -700,
             rotateY: offset > 0 ? -60 : 60,
-            z: -300,
+            z: -400,
             scale: 0.6,
             zIndex: 0,
             pointerEvents: 'none' as const,
         };
     }
 
-    // Phone-optimized style calculation
+    // Balanced spacing for full-width layout
     const rotateY = offset === 0 ? 0 : offset > 0 ? -45 : 45;
-    const x = offset === 0 ? 0 : offset > 0 ? (abs * 140 + 60) : -(abs * 140 + 60);
-    const z = offset === 0 ? 100 : -abs * 100;
+    const x = offset === 0 ? 0 : offset > 0 ? (abs * 190 + 80) : -(abs * 190 + 80);
+    const z = offset === 0 ? 120 : -abs * 120;
     const scale = offset === 0 ? 1 : 0.85;
     const zIndex = 50 - abs * 10;
-    const opacity = 1 - abs * 0.2;
+    const opacity = 1 - abs * 0.15;
 
     return {
         opacity,
@@ -76,11 +76,11 @@ export const CatchNotesCarousel: React.FC = () => {
     };
 
     return (
-        <div className="relative w-full h-[550px] md:h-[650px] flex items-center justify-center select-none overflow-visible">
+        <div className="relative w-full h-[650px] md:h-[800px] flex items-center justify-center select-none overflow-visible px-12 md:px-20">
             {/* Stage with perspective */}
             <div 
                 className="relative w-full h-full flex items-center justify-center"
-                style={{ perspective: '1200px', transformStyle: 'preserve-3d' }}
+                style={{ perspective: '1500px', transformStyle: 'preserve-3d' }}
             >
                 {IMAGES.map((src, idx) => {
                     let offset = idx - currentIndex;
@@ -101,7 +101,7 @@ export const CatchNotesCarousel: React.FC = () => {
                                 zIndex: style.zIndex,
                             }}
                             transition={{
-                                duration: 0.8,
+                                duration: 0.85,
                                 ease: [0.25, 0.46, 0.45, 0.94],
                             }}
                             drag="x"
@@ -110,15 +110,15 @@ export const CatchNotesCarousel: React.FC = () => {
                                 if (info.offset.x > 50) handlePrev();
                                 else if (info.offset.x < -50) handleNext();
                             }}
-                            className="absolute w-[240px] md:w-[280px] aspect-[9/19.5] cursor-grab active:cursor-grabbing"
+                            className="absolute w-[300px] md:w-[360px] aspect-[1/2] cursor-grab active:cursor-grabbing"
                             style={{
                                 transformStyle: 'preserve-3d',
                                 backfaceVisibility: 'hidden',
                                 pointerEvents: style.pointerEvents,
                             }}
                         >
-                            {/* Phone Frame */}
-                            <div className="w-full h-full bg-white rounded-[2.5rem] shadow-[0_30px_60px_-12px_rgba(0,0,0,0.25)] overflow-hidden border border-slate-100 flex flex-col relative">
+                            {/* Phone Frame - Reduced Rounding */}
+                            <div className="w-full h-full bg-white rounded-[1.25rem] shadow-[0_40px_80px_-15px_rgba(0,0,0,0.2)] overflow-hidden border border-slate-100 flex flex-col relative">
                                 <img
                                     src={src}
                                     alt={`Preview ${idx}`}
@@ -149,18 +149,18 @@ export const CatchNotesCarousel: React.FC = () => {
                 ))}
             </div>
 
-            {/* Navigation Arrows (Optional, shown on hover/large screens) */}
+            {/* Navigation Arrows - Balanced Position */}
             <button 
                 onClick={handlePrev}
-                className="absolute left-[-20px] md:left-2 top-1/2 -translate-y-1/2 z-[100] w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm border border-slate-100 flex items-center justify-center shadow-lg text-slate-400 hover:text-[#6B99FE] transition-all active:scale-95"
+                className="absolute left-[-20px] md:left-[-40px] lg:left-[-60px] top-1/2 -translate-y-1/2 z-[100] w-14 h-14 rounded-full bg-white/90 backdrop-blur-sm border border-slate-100 flex items-center justify-center shadow-xl text-slate-400 hover:text-[#6B99FE] transition-all active:scale-95 group"
             >
-                <Icon icon="solar:alt-arrow-left-linear" width="24" />
+                <Icon icon="solar:alt-arrow-left-linear" width="28" className="group-hover:-translate-x-1 transition-transform" />
             </button>
             <button 
                 onClick={handleNext}
-                className="absolute right-[-20px] md:right-2 top-1/2 -translate-y-1/2 z-[100] w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm border border-slate-100 flex items-center justify-center shadow-lg text-slate-400 hover:text-[#6B99FE] transition-all active:scale-95"
+                className="absolute right-[-20px] md:right-[-40px] lg:right-[-60px] top-1/2 -translate-y-1/2 z-[100] w-14 h-14 rounded-full bg-white/90 backdrop-blur-sm border border-slate-100 flex items-center justify-center shadow-xl text-slate-400 hover:text-[#6B99FE] transition-all active:scale-95 group"
             >
-                <Icon icon="solar:alt-arrow-right-linear" width="24" />
+                <Icon icon="solar:alt-arrow-right-linear" width="28" className="group-hover:translate-x-1 transition-transform" />
             </button>
         </div>
     );

@@ -105,7 +105,7 @@ export const CatchNotesPage: React.FC = () => {
                     </div>
 
                     {/* Bottom: Full Width 3D Carousel Area */}
-                    <div className="relative w-full min-h-[600px] flex items-center justify-center">
+                    <div className="relative w-full min-h-[800px] flex items-center justify-center">
                         {/* Improved Subtle Background */}
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-50/30 to-transparent rounded-[5rem]" />
                         <div className="absolute w-[600px] h-[600px] bg-blue-50/50 rounded-full blur-[120px] -z-10" />
