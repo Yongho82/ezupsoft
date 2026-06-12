@@ -142,70 +142,89 @@ export const CatchNotesPage: React.FC = () => {
                     </div>
 
                     {/* Right: Storytelling Text */}
-                    <div className="space-y-8 order-1 lg:order-2">
+                    <div className="space-y-10 order-1 lg:order-2">
                         <div className="space-y-4">
-                            <span className="text-[#FF8C00] font-black text-xl uppercase tracking-widest block">Overview</span>
+                            <span className="text-[#6B99FE] font-black text-xl uppercase tracking-widest block">Overview</span>
                             <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">
                                 {t('catch_notes.feat_1_title')}
                             </h2>
                         </div>
-                        <div className="space-y-6 text-slate-600 text-lg leading-relaxed max-w-xl">
-                            <p className="font-bold text-slate-800">
-                                {t('catch_notes.feat_1_desc').split('? ')[0]}?
-                            </p>
-                            <p>
-                                {t('catch_notes.feat_1_desc').split('? ')[1]}
-                            </p>
-                        </div>
-                        <div className="flex flex-col gap-4 pt-4">
-                            <div className="flex items-center gap-4 group">
-                                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#FF8C00] transition-colors group-hover:bg-[#FF8C00] group-hover:text-white">
-                                    <Icon icon="solar:check-read-linear" width="24" />
+                        <p className="text-xl text-slate-700 leading-relaxed max-w-xl font-medium">
+                            {t('catch_notes.feat_1_desc')}
+                        </p>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6">
+                            {[
+                                {icon: "solar:magic-stick-3-bold-duotone", title: t('catch_notes.feat_1_item1_title'), desc: t('catch_notes.feat_1_item1_desc')},
+                                {icon: "solar:calendar-minimalistic-bold-duotone", title: t('catch_notes.feat_1_item2_title'), desc: t('catch_notes.feat_1_item2_desc')},
+                                {icon: "solar:graph-up-bold-duotone", title: t('catch_notes.feat_1_item3_title'), desc: t('catch_notes.feat_1_item3_desc')},
+                                {icon: "solar:emoji-funny-circle-bold-duotone", title: t('catch_notes.feat_1_item4_title'), desc: t('catch_notes.feat_1_item4_desc')}
+                            ].map((item, i) => (
+                                <div key={i} className="space-y-3">
+                                    <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#6B99FE]">
+                                        <Icon icon={item.icon} className="text-2xl" />
+                                    </div>
+                                    <div>
+                                        <h4 className="text-lg font-black text-slate-800 tracking-tight">{item.title}</h4>
+                                        <p className="text-slate-500 text-sm leading-relaxed mt-1">{item.desc}</p>
+                                    </div>
                                 </div>
-                                <span className="text-lg font-bold text-slate-800">{t('catch_notes.feat_1_item1')}</span>
-                            </div>
-                            <div className="flex items-center gap-4 group">
-                                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-[#FF8C00] transition-colors group-hover:bg-[#FF8C00] group-hover:text-white">
-                                    <Icon icon="solar:magnifer-linear" width="24" />
-                                </div>
-                                <span className="text-lg font-bold text-slate-800">{t('catch_notes.feat_1_item2')}</span>
-                            </div>
+                            ))}
                         </div>
                     </div>
 
                 </div>
             </section>
 
+            {/* Transition Wave 2 */}
+            <div className="relative h-24 w-full -mt-24 pointer-events-none z-10">
+                <svg className="absolute bottom-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 120" fill="#FEE500">
+                    <path d="M0,32L60,42.7C120,53,240,75,360,74.7C480,75,600,53,720,48C840,43,960,53,1080,53.3C1200,53,1320,43,1380,37.3L1440,32L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z"></path>
+                </svg>
+            </div>
+
             {/* --- Section 2: Chat Notes --- */}
-            <section className="py-32 px-6 bg-[radial-gradient(circle_at_top_right,_rgba(98,250,227,0.05),_transparent)] relative overflow-hidden">
+            <section className="py-40 px-6 bg-[#FEE500] relative overflow-hidden">
                 <div className="max-w-7xl mx-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-                        <div className="space-y-8 animate-fade-in-up">
-                            <Icon icon="material-symbols:chat-bubble-rounded" className="text-6xl text-[#006b5f]" />
-                            <h2 className="text-4xl lg:text-5xl font-bold tracking-tight leading-tight">{t('catch_notes.feat_2_title')}</h2>
-                            <p className="text-xl text-slate-500 leading-relaxed max-w-xl">
+                        
+                        {/* Left: Sensible Copywriting */}
+                        <div className="space-y-10 animate-fade-in-up">
+                            <div className="space-y-4">
+                                <div className="p-3 bg-white rounded-2xl w-fit shadow-sm">
+                                    <Icon icon="solar:chat-line-bold-duotone" className="text-4xl text-[#3C1E1E]" />
+                                </div>
+                                <h2 className="text-4xl lg:text-5xl font-black text-[#3C1E1E] leading-tight">
+                                    {t('catch_notes.feat_2_title')}
+                                </h2>
+                            </div>
+                            <p className="text-xl text-[#3C1E1E]/80 leading-relaxed max-w-xl font-bold">
                                 {t('catch_notes.feat_2_desc')}
                             </p>
+                            
                             <div className="space-y-8 pt-4">
                                 {[
-                                    {title: t('catch_notes.feat_2_item1_title'), desc: t('catch_notes.feat_2_item1_desc')},
-                                    {title: t('catch_notes.feat_2_item2_title'), desc: t('catch_notes.feat_2_item2_desc')}
+                                    {icon: "solar:walking-bold-duotone", title: t('catch_notes.feat_2_item1_title'), desc: t('catch_notes.feat_2_item1_desc')},
+                                    {icon: "solar:folder-with-files-bold-duotone", title: t('catch_notes.feat_2_item2_title'), desc: t('catch_notes.feat_2_item2_desc')},
+                                    {icon: "solar:shield-keyhole-bold-duotone", title: t('catch_notes.feat_2_item3_title'), desc: t('catch_notes.feat_2_item3_desc')}
                                 ].map((item, i) => (
-                                    <div key={i} className="flex items-start gap-4 animate-fade-in-up" style={{ animationDelay: `${0.1 * (i+1)}s` }}>
-                                        <div className="w-8 h-8 rounded-full bg-[#62fae3]/20 flex-shrink-0 flex items-center justify-center mt-1">
-                                            <Icon icon="material-symbols:check-rounded" className="text-[#006b5f] text-sm" />
+                                    <div key={i} className="flex items-start gap-5">
+                                        <div className="w-12 h-12 rounded-2xl bg-[#3C1E1E] shadow-sm flex items-center justify-center flex-shrink-0 mt-1">
+                                            <Icon icon={item.icon} className="text-[#FEE500] text-2xl" />
                                         </div>
                                         <div>
-                                            <h4 className="text-lg font-bold">{item.title}</h4>
-                                            <p className="text-slate-500 text-sm mt-1">{item.desc}</p>
+                                            <h4 className="text-xl font-black text-[#3C1E1E] tracking-tight">{item.title}</h4>
+                                            <p className="text-[#3C1E1E]/70 leading-relaxed mt-2 font-medium">{item.desc}</p>
                                         </div>
                                     </div>
                                 ))}
                             </div>
                         </div>
-                        <div className="relative flex justify-center">
-                            <div className="absolute -inset-10 bg-[#006b5f]/5 rounded-full blur-[100px] opacity-50"></div>
-                            <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border border-slate-100/50">
+
+                        {/* Right: Static Image Placeholder */}
+                        <div className="relative">
+                            <div className="absolute -inset-10 bg-[#3C1E1E]/10 rounded-full blur-[100px] opacity-20"></div>
+                            <div className="relative w-full max-w-lg mx-auto rounded-[3.5rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(60,30,30,0.2)] border-[8px] border-white bg-white">
                                 <img 
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJBN9smdg6Ec4gKDnerWopPEN-n9K6vuuqoe1xVbIBdnPC0yZOLDLQKW6Rj_oQb_Tbg8HBCbGxWOi9qM5WAQpBip-w1MQTuGYvTS2XV920qOASgqjSPACkhtbW9aQescwgfkC6WQdzPaBehc2VwKv0K_LoO34RVznLZ-HhTVpvZFgiRzWq3MnsT8S8SjrSEv_FxjCuW5IOrtMf1Yms1sLZAfsspyxSMKLoCuskOg_ewR89D5h8Yemoyha9M6Mbv_ZxwUH1xzr_26fR" 
                                     alt="Chat notes interface" 
@@ -213,74 +232,146 @@ export const CatchNotesPage: React.FC = () => {
                                 />
                             </div>
                         </div>
+
                     </div>
+                </div>
+
+                {/* Transition Wave 3 (Bottom) */}
+                <div className="absolute bottom-0 left-0 w-full h-24 overflow-hidden leading-[0] pointer-events-none">
+                    <svg className="relative block w-[calc(100%+1.3px)] h-full" preserveAspectRatio="none" viewBox="0 0 1440 120" fill="white">
+                        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+                    </svg>
                 </div>
             </section>
 
             {/* --- Section 3: My Routine --- */}
             <section className="py-32 px-6 bg-white relative overflow-hidden">
                 <div className="max-w-7xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-                        <div className="lg:col-span-5 space-y-8 animate-fade-in-up">
-                            <Icon icon="material-symbols:rebase-edit-rounded" className="text-4xl text-[#004ac6]" />
-                            <h2 className="text-4xl font-bold tracking-tight leading-tight">{t('catch_notes.feat_3_title')}</h2>
-                            <p className="text-lg text-slate-500 leading-relaxed">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                        
+                        {/* Left: Background Circle & Static Mockup */}
+                        <div className="relative flex items-center justify-center h-[500px] md:h-[650px] order-2 lg:order-1">
+                            {/* Large Background Circle */}
+                            <div className="absolute left-[-100px] md:left-[-150px] w-[500px] h-[500px] md:w-[700px] md:h-[700px] bg-blue-50 rounded-full" />
+                            
+                            <div className="relative w-full max-w-lg mx-auto">
+                                <div className="rounded-[3rem] overflow-hidden shadow-2xl border-[8px] border-white bg-white">
+                                    <img 
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEfd8B-8cWD_peJd3vpbFvcGbgqKCDKJKdWV-8lvb0qD2prDOO05JtjP83tjW4zZ59WYBoEzMZ3E2CdoK8nJtF7cjdBZwVIeI75SqKO7tj-IEEwFT8GuxzKDxitjzTg0xz8CSBiBGFco3yBbJzUz_KpiXDTq28sziwqo1d0mK3aIxGf8GoUDvl2aLpKDrzvfGsLPUYO8DSnhhV1tmLDGh3r7FbWf6TcE6O7ngS3K9RlmCFy-S6U05naQzUoyWfbuSS-nuRUs3ajlZy" 
+                                        alt="Routine management" 
+                                        className="w-full h-auto" 
+                                    />
+                                </div>
+                                {/* Static Floating Decoration (Optional, Static) */}
+                                <div className="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-blue-50">
+                                    <Icon icon="twemoji:check-mark-button" width="48" />
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Right: Storytelling Text */}
+                        <div className="space-y-8 order-1 lg:order-2">
+                            <div className="space-y-4">
+                                <span className="text-[#004ac6] font-black text-xl uppercase tracking-widest block">ROUTINE</span>
+                                <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">
+                                    {t('catch_notes.feat_3_title')}
+                                </h2>
+                            </div>
+                            <p className="text-xl text-slate-600 leading-relaxed max-w-xl font-medium">
                                 {t('catch_notes.feat_3_desc')}
                             </p>
-                            <div className="grid grid-cols-1 gap-4 pt-4">
+                            
+                            <div className="space-y-8 pt-4">
                                 {[
-                                    {icon: "material-symbols:done-all-rounded", label: t('catch_notes.feat_3_item1')},
-                                    {icon: "material-symbols:insights-rounded", label: t('catch_notes.feat_3_item2')}
+                                    {icon: "solar:calendar-date-bold-duotone", title: t('catch_notes.feat_2_item1_title'), desc: t('catch_notes.feat_3_item1_desc')}, // Using feat_3 keys
+                                    {icon: "solar:magic-stick-bold-duotone", title: t('catch_notes.feat_3_item2_title'), desc: t('catch_notes.feat_3_item2_desc')},
+                                    {icon: "solar:graph-bold-duotone", title: t('catch_notes.feat_3_item3_title'), desc: t('catch_notes.feat_3_item3_desc')}
                                 ].map((item, i) => (
-                                    <div key={i} className="flex gap-4 items-center p-5 bg-[#f8f9ff] rounded-2xl border border-blue-50/50 shadow-sm transition-transform hover:scale-105">
-                                        <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-[#004ac6]">
-                                            <Icon icon={item.icon} className="text-xl" />
+                                    <div key={i} className="flex items-start gap-5">
+                                        <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center flex-shrink-0 mt-1">
+                                            <Icon icon={item.icon} className="text-[#004ac6] text-2xl" />
                                         </div>
-                                        <span className="font-bold">{item.label}</span>
+                                        <div>
+                                            <h4 className="text-xl font-black text-slate-800 tracking-tight">{item.title}</h4>
+                                            <p className="text-slate-600 leading-relaxed mt-2">{item.desc}</p>
+                                        </div>
                                     </div>
                                 ))}
                             </div>
-                        </div>
-                        <div className="lg:col-span-7 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                            <div className="rounded-3xl overflow-hidden shadow-2xl border border-slate-100">
-                                <img 
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEfd8B-8cWD_peJd3vpbFvcGbgqKCDKJKdWV-8lvb0qD2prDOO05JtjP83tjW4zZ59WYBoEzMZ3E2CdoK8nJtF7cjdBZwVIeI75SqKO7tj-IEEwFT8GuxzKDxitjzTg0xz8CSBiBGFco3yBbJzUz_KpiXDTq28sziwqo1d0mK3aIxGf8GoUDvl2aLpKDrzvfGsLPUYO8DSnhhV1tmLDGh3r7FbWf6TcE6O7ngS3K9RlmCFy-S6U05naQzUoyWfbuSS-nuRUs3ajlZy" 
-                                    alt="Routine management" 
-                                    className="w-full h-auto" 
-                                />
+                            
+                            {/* Highlight Box */}
+                            <div className="mt-10 p-6 bg-slate-50 rounded-3xl border-l-8 border-[#004ac6]">
+                                <p className="text-slate-700 font-bold leading-relaxed italic">
+                                    " {t('catch_notes.feat_3_highlight')} "
+                                </p>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* --- Section 4: Todo Board --- */}
-            <section className="py-32 px-6 bg-[#0b1c30] text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-[#3cddc7]/5 rounded-full blur-[100px]"></div>
+            {/* Transition Wave 4 (Top of Todo Board) */}
+            <div className="relative h-24 w-full -mt-24 pointer-events-none z-10">
+                <svg className="absolute bottom-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 120" fill="#FCE4EC">
+                    <path d="M0,32L60,42.7C120,53,240,75,360,74.7C480,75,600,53,720,48C840,43,960,53,1080,53.3C1200,53,1320,43,1380,37.3L1440,32L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z"></path>
+                </svg>
+            </div>
+
+            {/* --- Section 4: Todo Board (Deeper Pink Gradient) --- */}
+            <section className="py-40 px-6 bg-gradient-to-b from-[#FCE4EC] to-[#FFF1F3] relative overflow-hidden">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-                    <div className="order-2 lg:order-1 relative group">
-                        <div className="absolute -inset-4 bg-white/5 rounded-[40px] rotate-3 transition-transform group-hover:rotate-1"></div>
-                        <img 
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqI3Hxqdp6bubIoXjztYYVv6aK786S4eBJ3qlraHHcA0r06izne-raZbgC1vpXifBR0Nnqi7KxrrkJrLhbiuYtOqPvHzkpDF95Y2t_WBYAs9qkYchGM4ss8-Wqoxk9G1YKel9DDeS3R3bjh76wZFROHYKCy01gB0m1RjIRT-VIyCI1Rvk8x--WSu6VmJCfPGHUhPZ8fc_Un1Kw_1sIbpi-AC1JHjHSSTYp4uQ6D8Wd2QK8osXbBgsn04EwaA-Mn_Tv41-jP68NWtGR" 
-                            alt="Task board" 
-                            className="relative z-10 rounded-3xl shadow-2xl filter grayscale hover:grayscale-0 transition-all duration-700" 
-                        />
-                    </div>
-                    <div className="order-1 lg:order-2 space-y-10 animate-fade-in-up">
-                        <Icon icon="material-symbols:dashboard-rounded" className="text-4xl text-[#62fae3]" />
-                        <h2 className="text-4xl lg:text-5xl font-bold tracking-tight">{t('catch_notes.feat_4_title')}</h2>
-                        <p className="text-xl text-slate-400 leading-relaxed font-medium mb-10">
+                    
+                    {/* Left: Text Content */}
+                    <div className="space-y-10 order-1">
+                        <div className="space-y-4">
+                            <div className="p-3 bg-white/80 rounded-2xl w-fit shadow-sm">
+                                <Icon icon="solar:clipboard-list-bold-duotone" className="text-4xl text-[#C2185B]" />
+                            </div>
+                            <h2 className="text-4xl lg:text-5xl font-black text-slate-900 leading-tight">
+                                {t('catch_notes.feat_4_title')}
+                            </h2>
+                        </div>
+                        <p className="text-xl text-slate-700 leading-relaxed max-w-xl font-bold">
                             {t('catch_notes.feat_4_desc')}
                         </p>
-                        <ul className="space-y-6">
-                            {[t('catch_notes.feat_4_item1'), t('catch_notes.feat_4_item2'), t('catch_notes.feat_4_item3')].map((item, i) => (
-                                <li key={i} className="flex items-center gap-3 text-slate-200">
-                                    <Icon icon="material-symbols:check-circle-rounded" className="text-[#62fae3] text-xl" />
-                                    <span className="text-lg font-bold">{item}</span>
-                                </li>
+                        
+                        <div className="space-y-8 pt-4">
+                            {[
+                                {icon: "solar:widget-bold-duotone", title: t('catch_notes.feat_4_item1_title'), desc: t('catch_notes.feat_4_item1_desc')},
+                                {icon: "solar:magic-stick-3-bold-duotone", title: t('catch_notes.feat_4_item2_title'), desc: t('catch_notes.feat_4_item2_desc')},
+                                {icon: "solar:alarm-bold-duotone", title: t('catch_notes.feat_4_item3_title'), desc: t('catch_notes.feat_4_item3_desc')}
+                            ].map((item, i) => (
+                                <div key={i} className="flex items-start gap-5">
+                                    <div className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center flex-shrink-0 mt-1">
+                                        <Icon icon={item.icon} className="text-[#C2185B] text-2xl" />
+                                    </div>
+                                    <div>
+                                        <h4 className="text-xl font-black text-slate-800 tracking-tight">{item.title}</h4>
+                                        <p className="text-slate-700 leading-relaxed mt-2 font-medium">{item.desc}</p>
+                                    </div>
+                                </div>
                             ))}
-                        </ul>
+                        </div>
                     </div>
+
+                    {/* Right: Static Image Placeholder */}
+                    <div className="order-2 relative">
+                        <div className="absolute -inset-10 bg-[#C2185B]/10 rounded-full blur-[100px] opacity-40"></div>
+                        <div className="relative w-full max-w-lg mx-auto rounded-[3.5rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(194,24,91,0.2)] border-[8px] border-white bg-white">
+                            <img 
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqI3Hxqdp6bubIoXjztYYVv6aK786S4eBJ3qlraHHcA0r06izne-raZbgC1vpXifBR0Nnqi7KxrrkJrLhbiuYtOqPvHzkpDF95Y2t_WBYAs9qkYchGM4ss8-Wqoxk9G1YKel9DDeS3R3bjh76wZFROHYKCy01gB0m1RjIRT-VIyCI1Rvk8x--WSu6VmJCfPGHUhPZ8fc_Un1Kw_1sIbpi-AC1JHjHSSTYp4uQ6D8Wd2QK8osXbBgsn04EwaA-Mn_Tv41-jP68NWtGR" 
+                                alt="Task board" 
+                                className="w-full h-auto" 
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                {/* Transition Wave 5 (Bottom) */}
+                <div className="absolute bottom-0 left-0 w-full h-24 overflow-hidden leading-[0] pointer-events-none">
+                    <svg className="relative block w-[calc(100%+1.3px)] h-full" preserveAspectRatio="none" viewBox="0 0 1440 120" fill="white">
+                        <path d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z"></path>
+                    </svg>
                 </div>
             </section>
 

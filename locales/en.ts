@@ -496,12 +496,14 @@ export const en = {
     feat_1_item2: "Powerful Filtering & Search",
 
     // Section 2: Chat Notes
-    feat_2_title: "Chat Notes",
-    feat_2_desc: "Write as comfortably as talking to a friend. A continuous recording system that perfectly logs in chronological order builds your informal short thoughts into a precious daily life.",
-    feat_2_item1_title: "Stress-free Recording",
-    feat_2_item1_desc: "Immediately whenever you think of it with a familiar messenger-like UI.",
-    feat_2_item2_title: "Auto Timeline Creation",
-    feat_2_item2_desc: "The writing time is automatically recorded to understand the flow of the day at a glance.",
+    feat_2_title: "Seamless & Secure with Familiar Chat UI",
+    feat_2_desc: "Write lightly like you're chatting on Kakaotalk, without the hassle of choosing titles or dates. It's the most intuitive continuous recording system that tracks your thoughts.",
+    feat_2_item1_title: "Stream of Consciousness",
+    feat_2_item1_desc: "Record your thoughts instantly with a familiar messenger-like UI without any cumbersome procedures.",
+    feat_2_item2_title: "Just Drop Anything",
+    feat_2_item2_desc: "Photos, videos, voice memos, and web links are automatically archived just by dropping them into the chat.",
+    feat_2_item3_title: "Zero Capacity & Security Worries",
+    feat_2_item3_desc: "All records are compressed and stored in your private Google Drive, ensuring lifelong safety without server leak risks.",
 
     // Section 3: My Routine
     feat_3_title: "My Routine",
