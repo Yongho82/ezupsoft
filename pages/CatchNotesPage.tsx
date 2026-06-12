@@ -3,6 +3,7 @@ import React from 'react';
 import { Icon } from '@iconify/react';
 import { Button } from '../components/Button';
 import { useLanguage } from '../contexts/LanguageContext';
+import { CatchNotesCarousel } from '../components/CatchNotesCarousel';
 
 export const CatchNotesPage: React.FC = () => {
     const { t } = useLanguage();
@@ -88,87 +89,50 @@ export const CatchNotesPage: React.FC = () => {
             </div>
             {/* --- Section 1: All-in-one Diary (Overview Style) --- */}
             <section className="py-32 px-6 bg-white overflow-hidden">
-                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div className="max-w-7xl mx-auto flex flex-col items-center">
                     
-                    {/* Left: Circle & Floating 3D Objects (Static) */}
-                    <div className="relative flex items-center justify-center h-[500px] md:h-[650px] order-2 lg:order-1">
-                        {/* Large Background Circle */}
-                        <div className="absolute left-[-100px] md:left-[-150px] w-[500px] h-[500px] md:w-[700px] md:h-[700px] bg-slate-100 rounded-full" />
-                        
-                        {/* Static elements */}
-                        <div className="relative w-full h-full flex items-center justify-center">
-                            
-                            {/* Main iPhone */}
-                            <div className="z-20 transform -translate-x-10 translate-y-4">
-                                <div className="w-[200px] md:w-[280px] aspect-[9/19.5] bg-white rounded-[2rem] overflow-hidden flex flex-col items-center justify-center border border-slate-100 shadow-sm">
-                                     <div className="text-[#FF8C00] font-black text-2xl tracking-tighter uppercase italic">CATCH</div>
-                                </div>
-                            </div>
-
-                            {/* Secondary iPhone */}
-                            <div className="absolute z-10 transform translate-x-20 translate-y-10 rotate-12">
-                                <div className="w-[200px] md:w-[280px] aspect-[9/19.5] bg-slate-50 rounded-[2rem] overflow-hidden p-4 border border-slate-100 shadow-sm">
-                                    <div className="w-full h-32 bg-slate-200 rounded-xl mb-4" />
-                                    <div className="space-y-2">
-                                        <div className="w-full h-3 bg-slate-300 rounded" />
-                                        <div className="w-2/3 h-3 bg-slate-300 rounded" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Icons (Static) */}
-                            <div className="absolute top-10 right-20 z-0">
-                                <div className="w-32 h-32 rounded-full bg-blue-500 shadow-inner flex items-center justify-center p-4">
-                                    <Icon icon="twemoji:globe-showing-asia-australia" width="80" />
-                                </div>
-                            </div>
-                            <div className="absolute left-10 top-1/4 z-30">
-                                <Icon icon="twemoji:trophy" width="70" />
-                            </div>
-                            <div className="absolute bottom-1/4 left-20 z-30">
-                                <div className="p-4 bg-white rounded-2xl shadow-lg flex flex-col items-center border border-slate-100">
-                                     <span className="text-[10px] font-black text-blue-500">OCT</span>
-                                     <span className="text-3xl font-black text-slate-800">25</span>
-                                </div>
-                            </div>
-                            <div className="absolute bottom-10 right-10 z-30">
-                                <Icon icon="twemoji:books" width="90" />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Right: Storytelling Text */}
-                    <div className="space-y-10 order-1 lg:order-2">
+                    {/* Top: Storytelling Text (Centered) */}
+                    <div className="text-center space-y-8 mb-20 max-w-4xl mx-auto">
                         <div className="space-y-4">
                             <span className="text-[#6B99FE] font-black text-xl uppercase tracking-widest block">Overview</span>
-                            <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">
+                            <h2 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight">
                                 {t('catch_notes.feat_1_title')}
                             </h2>
                         </div>
-                        <p className="text-xl text-slate-700 leading-relaxed max-w-xl font-medium">
+                        <p className="text-xl text-slate-600 leading-relaxed font-medium">
                             {t('catch_notes.feat_1_desc')}
                         </p>
+                    </div>
+
+                    {/* Bottom: Full Width 3D Carousel Area */}
+                    <div className="relative w-full min-h-[600px] flex items-center justify-center">
+                        {/* Improved Subtle Background */}
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-50/30 to-transparent rounded-[5rem]" />
+                        <div className="absolute w-[600px] h-[600px] bg-blue-50/50 rounded-full blur-[120px] -z-10" />
                         
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6">
-                            {[
-                                {icon: "solar:magic-stick-3-bold-duotone", title: t('catch_notes.feat_1_item1_title'), desc: t('catch_notes.feat_1_item1_desc')},
-                                {icon: "solar:calendar-minimalistic-bold-duotone", title: t('catch_notes.feat_1_item2_title'), desc: t('catch_notes.feat_1_item2_desc')},
-                                {icon: "solar:graph-up-bold-duotone", title: t('catch_notes.feat_1_item3_title'), desc: t('catch_notes.feat_1_item3_desc')},
-                                {icon: "solar:emoji-funny-circle-bold-duotone", title: t('catch_notes.feat_1_item4_title'), desc: t('catch_notes.feat_1_item4_desc')}
-                            ].map((item, i) => (
-                                <div key={i} className="space-y-3">
-                                    <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-[#6B99FE]">
-                                        <Icon icon={item.icon} className="text-2xl" />
-                                    </div>
-                                    <div>
-                                        <h4 className="text-lg font-black text-slate-800 tracking-tight">{item.title}</h4>
-                                        <p className="text-slate-500 text-sm leading-relaxed mt-1">{item.desc}</p>
-                                    </div>
-                                </div>
-                            ))}
+                        {/* 3D Mobile Carousel */}
+                        <div className="relative w-full z-10 px-4">
+                            <CatchNotesCarousel />
                         </div>
                     </div>
 
+                    {/* Feature Points below Carousel (Optional refinement) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-20 w-full">
+                        {[
+                            {icon: "solar:magic-stick-3-bold-duotone", title: t('catch_notes.feat_1_item1_title'), desc: t('catch_notes.feat_1_item1_desc')},
+                            {icon: "solar:calendar-minimalistic-bold-duotone", title: t('catch_notes.feat_1_item2_title'), desc: t('catch_notes.feat_1_item2_desc')},
+                            {icon: "solar:graph-up-bold-duotone", title: t('catch_notes.feat_1_item3_title'), desc: t('catch_notes.feat_1_item3_desc')},
+                            {icon: "solar:emoji-funny-circle-bold-duotone", title: t('catch_notes.feat_1_item4_title'), desc: t('catch_notes.feat_1_item4_desc')}
+                        ].map((item, i) => (
+                            <div key={i} className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-md transition-all text-center space-y-4">
+                                <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-[#6B99FE] mx-auto">
+                                    <Icon icon={item.icon} className="text-2xl" />
+                                </div>
+                                <h4 className="text-lg font-black text-slate-800">{item.title}</h4>
+                                <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </section>
 
