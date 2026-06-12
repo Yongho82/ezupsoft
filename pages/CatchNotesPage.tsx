@@ -100,22 +100,18 @@ export const CatchNotesPage: React.FC = () => {
                             
                             {/* Main iPhone */}
                             <div className="z-20 transform -translate-x-10 translate-y-4">
-                                <div className="w-[200px] md:w-[280px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-2.5 shadow-xl border-[3px] border-slate-300">
-                                    <div className="w-full h-full bg-white rounded-[2rem] overflow-hidden flex flex-col items-center justify-center">
-                                         <div className="text-[#FF8C00] font-black text-2xl tracking-tighter">캐치노트</div>
-                                    </div>
+                                <div className="w-[200px] md:w-[280px] aspect-[9/19.5] bg-white rounded-[2rem] overflow-hidden flex flex-col items-center justify-center border border-slate-100 shadow-sm">
+                                     <div className="text-[#FF8C00] font-black text-2xl tracking-tighter uppercase italic">CATCH</div>
                                 </div>
                             </div>
 
                             {/* Secondary iPhone */}
                             <div className="absolute z-10 transform translate-x-20 translate-y-10 rotate-12">
-                                <div className="w-[200px] md:w-[280px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-2.5 shadow-xl border-[3px] border-slate-300">
-                                    <div className="w-full h-full bg-slate-50 rounded-[2rem] overflow-hidden p-4">
-                                        <div className="w-full h-32 bg-slate-200 rounded-xl mb-4" />
-                                        <div className="space-y-2">
-                                            <div className="w-full h-3 bg-slate-300 rounded" />
-                                            <div className="w-2/3 h-3 bg-slate-300 rounded" />
-                                        </div>
+                                <div className="w-[200px] md:w-[280px] aspect-[9/19.5] bg-slate-50 rounded-[2rem] overflow-hidden p-4 border border-slate-100 shadow-sm">
+                                    <div className="w-full h-32 bg-slate-200 rounded-xl mb-4" />
+                                    <div className="space-y-2">
+                                        <div className="w-full h-3 bg-slate-300 rounded" />
+                                        <div className="w-2/3 h-3 bg-slate-300 rounded" />
                                     </div>
                                 </div>
                             </div>
@@ -224,11 +220,11 @@ export const CatchNotesPage: React.FC = () => {
                         {/* Right: Static Image Placeholder */}
                         <div className="relative">
                             <div className="absolute -inset-10 bg-[#3C1E1E]/10 rounded-full blur-[100px] opacity-20"></div>
-                            <div className="relative w-full max-w-lg mx-auto rounded-[3.5rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(60,30,30,0.2)] border-[8px] border-white bg-white">
+                            <div className="relative w-full max-w-lg mx-auto">
                                 <img 
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJBN9smdg6Ec4gKDnerWopPEN-n9K6vuuqoe1xVbIBdnPC0yZOLDLQKW6Rj_oQb_Tbg8HBCbGxWOi9qM5WAQpBip-w1MQTuGYvTS2XV920qOASgqjSPACkhtbW9aQescwgfkC6WQdzPaBehc2VwKv0K_LoO34RVznLZ-HhTVpvZFgiRzWq3MnsT8S8SjrSEv_FxjCuW5IOrtMf1Yms1sLZAfsspyxSMKLoCuskOg_ewR89D5h8Yemoyha9M6Mbv_ZxwUH1xzr_26fR" 
                                     alt="Chat notes interface" 
-                                    className="w-full h-auto" 
+                                    className="w-full h-auto rounded-3xl" 
                                 />
                             </div>
                         </div>
@@ -255,13 +251,11 @@ export const CatchNotesPage: React.FC = () => {
                             <div className="absolute left-[-100px] md:left-[-150px] w-[500px] h-[500px] md:w-[700px] md:h-[700px] bg-blue-50 rounded-full" />
                             
                             <div className="relative w-full max-w-lg mx-auto">
-                                <div className="rounded-[3rem] overflow-hidden shadow-2xl border-[8px] border-white bg-white">
-                                    <img 
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEfd8B-8cWD_peJd3vpbFvcGbgqKCDKJKdWV-8lvb0qD2prDOO05JtjP83tjW4zZ59WYBoEzMZ3E2CdoK8nJtF7cjdBZwVIeI75SqKO7tj-IEEwFT8GuxzKDxitjzTg0xz8CSBiBGFco3yBbJzUz_KpiXDTq28sziwqo1d0mK3aIxGf8GoUDvl2aLpKDrzvfGsLPUYO8DSnhhV1tmLDGh3r7FbWf6TcE6O7ngS3K9RlmCFy-S6U05naQzUoyWfbuSS-nuRUs3ajlZy" 
-                                        alt="Routine management" 
-                                        className="w-full h-auto" 
-                                    />
-                                </div>
+                                <img 
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEfd8B-8cWD_peJd3vpbFvcGbgqKCDKJKdWV-8lvb0qD2prDOO05JtjP83tjW4zZ59WYBoEzMZ3E2CdoK8nJtF7cjdBZwVIeI75SqKO7tj-IEEwFT8GuxzKDxitjzTg0xz8CSBiBGFco3yBbJzUz_KpiXDTq28sziwqo1d0mK3aIxGf8GoUDvl2aLpKDrzvfGsLPUYO8DSnhhV1tmLDGh3r7FbWf6TcE6O7ngS3K9RlmCFy-S6U05naQzUoyWfbuSS-nuRUs3ajlZy" 
+                                    alt="Routine management" 
+                                    className="w-full h-auto rounded-[2rem]" 
+                                />
                                 {/* Static Floating Decoration (Optional, Static) */}
                                 <div className="absolute -bottom-6 -right-6 bg-white p-4 rounded-2xl shadow-xl border border-blue-50">
                                     <Icon icon="twemoji:check-mark-button" width="48" />
@@ -357,11 +351,11 @@ export const CatchNotesPage: React.FC = () => {
                     {/* Right: Static Image Placeholder */}
                     <div className="order-2 relative">
                         <div className="absolute -inset-10 bg-[#C2185B]/10 rounded-full blur-[100px] opacity-40"></div>
-                        <div className="relative w-full max-w-lg mx-auto rounded-[3.5rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(194,24,91,0.2)] border-[8px] border-white bg-white">
+                        <div className="relative w-full max-w-lg mx-auto">
                             <img 
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqI3Hxqdp6bubIoXjztYYVv6aK786S4eBJ3qlraHHcA0r06izne-raZbgC1vpXifBR0Nnqi7KxrrkJrLhbiuYtOqPvHzkpDF95Y2t_WBYAs9qkYchGM4ss8-Wqoxk9G1YKel9DDeS3R3bjh76wZFROHYKCy01gB0m1RjIRT-VIyCI1Rvk8x--WSu6VmJCfPGHUhPZ8fc_Un1Kw_1sIbpi-AC1JHjHSSTYp4uQ6D8Wd2QK8osXbBgsn04EwaA-Mn_Tv41-jP68NWtGR" 
                                 alt="Task board" 
-                                className="w-full h-auto" 
+                                className="w-full h-auto rounded-3xl" 
                             />
                         </div>
                     </div>
