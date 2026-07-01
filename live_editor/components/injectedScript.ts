@@ -982,7 +982,18 @@ export const injectedScript = `
       // Auto-sizing logic to ensure the parent iframe container is correctly sized
       let lastKnownWidth = 0;
       let lastKnownHeight = 0;
-      
+
+      /**
+       * Parse a px value from an inline style string.
+       * e.g. parseInlineStylePx("width: 1280px; height: 720px;", "width") => 1280
+       */
+      function parseInlineStylePx(styleStr, prop) {
+          if (!styleStr) return null;
+          const regex = new RegExp('(?:^|;)\\s*' + prop + '\\s*:\\s*([\\d.]+)px', 'i');
+          const match = styleStr.match(regex);
+          return match ? parseFloat(match[1]) : null;
+      }
+
       const updateParentDimensions = () => {
           const docEl = document.documentElement;
           const bodyEl = document.body;
@@ -992,6 +1003,109 @@ export const injectedScript = `
               
               const messagePayload = {};
               let hasUpdates = false;
+
+              // --- Slide container size detection (for AI-generated slides like Genspark) ---
+              // Handles multiple positioning styles:
+              //  - Explicit inline style: style="width:1440px; height:810px"
+              //  - Positive-left children: left:60px + width:1320px → right edge = 1380px
+              //  - Negative-left children: left:-320px + width:1180px → right edge = 860px
+              //  - Right-based children: right:80px + width:520px → minimum width = 600px
+              //  - Fallback to standard 1440×810 when nothing is conclusive
+              if (slideContainer) {
+                  const inlineStyle = slideContainer.getAttribute('style') || '';
+                  let detectedWidth = parseInlineStylePx(inlineStyle, 'width');
+                  let detectedHeight = parseInlineStylePx(inlineStyle, 'height');
+
+                  if (!detectedWidth || !detectedHeight) {
+                      // Regex that handles negative px values: e.g. left:-320px → -320
+                      function parseSignedPx(styleStr, prop) {
+                          if (!styleStr) return null;
+                          var re = new RegExp('(?:^|;)\\s*' + prop + '\\s*:\\s*(-?[\\d.]+)px', 'i');
+                          var m = styleStr.match(re);
+                          return m ? parseFloat(m[1]) : null;
+                      }
+
+                      var maxRightEdge = 0;   // rightmost pixel reached by left+width children
+                      var maxBottomEdge = 0;  // bottommost pixel reached by top+height children
+                      var minWidthForRight = 0; // minimum width required by right-positioned children
+                      var minHeightForBottom = 0; // minimum height required by bottom-positioned children
+
+                      var children = slideContainer.querySelectorAll('[style]');
+                      children.forEach(function(child) {
+                          var cs = child.getAttribute('style') || '';
+                          var cl = parseSignedPx(cs, 'left');
+                          var ct = parseSignedPx(cs, 'top');
+                          var cr = parseSignedPx(cs, 'right');
+                          var cb = parseSignedPx(cs, 'bottom');
+                          var cw = parseSignedPx(cs, 'width');
+                          var ch = parseSignedPx(cs, 'height');
+
+                          // left + width → right edge of element
+                          if (cl !== null && cw !== null) {
+                              var rightEdge = cl + cw;
+                              if (rightEdge > maxRightEdge) maxRightEdge = rightEdge;
+                          }
+                          // top + height → bottom edge of element
+                          if (ct !== null && ch !== null) {
+                              var bottomEdge = ct + ch;
+                              if (bottomEdge > maxBottomEdge) maxBottomEdge = bottomEdge;
+                          }
+                          // right + width → minimum container width required
+                          if (cr !== null && cw !== null) {
+                              var minW = cr + cw;
+                              if (minW > minWidthForRight) minWidthForRight = minW;
+                          }
+                          // bottom + height → minimum container height required
+                          if (cb !== null && ch !== null) {
+                              var minH = cb + ch;
+                              if (minH > minHeightForBottom) minHeightForBottom = minH;
+                          }
+                      });
+
+                      // Use the larger of left-based right-edge or right-based minimum
+                      var computedWidth = Math.max(maxRightEdge, minWidthForRight);
+                      var computedHeight = Math.max(maxBottomEdge, minHeightForBottom);
+
+                      // Genspark decorative circles often inflate dimensions beyond the actual
+                      // slide. Clamp to reasonable maximum of 2560px.
+                      computedWidth = Math.min(computedWidth, 2560);
+                      computedHeight = Math.min(computedHeight, 1440);
+
+                      if (!detectedWidth && computedWidth > 300) detectedWidth = computedWidth;
+                      if (!detectedHeight && computedHeight > 200) detectedHeight = computedHeight;
+
+                      // FALLBACK: If the slide-container has absolute-positioned children
+                      // but we still can't determine dimensions (e.g. only right/bottom values
+                      // found that are too small), use standard presentation size 1440×810.
+                      var hasAbsoluteChildren = !!slideContainer.querySelector('[style*="absolute"]');
+                      if (!detectedWidth && hasAbsoluteChildren) detectedWidth = 1440;
+                      if (!detectedHeight && hasAbsoluteChildren) detectedHeight = 810;
+                  }
+
+                  if (detectedWidth && detectedWidth > 0 && detectedWidth !== lastKnownWidth) {
+                      lastKnownWidth = detectedWidth;
+                      messagePayload.width = detectedWidth;
+                      hasUpdates = true;
+                  }
+                  if (detectedHeight && detectedHeight > 0 && detectedHeight !== lastKnownHeight) {
+                      lastKnownHeight = detectedHeight;
+                      messagePayload.height = detectedHeight;
+                      hasUpdates = true;
+                  }
+
+                  // ALWAYS exit here when a slideContainer is found.
+                  // Falling through to the body.scrollHeight measurement causes an
+                  // oscillation loop: scroll dims differ from slide dims → resize →
+                  // ResizeObserver fires → repeat.
+                  if (hasUpdates) {
+                      window.parent.postMessage({
+                          type: 'page-dimensions-init',
+                          payload: messagePayload
+                      }, '*');
+                  }
+                  return; // ← always exit; never use scroll measurement for slide layouts
+              }
+              // --- End slide container size detection ---
 
               // To get accurate scroll dimensions, temporarily override overflow and height styles
               const originalDocOverflow = docEl.style.overflow;

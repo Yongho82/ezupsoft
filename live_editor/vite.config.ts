@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => {
       // Use relative base so assets resolve regardless of hosting subpath
       base: './',
       server: {
-        port: 3000,
+        port: 3001,
         host: '0.0.0.0',
       },
       plugins: [react()],
