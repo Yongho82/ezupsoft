@@ -124,6 +124,13 @@ const loginFormHtml = `
 </div>
 `;
 
+const ControlGroup: React.FC<{ title?: string; children: React.ReactNode; className?: string }> = ({ title, children, className }) => (
+  <div className={`flex items-center gap-1 ${className}`}>
+    {title && <label className="text-xs whitespace-nowrap break-keep font-medium text-gray-700 w-16 text-right flex-shrink-0">{title}</label>}
+    <div className="flex items-center gap-1 flex-wrap">{children}</div>
+  </div>
+);
+
 export const Controls: React.FC<ControlsProps> = ({
   selectedElements,
   setSelectedElements,
@@ -340,13 +347,6 @@ export const Controls: React.FC<ControlsProps> = ({
     const base = "px-2 py-1 text-xs rounded focus:outline-none focus:ring-2 focus:ring-blue-400 disabled:opacity-50 disabled:cursor-not-allowed";
      return isActive ? `${base} bg-blue-100 text-blue-700` : `${base} bg-gray-200 hover:bg-gray-300`;
   }
-
-  const ControlGroup: React.FC<{ title?: string; children: React.ReactNode; className?: string }> = ({ title, children, className }) => (
-    <div className={`flex items-center gap-1 ${className}`}>
-      {title && <label className="text-xs whitespace-nowrap break-keep font-medium text-gray-700 w-16 text-right flex-shrink-0">{title}</label>}
-      <div className="flex items-center gap-1 flex-wrap">{children}</div>
-    </div>
-  );
   
   const PositionOptions = [
     { value: 'static', label: t('controls.layout.positions.static') },
