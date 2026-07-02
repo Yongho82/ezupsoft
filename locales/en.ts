@@ -495,15 +495,15 @@ export const en = {
     feat_1_item1: "Integrated Recording System",
     feat_1_item2: "Powerful Filtering & Search",
 
-    // Section 2: Chat Notes
-    feat_2_title: "Seamless & Secure with Familiar Chat UI",
-    feat_2_desc: "Write lightly like you're chatting on Kakaotalk, without the hassle of choosing titles or dates. It's the most intuitive continuous recording system that tracks your thoughts.",
-    feat_2_item1_title: "Stream of Consciousness",
-    feat_2_item1_desc: "Record your thoughts instantly with a familiar messenger-like UI without any cumbersome procedures.",
-    feat_2_item2_title: "Just Drop Anything",
-    feat_2_item2_desc: "Photos, videos, voice memos, and web links are automatically archived just by dropping them into the chat.",
-    feat_2_item3_title: "Zero Capacity & Security Worries",
-    feat_2_item3_desc: "All records are compressed and stored in your private Google Drive, ensuring lifelong safety without server leak risks.",
+    // Section 2: Chat Notes & Diary
+    feat_2_title: "Connecting Thoughts through Diary and Chat",
+    feat_2_desc: "Light thought fragments tossed into the chat grow into sophisticated diaries and notes. An innovative architecture combining daily archiving and chat-based logging.",
+    feat_2_item1_title: "Messenger-style UX & Auto-categorization",
+    feat_2_item1_desc: "Just drop ideas like chatting without typing titles. Transferred files and links are automatically sorted into media and link drawers.",
+    feat_2_item2_title: "Long-tap Transformation Engine",
+    feat_2_item2_desc: "Press and hold a chat bubble to instantly convert it into a formal diary note or register it as a task in your calendar.",
+    feat_2_item3_title: "Emotion Tracker & AI Analysis Report",
+    feat_2_item3_desc: "Visualize your mood with monthly emoji stamps, and get AI report cards analyzing keywords in your diaries for stresses and interests.",
 
     // Section 3: My Routine
     feat_3_title: "My Routine",

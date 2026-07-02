@@ -47,7 +47,7 @@ export const HeroSlider: React.FC = () => {
       descKey: 'catch_notes.desc',
       ctaKey: 'catch_notes.download_btn',
       path: '/catch-notes',
-      image: '/img/catchnotes_main.png',
+      image: '/img/diary_pc_main.jpg',
       accentColor: 'bg-[#FF6B4A] text-white hover:bg-[#e65a3d]',
     },
   ];

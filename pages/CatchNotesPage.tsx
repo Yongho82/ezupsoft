@@ -6,7 +6,23 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { CatchNotesCarousel } from '../components/CatchNotesCarousel';
 
 export const CatchNotesPage: React.FC = () => {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
+
+    const handleMicrosoftClick = () => {
+        if (language === 'ko') {
+            alert("빠른 시일 내에 오픈하도록 하겠습니다.");
+        } else {
+            alert("Coming soon! We will open it as soon as possible.");
+        }
+    };
+
+    const handleAppleClick = () => {
+        if (language === 'ko') {
+            alert("현재 개발 중입니다. 빠른 시일 내에 오픈하도록 하겠습니다.");
+        } else {
+            alert("Currently under development. We will open it as soon as possible.");
+        }
+    };
 
     return (
         <div className="w-full bg-[#f8f9ff] text-[#0b1c30] selection:bg-[#004ac6]/20 overflow-x-hidden font-sans">
@@ -30,7 +46,10 @@ export const CatchNotesPage: React.FC = () => {
                                 {t('catch_notes.hero_text_2')}<br />
                                 {t('catch_notes.hero_text_3')}<br />
                             </h1>
-                            <h2 className="text-3xl md:text-4xl lg:text-[4.2rem] font-black leading-[1.1] tracking-tight pt-4">
+                            <h2 
+                                className="text-3xl md:text-4xl lg:text-[4.2rem] font-black tracking-tight pt-4"
+                                style={{ lineHeight: '1.3' }}
+                            >
                                 {t('catch_notes.hero_text_4')}<br />
                                 {t('catch_notes.hero_text_5')}
                             </h2>
@@ -38,20 +57,41 @@ export const CatchNotesPage: React.FC = () => {
 
                         {/* Store Download Badges */}
                         <div className="flex flex-wrap gap-4 pt-2">
+                             {/* Google Play Store Badge */}
+                             <a 
+                                 href="https://play.google.com/store/apps/details?id=com.bksoft.catchnotes&hl=ko" 
+                                 target="_blank" 
+                                 rel="noopener noreferrer"
+                                 className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors shadow-lg shrink-0"
+                             >
+                                 <Icon icon="simple-icons:googleplay" className="text-white text-2xl" />
+                                 <div className="text-left">
+                                     <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Get it on</p>
+                                     <p className="text-sm font-black text-white leading-tight">Google Play</p>
+                                 </div>
+                             </a>
+                             
+                             {/* Microsoft Store Badge */}
+                             <div 
+                                 onClick={handleMicrosoftClick}
+                                 className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors shadow-lg shrink-0"
+                             >
+                                 <Icon icon="simple-icons:windows" className="text-white text-2xl" />
+                                 <div className="text-left">
+                                     <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Get it from</p>
+                                     <p className="text-sm font-black text-white leading-tight">Microsoft Store</p>
+                                 </div>
+                             </div>
+
                              {/* App Store Badge */}
-                             <div className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors shadow-lg shrink-0">
+                             <div 
+                                 onClick={handleAppleClick}
+                                 className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors shadow-lg shrink-0"
+                             >
                                  <Icon icon="solar:apple-bold" className="text-white text-2xl" />
                                  <div className="text-left">
                                      <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Download on the</p>
                                      <p className="text-sm font-black text-white leading-tight">App Store</p>
-                                 </div>
-                             </div>
-                             {/* Website Badge */}
-                             <div className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors shadow-lg shrink-0">
-                                 <Icon icon="solar:globus-bold" className="text-white text-2xl" />
-                                 <div className="text-left">
-                                     <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Download on the</p>
-                                     <p className="text-sm font-black text-white leading-tight">Website</p>
                                  </div>
                              </div>
                         </div>
@@ -61,17 +101,11 @@ export const CatchNotesPage: React.FC = () => {
                     <div className="relative flex items-center justify-center h-[500px] md:h-[700px] w-full max-w-2xl lg:max-w-[50%]">
                         {/* Rear PC Browser Mockup */}
                         <div className="absolute left-4 top-12 md:top-20 transform -rotate-2 animate-float" style={{ animationDelay: '0.5s' }}>
-                            <div className="w-[340px] md:w-[480px] lg:w-[540px] aspect-[16/10] bg-slate-900 rounded-2xl p-1.5 border-[3px] border-slate-700 shadow-2xl flex flex-col overflow-hidden">
-                                {/* Browser Title Bar */}
-                                <div className="w-full h-4 bg-slate-800 flex items-center gap-1.5 px-3 border-b border-slate-900/50 shrink-0">
-                                    <div className="w-2 h-2 rounded-full bg-[#FF6B6B]" />
-                                    <div className="w-2 h-2 rounded-full bg-[#FFD200]" />
-                                    <div className="w-2 h-2 rounded-full bg-[#00CDA6]" />
-                                </div>
+                            <div className="w-[340px] md:w-[480px] lg:w-[540px] aspect-[16/10] bg-slate-900 rounded-2xl p-[2px] border-[1.5px] border-slate-700 shadow-2xl flex flex-col overflow-hidden">
                                 {/* Screen Content */}
-                                <div className="w-full h-[calc(100%-16px)] bg-[#1A1A1A] rounded-b-xl overflow-hidden relative">
+                                <div className="w-full h-full bg-[#1A1A1A] rounded-xl overflow-hidden relative">
                                     <img 
-                                        src="/img/catchnotes_main.png" 
+                                        src="/img/diary_pc_main.jpg" 
                                         alt="CatchNotes PC UI" 
                                         className="w-full h-full object-cover object-top"
                                         draggable={false}
@@ -81,9 +115,9 @@ export const CatchNotesPage: React.FC = () => {
                         </div>
 
                         {/* Front Mobile Phone Mockup */}
-                        <div className="absolute right-4 bottom-8 md:bottom-16 transform rotate-3 animate-float-slow z-20">
-                            <div className="w-[160px] md:w-[210px] lg:w-[230px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-1.5 border-[4px] border-slate-800 shadow-2xl">
-                                <div className="w-full h-full bg-[#F5F5F5] rounded-[2rem] overflow-hidden relative">
+                        <div className="absolute right-[-45px] md:right-[-75px] bottom-8 md:bottom-16 transform rotate-[10deg] animate-float-slow z-20">
+                            <div className="w-[175px] md:w-[230px] lg:w-[250px] aspect-[9/19.5] bg-black rounded-[1.25rem] p-[2px] border-[1.5px] border-slate-800 shadow-2xl">
+                                <div className="w-full h-full bg-[#F5F5F5] rounded-[0.9rem] overflow-hidden relative">
                                     <img 
                                         src="/img/diary_main.png" 
                                         alt="CatchNotes Mobile UI" 
@@ -108,7 +142,7 @@ export const CatchNotesPage: React.FC = () => {
                 <div className="max-w-7xl mx-auto flex flex-col items-center">
                     
                     {/* Top: Storytelling Text (Centered) */}
-                    <div className="text-center space-y-8 mb-20 max-w-4xl mx-auto">
+                    <div className="text-center space-y-8 mb-8 max-w-4xl mx-auto">
                         <div className="space-y-4">
                             <span className="text-[#6B99FE] font-black text-xl uppercase tracking-widest block">Overview</span>
                             <h2 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight">
@@ -164,8 +198,8 @@ export const CatchNotesPage: React.FC = () => {
                 <div className="max-w-7xl mx-auto">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                         
-                        {/* Left: Sensible Copywriting */}
-                        <div className="space-y-10 animate-fade-in-up">
+                        {/* Left: Premium High-Contrast Card Layout */}
+                        <div className="space-y-8 animate-fade-in-up">
                             <div className="space-y-4">
                                 <div className="p-3 bg-white rounded-2xl w-fit shadow-sm">
                                     <Icon icon="solar:chat-line-bold-duotone" className="text-4xl text-[#3C1E1E]" />
@@ -174,38 +208,131 @@ export const CatchNotesPage: React.FC = () => {
                                     {t('catch_notes.feat_2_title')}
                                 </h2>
                             </div>
-                            <p className="text-xl text-[#3C1E1E]/80 leading-relaxed max-w-xl font-bold">
+                            <p className="text-lg text-[#3C1E1E]/80 leading-relaxed max-w-xl font-medium">
                                 {t('catch_notes.feat_2_desc')}
                             </p>
                             
-                            <div className="space-y-8 pt-4">
+                            <div className="grid grid-cols-1 gap-5 pt-2">
                                 {[
-                                    {icon: "solar:walking-bold-duotone", title: t('catch_notes.feat_2_item1_title'), desc: t('catch_notes.feat_2_item1_desc')},
-                                    {icon: "solar:folder-with-files-bold-duotone", title: t('catch_notes.feat_2_item2_title'), desc: t('catch_notes.feat_2_item2_desc')},
-                                    {icon: "solar:shield-keyhole-bold-duotone", title: t('catch_notes.feat_2_item3_title'), desc: t('catch_notes.feat_2_item3_desc')}
+                                    {
+                                        icon: "solar:chat-line-bold-duotone", 
+                                        title: t('catch_notes.feat_2_item1_title'), 
+                                        desc: t('catch_notes.feat_2_item1_desc')
+                                    },
+                                    {
+                                        icon: "solar:magic-stick-3-bold-duotone", 
+                                        title: t('catch_notes.feat_2_item2_title'), 
+                                        desc: t('catch_notes.feat_2_item2_desc')
+                                    },
+                                    {
+                                        icon: "solar:emoji-funny-circle-bold-duotone", 
+                                        title: t('catch_notes.feat_2_item3_title'), 
+                                        desc: t('catch_notes.feat_2_item3_desc')
+                                    }
                                 ].map((item, i) => (
-                                    <div key={i} className="flex items-start gap-5">
-                                        <div className="w-12 h-12 rounded-2xl bg-[#3C1E1E] shadow-sm flex items-center justify-center flex-shrink-0 mt-1">
+                                    <div 
+                                        key={i} 
+                                        className="bg-white border border-[#3C1E1E]/5 p-6 rounded-[2rem] shadow-[0_15px_30px_rgba(60,30,30,0.06)] hover:shadow-[0_20px_40px_rgba(60,30,30,0.1)] hover:-translate-y-0.5 transition-all duration-300 flex gap-5 items-start"
+                                    >
+                                        <div className="w-12 h-12 rounded-2xl bg-[#3C1E1E] shadow-sm flex items-center justify-center flex-shrink-0 mt-0.5">
                                             <Icon icon={item.icon} className="text-[#FEE500] text-2xl" />
                                         </div>
-                                        <div>
-                                            <h4 className="text-xl font-black text-[#3C1E1E] tracking-tight">{item.title}</h4>
-                                            <p className="text-[#3C1E1E]/70 leading-relaxed mt-2 font-medium">{item.desc}</p>
+                                        <div className="space-y-1">
+                                            <h4 className="text-lg font-bold text-[#3C1E1E] tracking-tight">{item.title}</h4>
+                                            <p className="text-[#3C1E1E]/75 text-sm leading-relaxed font-medium">{item.desc}</p>
                                         </div>
                                     </div>
                                 ))}
                             </div>
                         </div>
 
-                        {/* Right: Static Image Placeholder */}
-                        <div className="relative">
-                            <div className="absolute -inset-10 bg-[#3C1E1E]/10 rounded-full blur-[100px] opacity-20"></div>
-                            <div className="relative w-full max-w-lg mx-auto">
-                                <img 
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJBN9smdg6Ec4gKDnerWopPEN-n9K6vuuqoe1xVbIBdnPC0yZOLDLQKW6Rj_oQb_Tbg8HBCbGxWOi9qM5WAQpBip-w1MQTuGYvTS2XV920qOASgqjSPACkhtbW9aQescwgfkC6WQdzPaBehc2VwKv0K_LoO34RVznLZ-HhTVpvZFgiRzWq3MnsT8S8SjrSEv_FxjCuW5IOrtMf1Yms1sLZAfsspyxSMKLoCuskOg_ewR89D5h8Yemoyha9M6Mbv_ZxwUH1xzr_26fR" 
-                                    alt="Chat notes interface" 
-                                    className="w-full h-auto rounded-3xl" 
-                                />
+                        {/* Right: Premium Feature Showcase Canvas (iMac/Showcase Style) */}
+                        <div className="relative w-full max-w-xl mx-auto h-[480px] md:h-[550px] bg-slate-50/40 border border-[#3C1E1E]/5 rounded-[3rem] shadow-[0_20px_50px_rgba(60,30,30,0.05)] overflow-hidden flex items-center justify-center">
+                            
+                            {/* Decorative Grid Pattern */}
+                            <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#3C1E1E_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
+
+                            {/* Floating UI Card 1: Emotion Stamp (Top Left) */}
+                            <div className="absolute left-4 top-8 md:left-6 md:top-12 bg-white/95 backdrop-blur border border-slate-100 p-3.5 rounded-2xl shadow-[0_8px_20px_rgba(60,30,30,0.04)] z-30 max-w-[130px] flex flex-col gap-2 hover:-translate-y-0.5 transition-transform duration-300">
+                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">감정 분석</span>
+                                <div className="flex flex-col gap-1.5">
+                                    <div className="flex items-center gap-1.5 bg-[#FEE500]/20 px-2 py-0.5 rounded-full w-fit">
+                                        <span className="text-sm">🤩</span>
+                                        <span className="text-[10px] font-black text-[#3C1E1E]">70%</span>
+                                    </div>
+                                    <div className="flex items-center gap-1.5 bg-blue-50 px-2 py-0.5 rounded-full w-fit">
+                                        <span className="text-sm">😊</span>
+                                        <span className="text-[10px] font-black text-[#004ac6]">20%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Floating UI Card 2: AI Word Cloud (Top Right) */}
+                            <div className="absolute right-4 top-14 md:right-6 md:top-18 bg-white/95 backdrop-blur border border-slate-100 p-3.5 rounded-2xl shadow-[0_8px_20px_rgba(60,30,30,0.04)] z-30 max-w-[140px] flex flex-col gap-1.5 hover:-translate-y-0.5 transition-transform duration-300">
+                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">AI 키워드</span>
+                                <div className="flex flex-wrap gap-1.5">
+                                    <span className="px-2 py-0.5 bg-[#3C1E1E]/5 text-[#3C1E1E]/80 text-[10px] font-bold rounded-md">#성취</span>
+                                    <span className="px-2 py-0.5 bg-[#3C1E1E]/5 text-[#3C1E1E]/80 text-[10px] font-bold rounded-md">#행복</span>
+                                    <span className="px-2 py-0.5 bg-[#3C1E1E]/5 text-[#3C1E1E]/80 text-[10px] font-bold rounded-md">#운동</span>
+                                </div>
+                            </div>
+
+                            {/* Center Phone Mockup */}
+                            <div className="relative z-20 transform -rotate-1 hover:rotate-0 hover:scale-102 transition-all duration-500">
+                                <div className="w-[150px] md:w-[180px] aspect-[9/19.5] bg-black rounded-[2rem] p-[2px] border-[1.5px] border-[#3C1E1E]/80 shadow-[0_25px_60px_-15px_rgba(60,30,30,0.25)]">
+                                    <div className="w-full h-full bg-[#F5F5F5] rounded-[1.8rem] overflow-hidden relative">
+                                        <img 
+                                            src="/img/diary_main.png" 
+                                            alt="CatchNotes Mobile UI" 
+                                            className="w-full h-full object-cover"
+                                            draggable={false}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Floating UI Card 3: Routine Progress (Bottom Left) */}
+                            <div className="absolute left-4 bottom-12 md:left-6 md:bottom-16 bg-white/95 backdrop-blur border border-slate-100 p-3.5 rounded-2xl shadow-[0_8px_20px_rgba(60,30,30,0.04)] z-30 flex items-center gap-3 hover:-translate-y-0.5 transition-transform duration-300">
+                                <div className="relative flex items-center justify-center w-10 h-10">
+                                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                        <path
+                                            className="text-slate-100"
+                                            strokeWidth="3.5"
+                                            stroke="currentColor"
+                                            fill="none"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                        <path
+                                            className="text-[#00CDA6]"
+                                            strokeWidth="3.5"
+                                            strokeDasharray="80, 100"
+                                            strokeLinecap="round"
+                                            stroke="currentColor"
+                                            fill="none"
+                                            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                    </svg>
+                                    <span className="absolute text-[8px] font-black text-[#3C1E1E]">80%</span>
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="text-[10px] font-black text-[#3C1E1E]">오늘의 루틴</span>
+                                    <span className="text-[8px] text-[#00CDA6] font-black uppercase tracking-wider">성공적</span>
+                                </div>
+                            </div>
+
+                            {/* Floating UI Card 4: Todo Checklist (Bottom Right) */}
+                            <div className="absolute right-4 bottom-10 md:right-6 md:bottom-14 bg-white/95 backdrop-blur border border-slate-100 p-3.5 rounded-2xl shadow-[0_8px_20px_rgba(60,30,30,0.04)] z-30 max-w-[130px] flex flex-col gap-1.5 hover:-translate-y-0.5 transition-transform duration-300">
+                                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider">오늘의 할 일</span>
+                                <div className="flex flex-col gap-1">
+                                    <div className="flex items-center gap-1.5">
+                                        <Icon icon="solar:check-circle-bold" className="text-[#00CDA6]" width="12" />
+                                        <span className="text-[9px] font-bold text-slate-600 line-through">런닝 30분</span>
+                                    </div>
+                                    <div className="flex items-center gap-1.5">
+                                        <Icon icon="solar:check-circle-bold" className="text-[#00CDA6]" width="12" />
+                                        <span className="text-[9px] font-bold text-slate-600 line-through">일기 쓰기</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -257,7 +384,7 @@ export const CatchNotesPage: React.FC = () => {
                             
                             <div className="space-y-8 pt-4">
                                 {[
-                                    {icon: "solar:calendar-date-bold-duotone", title: t('catch_notes.feat_2_item1_title'), desc: t('catch_notes.feat_3_item1_desc')}, // Using feat_3 keys
+                                    {icon: "solar:calendar-date-bold-duotone", title: t('catch_notes.feat_3_item1_title'), desc: t('catch_notes.feat_3_item1_desc')},
                                     {icon: "solar:magic-stick-bold-duotone", title: t('catch_notes.feat_3_item2_title'), desc: t('catch_notes.feat_3_item2_desc')},
                                     {icon: "solar:graph-bold-duotone", title: t('catch_notes.feat_3_item3_title'), desc: t('catch_notes.feat_3_item3_desc')}
                                 ].map((item, i) => (
