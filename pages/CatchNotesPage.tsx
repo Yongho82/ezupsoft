@@ -39,21 +39,27 @@ export const CatchNotesPage: React.FC = () => {
                     <div className="relative flex items-center justify-center h-[500px] md:h-[700px] w-full max-w-2xl">
                         {/* Rear Phone */}
                         <div className="absolute transform -translate-x-12 -translate-y-10 -rotate-6 animate-float" style={{ animationDelay: '0.5s' }}>
-                            <div className="w-[260px] md:w-[320px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-3 border-[4px] border-slate-800">
-                                <div className="w-full h-full bg-[#1A1A1A] rounded-[2rem] overflow-hidden flex flex-col items-center justify-center p-4">
-                                    <Icon icon="solar:camera-bold" className="text-white/20 mb-4" width="48" />
-                                    <p className="text-white/20 text-[10px] font-bold tracking-widest text-center">YOUR UI HERE</p>
+                            <div className="w-[260px] md:w-[320px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-1.5 border-[4px] border-slate-800 shadow-2xl">
+                                <div className="w-full h-full bg-[#1A1A1A] rounded-[2rem] overflow-hidden relative">
+                                    <img 
+                                        src="/img/diary_note.png" 
+                                        alt="CatchNotes Note UI" 
+                                        className="w-full h-full object-cover"
+                                        draggable={false}
+                                    />
                                 </div>
                             </div>
                         </div>
                         {/* Front Phone */}
                         <div className="absolute transform translate-x-16 translate-y-10 rotate-3 animate-float-slow">
-                            <div className="w-[270px] md:w-[340px] aspect-[9/19.5] bg-black rounded-[3rem] p-3 border-[4px] border-slate-800">
-                                <div className="w-full h-full bg-[#F5F5F5] rounded-[2.5rem] overflow-hidden flex flex-col items-center justify-center p-6">
-                                    <div className="w-16 h-16 rounded-full bg-[#6B99FE]/10 flex items-center justify-center mb-6">
-                                         <Icon icon="solar:chart-square-bold" className="text-[#6B99FE]" width="40" />
-                                    </div>
-                                    <p className="text-[#6B99FE]/40 text-xs font-black tracking-widest text-center uppercase">App Experience</p>
+                            <div className="w-[270px] md:w-[340px] aspect-[9/19.5] bg-black rounded-[3rem] p-1.5 border-[4px] border-slate-800 shadow-2xl">
+                                <div className="w-full h-full bg-[#F5F5F5] rounded-[2.5rem] overflow-hidden relative">
+                                    <img 
+                                        src="/img/diary_main.png" 
+                                        alt="CatchNotes Main UI" 
+                                        className="w-full h-full object-cover"
+                                        draggable={false}
+                                    />
                                 </div>
                             </div>
                         </div>

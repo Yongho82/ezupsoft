@@ -539,10 +539,10 @@ export const en = {
     copyright_desc: "© 2024 CatchNotes. Designed for Intelligent Flow. All rights reserved.",
 
     // Hero New Style (Image Request)
-    hero_text_1: "LOOK",
-    hero_text_2: "AT",
-    hero_text_3: "YOUR",
-    hero_text_4: "EXPERIENCE &",
-    hero_text_5: "REMIND"
+    hero_text_1: "CATCH",
+    hero_text_2: "YOUR",
+    hero_text_3: "MOMENTS",
+    hero_text_4: "INTELLIGENT &",
+    hero_text_5: "SECURE"
   }
 };
