@@ -19,9 +19,9 @@ function getCardStyle(offset: number) {
     if (abs > 2) {
         return {
             opacity: 0,
-            x: offset > 0 ? 700 : -700,
-            rotateY: offset > 0 ? -60 : 60,
-            z: -400,
+            x: offset > 0 ? 600 : -600,
+            rotateY: offset > 0 ? -55 : 55,
+            z: -500,
             scale: 0.6,
             zIndex: 0,
             pointerEvents: 'none' as const,
@@ -29,10 +29,10 @@ function getCardStyle(offset: number) {
     }
 
     // Balanced spacing for full-width layout
-    const rotateY = offset === 0 ? 0 : offset > 0 ? -45 : 45;
-    const x = offset === 0 ? 0 : offset > 0 ? (abs * 190 + 80) : -(abs * 190 + 80);
-    const z = offset === 0 ? 120 : -abs * 120;
-    const scale = offset === 0 ? 1 : 0.85;
+    const rotateY = offset === 0 ? 0 : offset > 0 ? -40 : 40;
+    const x = offset === 0 ? 0 : offset > 0 ? (abs * 180 + 70) : -(abs * 180 + 70);
+    const z = offset === 0 ? 0 : -abs * 160;
+    const scale = offset === 0 ? 1 : 0.82;
     const zIndex = 50 - abs * 10;
     const opacity = 1 - abs * 0.15;
 
@@ -76,7 +76,7 @@ export const CatchNotesCarousel: React.FC = () => {
     };
 
     return (
-        <div className="relative w-full h-[650px] md:h-[800px] flex items-center justify-center select-none overflow-visible px-12 md:px-20">
+        <div className="relative w-full h-[500px] md:h-[620px] flex items-center justify-center select-none overflow-visible px-12 md:px-20">
             {/* Stage with perspective */}
             <div 
                 className="relative w-full h-full flex items-center justify-center"
@@ -110,10 +110,9 @@ export const CatchNotesCarousel: React.FC = () => {
                                 if (info.offset.x > 50) handlePrev();
                                 else if (info.offset.x < -50) handleNext();
                             }}
-                            className="absolute w-[300px] md:w-[360px] aspect-[1/2] cursor-grab active:cursor-grabbing"
+                            className="absolute w-[220px] md:w-[260px] aspect-[1/2] cursor-grab active:cursor-grabbing"
                             style={{
                                 transformStyle: 'preserve-3d',
-                                backfaceVisibility: 'hidden',
                                 pointerEvents: style.pointerEvents,
                             }}
                         >
