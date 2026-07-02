@@ -30,7 +30,7 @@ export const CatchNotesPage: React.FC = () => {
                                 {t('catch_notes.hero_text_2')}<br />
                                 {t('catch_notes.hero_text_3')}<br />
                             </h1>
-                            <h2 className="text-3xl md:text-4xl lg:text-[4.2rem] font-black leading-none tracking-tight pt-4">
+                            <h2 className="text-3xl md:text-4xl lg:text-[4.2rem] font-black leading-[1.1] tracking-tight pt-4">
                                 {t('catch_notes.hero_text_4')}<br />
                                 {t('catch_notes.hero_text_5')}
                             </h2>
