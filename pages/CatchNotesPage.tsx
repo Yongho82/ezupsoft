@@ -24,39 +24,47 @@ export const CatchNotesPage: React.FC = () => {
                     
                     {/* Left: Huge Text */}
                     <div className="text-white space-y-1 animate-fade-in-up">
-                        <h1 className="text-7xl md:text-8xl lg:text-[10rem] font-black leading-[0.85] tracking-tighter mix-blend-overlay">
+                        <h1 className="text-5xl md:text-6xl lg:text-[6.5rem] font-black leading-[0.9] tracking-tighter mix-blend-overlay">
                             {t('catch_notes.hero_text_1')}<br />
                             {t('catch_notes.hero_text_2')}<br />
                             {t('catch_notes.hero_text_3')}<br />
                         </h1>
-                        <h2 className="text-4xl md:text-5xl lg:text-[5rem] font-black leading-none tracking-tight pt-4">
+                        <h2 className="text-3xl md:text-4xl lg:text-[3.2rem] font-black leading-none tracking-tight pt-4">
                             {t('catch_notes.hero_text_4')}<br />
                             {t('catch_notes.hero_text_5')}
                         </h2>
                     </div>
 
-                    {/* Center: Floating Phones */}
+                    {/* Center: Floating PC & Mobile Devices */}
                     <div className="relative flex items-center justify-center h-[500px] md:h-[700px] w-full max-w-2xl">
-                        {/* Rear Phone */}
-                        <div className="absolute transform -translate-x-12 -translate-y-10 -rotate-6 animate-float" style={{ animationDelay: '0.5s' }}>
-                            <div className="w-[260px] md:w-[320px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-1.5 border-[4px] border-slate-800 shadow-2xl">
-                                <div className="w-full h-full bg-[#1A1A1A] rounded-[2rem] overflow-hidden relative">
+                        {/* Rear PC Browser Mockup */}
+                        <div className="absolute left-4 top-12 md:top-20 transform -rotate-2 animate-float" style={{ animationDelay: '0.5s' }}>
+                            <div className="w-[340px] md:w-[480px] lg:w-[540px] aspect-[16/10] bg-slate-900 rounded-2xl p-1.5 border-[3px] border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+                                {/* Browser Title Bar */}
+                                <div className="w-full h-4 bg-slate-800 flex items-center gap-1.5 px-3 border-b border-slate-900/50 shrink-0">
+                                    <div className="w-2 h-2 rounded-full bg-[#FF6B6B]" />
+                                    <div className="w-2 h-2 rounded-full bg-[#FFD200]" />
+                                    <div className="w-2 h-2 rounded-full bg-[#00CDA6]" />
+                                </div>
+                                {/* Screen Content */}
+                                <div className="w-full h-[calc(100%-16px)] bg-[#1A1A1A] rounded-b-xl overflow-hidden relative">
                                     <img 
-                                        src="/img/diary_note.png" 
-                                        alt="CatchNotes Note UI" 
-                                        className="w-full h-full object-cover"
+                                        src="/img/catchnotes_main.png" 
+                                        alt="CatchNotes PC UI" 
+                                        className="w-full h-full object-cover object-top"
                                         draggable={false}
                                     />
                                 </div>
                             </div>
                         </div>
-                        {/* Front Phone */}
-                        <div className="absolute transform translate-x-16 translate-y-10 rotate-3 animate-float-slow">
-                            <div className="w-[270px] md:w-[340px] aspect-[9/19.5] bg-black rounded-[3rem] p-1.5 border-[4px] border-slate-800 shadow-2xl">
-                                <div className="w-full h-full bg-[#F5F5F5] rounded-[2.5rem] overflow-hidden relative">
+
+                        {/* Front Mobile Phone Mockup */}
+                        <div className="absolute right-4 bottom-8 md:bottom-16 transform rotate-3 animate-float-slow z-20">
+                            <div className="w-[160px] md:w-[210px] lg:w-[230px] aspect-[9/19.5] bg-black rounded-[2.5rem] p-1.5 border-[4px] border-slate-800 shadow-2xl">
+                                <div className="w-full h-full bg-[#F5F5F5] rounded-[2rem] overflow-hidden relative">
                                     <img 
                                         src="/img/diary_main.png" 
-                                        alt="CatchNotes Main UI" 
+                                        alt="CatchNotes Mobile UI" 
                                         className="w-full h-full object-cover"
                                         draggable={false}
                                     />
