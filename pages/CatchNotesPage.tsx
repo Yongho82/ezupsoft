@@ -20,23 +20,45 @@ export const CatchNotesPage: React.FC = () => {
                     </svg>
                 </div>
 
-                <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+                <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
                     
-                    {/* Left: Huge Text */}
-                    <div className="text-white space-y-1 animate-fade-in-up">
-                        <h1 className="text-5xl md:text-6xl lg:text-[6.5rem] font-black leading-[0.9] tracking-tighter mix-blend-overlay">
-                            {t('catch_notes.hero_text_1')}<br />
-                            {t('catch_notes.hero_text_2')}<br />
-                            {t('catch_notes.hero_text_3')}<br />
-                        </h1>
-                        <h2 className="text-3xl md:text-4xl lg:text-[3.2rem] font-black leading-none tracking-tight pt-4">
-                            {t('catch_notes.hero_text_4')}<br />
-                            {t('catch_notes.hero_text_5')}
-                        </h2>
+                    {/* Left: Huge Text & Action Buttons */}
+                    <div className="text-white space-y-8 animate-fade-in-up flex flex-col justify-center lg:max-w-[45%]">
+                        <div className="space-y-1">
+                            <h1 className="text-5xl md:text-6xl lg:text-[8.5rem] font-black leading-[0.9] tracking-tighter mix-blend-overlay">
+                                {t('catch_notes.hero_text_1')}<br />
+                                {t('catch_notes.hero_text_2')}<br />
+                                {t('catch_notes.hero_text_3')}<br />
+                            </h1>
+                            <h2 className="text-3xl md:text-4xl lg:text-[4.2rem] font-black leading-none tracking-tight pt-4">
+                                {t('catch_notes.hero_text_4')}<br />
+                                {t('catch_notes.hero_text_5')}
+                            </h2>
+                        </div>
+
+                        {/* Store Download Badges */}
+                        <div className="flex flex-wrap gap-4 pt-2">
+                             {/* App Store Badge */}
+                             <div className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors shadow-lg shrink-0">
+                                 <Icon icon="solar:apple-bold" className="text-white text-2xl" />
+                                 <div className="text-left">
+                                     <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Download on the</p>
+                                     <p className="text-sm font-black text-white leading-tight">App Store</p>
+                                 </div>
+                             </div>
+                             {/* Website Badge */}
+                             <div className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors shadow-lg shrink-0">
+                                 <Icon icon="solar:globus-bold" className="text-white text-2xl" />
+                                 <div className="text-left">
+                                     <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Download on the</p>
+                                     <p className="text-sm font-black text-white leading-tight">Website</p>
+                                 </div>
+                             </div>
+                        </div>
                     </div>
 
                     {/* Center: Floating PC & Mobile Devices */}
-                    <div className="relative flex items-center justify-center h-[500px] md:h-[700px] w-full max-w-2xl">
+                    <div className="relative flex items-center justify-center h-[500px] md:h-[700px] w-full max-w-2xl lg:max-w-[50%]">
                         {/* Rear PC Browser Mockup */}
                         <div className="absolute left-4 top-12 md:top-20 transform -rotate-2 animate-float" style={{ animationDelay: '0.5s' }}>
                             <div className="w-[340px] md:w-[480px] lg:w-[540px] aspect-[16/10] bg-slate-900 rounded-2xl p-1.5 border-[3px] border-slate-700 shadow-2xl flex flex-col overflow-hidden">
@@ -71,26 +93,6 @@ export const CatchNotesPage: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    {/* Bottom Right: Store Badges */}
-                    <div className="absolute bottom-8 right-8 flex gap-6 items-end animate-fade-in-up" style={{ animationDelay: '0.8s' }}>
-                         {/* App Store Mockup */}
-                         <div className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors">
-                             <Icon icon="solar:apple-bold" className="text-white text-3xl" />
-                             <div className="text-left">
-                                 <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Download on the</p>
-                                 <p className="text-lg font-black text-white leading-tight">App Store</p>
-                             </div>
-                         </div>
-                         {/* Website Mockup */}
-                         <div className="bg-slate-900/40 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-2xl flex items-center gap-3 cursor-pointer hover:bg-slate-900/60 transition-colors">
-                             <Icon icon="solar:globus-bold" className="text-white text-3xl" />
-                             <div className="text-left">
-                                 <p className="text-[8px] font-bold text-white/50 uppercase leading-none">Download on the</p>
-                                 <p className="text-lg font-black text-white leading-tight">Website</p>
-                             </div>
-                         </div>
                     </div>
                 </div>
             </section>
