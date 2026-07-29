@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Icon } from '@iconify/react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { CatchNotesCarousel } from '../components/CatchNotesCarousel';
@@ -21,6 +21,24 @@ export const CatchNotesPage: React.FC = () => {
             alert("Currently under development. We will open it as soon as possible.");
         }
     };
+
+    // Scroll-reveal observer
+    useEffect(() => {
+        const els = document.querySelectorAll('[data-anim]');
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+        els.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <div className="w-full bg-[#f8f9ff] text-[#0b1c30] selection:bg-[#004ac6]/20 overflow-x-hidden font-sans">
@@ -140,12 +158,12 @@ export const CatchNotesPage: React.FC = () => {
                     {/* Top: Storytelling Text */}
                     <div className="text-center space-y-8 mb-8 max-w-4xl mx-auto">
                         <div className="space-y-4">
-                            <span className="text-[#6B99FE] font-black text-xl uppercase tracking-widest block">Overview</span>
-                            <h2 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight">
+                            <span data-anim="fade-down" className="text-[#6B99FE] font-black text-xl uppercase tracking-widest block">Overview</span>
+                            <h2 data-anim="fade-up" data-delay="100" className="text-4xl md:text-6xl font-black text-slate-900 leading-tight">
                                 {t('catch_notes.feat_1_title')}
                             </h2>
                         </div>
-                        <p className="text-xl text-slate-600 leading-relaxed font-medium">
+                        <p data-anim="fade-up" data-delay="200" className="text-xl text-slate-600 leading-relaxed font-medium">
                             {t('catch_notes.feat_1_desc')}
                         </p>
                     </div>
@@ -168,7 +186,7 @@ export const CatchNotesPage: React.FC = () => {
                             {icon: "solar:graph-up-bold-duotone", title: t('catch_notes.feat_1_item3_title'), desc: t('catch_notes.feat_1_item3_desc')},
                             {icon: "solar:emoji-funny-circle-bold-duotone", title: t('catch_notes.feat_1_item4_title'), desc: t('catch_notes.feat_1_item4_desc')}
                         ].map((item, i) => (
-                            <div key={i} className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-md transition-all text-center space-y-4">
+                            <div key={i} data-anim="fade-up" data-delay={String((i + 1) * 100)} className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-md transition-all text-center space-y-4">
                                 <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center text-[#6B99FE] mx-auto">
                                     <Icon icon={item.icon} className="text-2xl" />
                                 </div>
@@ -193,47 +211,59 @@ export const CatchNotesPage: React.FC = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                         
                         {/* Left: Text Info */}
-                        <div className="space-y-8 animate-fade-in-up">
+                        <div data-anim="fade-left" className="space-y-8">
                             <div className="space-y-4">
                                 <div className="p-3 bg-white rounded-2xl w-fit shadow-sm">
                                     <Icon icon="solar:chat-line-bold-duotone" className="text-4xl text-[#3C1E1E]" />
                                 </div>
+                                <span className="text-[#3C1E1E]/50 font-black text-sm uppercase tracking-widest block">CHAT NOTES</span>
                                 <h2 className="text-4xl lg:text-5xl font-black text-[#3C1E1E] leading-tight">
                                     {t('catch_notes.feat_2_title')}
                                 </h2>
                             </div>
-                            <p className="text-lg text-[#3C1E1E]/80 leading-relaxed max-w-xl font-medium">
-                                {t('catch_notes.feat_2_desc')}
+                            <p className="text-base text-[#3C1E1E]/70 leading-relaxed font-medium">
+                                목적에 맞춰 내 생각을 깔끔하게 분리 보관할 수 있고, 바탕화면 위젯을 통한 즉시 진입이 가능해 접근성이 극대화됩니다.
                             </p>
                             
                             <div className="grid grid-cols-1 gap-5 pt-2">
                                 {[
                                     {
-                                        icon: "solar:chat-line-bold-duotone", 
-                                        title: t('catch_notes.feat_2_item1_title'), 
-                                        desc: t('catch_notes.feat_2_item1_desc')
+                                        icon: "solar:chat-round-like-bold-duotone",
+                                        badge: "01",
+                                        title: "기록의 장벽을 허무는 메신저 인터페이스",
+                                        sub: "Zero-Friction Chat UI",
+                                        desc: "무거운 백지 일기장 대신, 카카오톡처럼 나 자신과의 채팅방에 메시지를 툭 던지듯 기록하세요. 각 잡지 않아도 매일 기록하는 습관이 자연스럽게 만들어집니다."
                                     },
                                     {
-                                        icon: "solar:magic-stick-3-bold-duotone", 
-                                        title: t('catch_notes.feat_2_item2_title'), 
-                                        desc: t('catch_notes.feat_2_item2_desc')
+                                        icon: "solar:timeline-bold-duotone",
+                                        badge: "02",
+                                        title: "시간대별 자동 타임라인 시각화",
+                                        sub: "Auto-Timestamp Timeline",
+                                        desc: "기록마다 시각이 자동으로 타임스탬프로 태깅되어 하루의 흐름이 완성됩니다. 오늘 몇 시에 무슨 생각을 했는지 타임머신처럼 한눈에 복기할 수 있습니다."
                                     },
                                     {
-                                        icon: "solar:emoji-funny-circle-bold-duotone", 
-                                        title: t('catch_notes.feat_2_item3_title'), 
-                                        desc: t('catch_notes.feat_2_item3_desc')
+                                        icon: "solar:microphone-bold-duotone",
+                                        badge: "03",
+                                        title: "음성 및 미디어 즉각 캡처",
+                                        sub: "Instant Media & Audio Notes",
+                                        desc: "키보드가 번거로울 땐 음성 한 마디로, 눈에 담긴 순간은 사진으로 즉시 채팅창에 남기세요. 어떤 상황에서도 기록의 흐름을 놓치지 않습니다."
                                     }
+                                
                                 ].map((item, i) => (
-                                    <div 
-                                        key={i} 
+                                    <div
+                                        key={i}
                                         className="bg-white border border-[#3C1E1E]/5 p-6 rounded-[2rem] shadow-[0_15px_30px_rgba(60,30,30,0.06)] hover:shadow-[0_20px_40px_rgba(60,30,30,0.1)] hover:-translate-y-0.5 transition-all duration-300 flex gap-5 items-start"
                                     >
-                                        <div className="w-12 h-12 rounded-2xl bg-[#3C1E1E] shadow-sm flex items-center justify-center flex-shrink-0 mt-0.5">
-                                            <Icon icon={item.icon} className="text-[#FEE500] text-2xl" />
+                                        <div className="flex-shrink-0 flex flex-col items-center gap-2">
+                                            <div className="w-12 h-12 rounded-2xl bg-[#3C1E1E] shadow-sm flex items-center justify-center">
+                                                <Icon icon={item.icon} className="text-[#FEE500] text-2xl" />
+                                            </div>
+                                            <span className="text-[9px] font-black text-[#3C1E1E]/30 tracking-widest">{item.badge}</span>
                                         </div>
                                         <div className="space-y-1">
-                                            <h4 className="text-lg font-bold text-[#3C1E1E] tracking-tight">{item.title}</h4>
-                                            <p className="text-[#3C1E1E]/75 text-sm leading-relaxed font-medium">{item.desc}</p>
+                                            <p className="text-[10px] font-black text-[#3C1E1E]/40 tracking-widest uppercase">{item.sub}</p>
+                                            <h4 className="text-base font-black text-[#3C1E1E] tracking-tight leading-snug">{item.title}</h4>
+                                            <p className="text-[#3C1E1E]/65 text-sm leading-relaxed font-medium">{item.desc}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -241,7 +271,7 @@ export const CatchNotesPage: React.FC = () => {
                         </div>
 
                         {/* Right: Unclipped Direct Showcase Image */}
-                        <div className="relative w-full max-w-xl mx-auto flex items-center justify-center">
+                        <div data-anim="fade-right" data-delay="200" className="relative w-full max-w-xl mx-auto flex items-center justify-center">
                             <div className="relative z-20 transform -rotate-1 hover:rotate-0 hover:scale-102 transition-all duration-500 w-full max-w-[560px] mx-auto">
                                 <img 
                                     src="/img/chat_note.png" 
@@ -268,7 +298,7 @@ export const CatchNotesPage: React.FC = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
                         
                         {/* Left: Background Circle & Static Mockup */}
-                        <div className="relative flex items-center justify-center h-[500px] md:h-[650px] order-2 lg:order-1">
+                        <div data-anim="fade-left" data-delay="200" className="relative flex items-center justify-center h-[500px] md:h-[650px] order-2 lg:order-1">
                             <div className="absolute left-[-100px] md:left-[-150px] w-[500px] h-[500px] md:w-[700px] md:h-[700px] bg-blue-50 rounded-full" />
                             
                             <div className="relative w-full max-w-[560px] mx-auto">
@@ -284,7 +314,7 @@ export const CatchNotesPage: React.FC = () => {
                         </div>
 
                         {/* Right: Storytelling Text */}
-                        <div className="space-y-8 order-1 lg:order-2">
+                        <div data-anim="fade-right" className="space-y-8 order-1 lg:order-2">
                             <div className="space-y-4">
                                 <span className="text-[#004ac6] font-black text-xl uppercase tracking-widest block">ROUTINE</span>
                                 <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight">
@@ -335,7 +365,7 @@ export const CatchNotesPage: React.FC = () => {
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                     
                     {/* Left: Text Content */}
-                    <div className="space-y-10 order-1">
+                    <div data-anim="fade-left" className="space-y-10 order-1">
                         <div className="space-y-4">
                             <div className="p-3 bg-white/80 rounded-2xl w-fit shadow-sm">
                                 <Icon icon="solar:clipboard-list-bold-duotone" className="text-4xl text-[#C2185B]" />
@@ -368,7 +398,7 @@ export const CatchNotesPage: React.FC = () => {
                     </div>
 
                     {/* Right: Scaled Mockup */}
-                    <div className="order-2 relative">
+                    <div data-anim="fade-right" data-delay="200" className="order-2 relative">
                         <div className="absolute -inset-10 bg-[#C2185B]/10 rounded-full blur-[100px] opacity-40"></div>
                         <div className="relative w-full max-w-[560px] mx-auto">
                             <img 
@@ -393,7 +423,7 @@ export const CatchNotesPage: React.FC = () => {
             <section className="py-32 px-6 bg-gradient-to-b from-[#f8f9ff] to-white relative overflow-hidden">
                 <div className="max-w-7xl mx-auto space-y-28 relative z-10">
                     {/* Header */}
-                    <div className="max-w-3xl mx-auto text-center space-y-6">
+                    <div data-anim="fade-up" className="max-w-3xl mx-auto text-center space-y-6">
                         <div className="w-20 h-20 bg-blue-500/10 border border-blue-500/20 rounded-3xl flex items-center justify-center mx-auto shadow-md shadow-slate-100">
                             <Icon icon="solar:shield-check-bold-duotone" className="text-[#004ac6] text-5xl" />
                         </div>
@@ -438,7 +468,7 @@ export const CatchNotesPage: React.FC = () => {
                                     desc: "비밀 일기 안에 첨부된 사진, 비디오, 녹음 파일 등 모든 미디어 자산도 일기 잠금 상태와 동기화되어 노출을 방어합니다."
                                 }
                             ].map((item, i) => (
-                                <div key={i} className="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full group">
+                                <div key={i} data-anim="fade-up" data-delay={String(i * 100)} className="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full group">
                                     <div>
                                         <div className={`w-12 h-12 rounded-2xl ${item.badgeBg} flex items-center justify-center shadow-md shadow-slate-100 group-hover:scale-110 transition-transform`}>
                                             <Icon icon={item.icon} className="text-white text-2xl" />
@@ -552,7 +582,7 @@ export const CatchNotesPage: React.FC = () => {
                             </div>
 
                             {/* Center Glowing Sphere with Rotating Gradient Border */}
-                            <div className="relative w-48 h-48 flex items-center justify-center z-10">
+                            <div data-anim="zoom-in" className="relative w-48 h-48 flex items-center justify-center z-10">
                                 {/* Rotating Outer Gradient Ring */}
                                 <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#004ac6] via-[#7a00ff] to-[#00cda6] animate-[spin_6s_linear_infinite] shadow-[0_15px_45px_rgba(122,0,255,0.25)]" />
                                 {/* Inner Static Sphere */}
@@ -565,7 +595,7 @@ export const CatchNotesPage: React.FC = () => {
                             </div>
 
                             {/* Left Text Block 1 (Local Storage) - Blue accent line */}
-                            <div className="absolute left-[5%] top-[15%] w-[290px] text-right space-y-2">
+                            <div data-anim="fade-left" data-delay="100" className="absolute left-[5%] top-[15%] w-[290px] text-right space-y-2">
                                 <div className="flex items-center justify-end gap-2 mb-1">
                                     <h4 className="text-[15px] font-black text-slate-800">로컬 저장 (Local-First)</h4>
                                     <span className="inline-block w-2 h-2 rounded-full bg-blue-600 flex-shrink-0" />
@@ -578,7 +608,7 @@ export const CatchNotesPage: React.FC = () => {
                             </div>
 
                             {/* Left Text Block 2 (Google Drive Sync) - Emerald accent line */}
-                            <div className="absolute left-[5%] bottom-[15%] w-[290px] text-right space-y-2">
+                            <div data-anim="fade-left" data-delay="200" className="absolute left-[5%] bottom-[15%] w-[290px] text-right space-y-2">
                                 <div className="flex items-center justify-end gap-2 mb-1">
                                     <h4 className="text-[15px] font-black text-slate-800">개인 구글 드라이브 백업</h4>
                                     <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
@@ -591,7 +621,7 @@ export const CatchNotesPage: React.FC = () => {
                             </div>
 
                             {/* Right Text Block 1 (Hardware Encryption) - Purple accent line */}
-                            <div className="absolute right-[5%] top-[10%] w-[290px] text-left space-y-2">
+                            <div data-anim="fade-right" data-delay="100" className="absolute right-[5%] top-[10%] w-[290px] text-left space-y-2">
                                 <div className="flex items-center gap-2 mb-1">
                                     <span className="inline-block w-2 h-2 rounded-full bg-purple-600 flex-shrink-0" />
                                     <h4 className="text-[15px] font-black text-slate-800">하드웨어 암호화 저장</h4>
@@ -604,7 +634,7 @@ export const CatchNotesPage: React.FC = () => {
                             </div>
 
                             {/* Right Text Block 2 (Health Connect) - Indigo accent line */}
-                            <div className="absolute right-[4%] top-[40%] w-[290px] text-left space-y-2">
+                            <div data-anim="fade-right" data-delay="200" className="absolute right-[4%] top-[40%] w-[290px] text-left space-y-2">
                                 <div className="flex items-center gap-2 mb-1">
                                     <span className="inline-block w-2 h-2 rounded-full bg-indigo-500 flex-shrink-0" />
                                     <h4 className="text-[15px] font-black text-slate-800">OS 수준 헬스 커넥트 연동</h4>
@@ -617,7 +647,7 @@ export const CatchNotesPage: React.FC = () => {
                             </div>
 
                             {/* Right Text Block 3 (Firebase rules) - Amber accent line */}
-                            <div className="absolute right-[5%] bottom-[10%] w-[290px] text-left space-y-2">
+                            <div data-anim="fade-right" data-delay="300" className="absolute right-[5%] bottom-[10%] w-[290px] text-left space-y-2">
                                 <div className="flex items-center gap-2 mb-1">
                                     <span className="inline-block w-2 h-2 rounded-full bg-amber-500 flex-shrink-0" />
                                     <h4 className="text-[15px] font-black text-slate-800">Firebase 독립 보안 규칙</h4>
@@ -634,25 +664,45 @@ export const CatchNotesPage: React.FC = () => {
             </section>
 
             {/* --- Final CTA Section --- */}
-            <section className="py-32 bg-[#004ac6] text-white text-center px-6 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-10">
-                    <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
-                        <path d="M0,50 Q25,0 50,50 T100,50" fill="none" stroke="white" strokeWidth="0.5"></path>
-                        <path d="M0,60 Q25,10 50,60 T100,60" fill="none" stroke="white" strokeWidth="0.5"></path>
-                    </svg>
-                </div>
-                <div className="max-w-4xl mx-auto space-y-10 relative z-10">
-                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+            <section className="relative py-36 px-6 overflow-hidden bg-[#05071a]">
+                {/* Mesh gradient glow orbs */}
+                <div className="absolute top-[-80px] left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-[#004ac6]/40 rounded-full blur-[120px] pointer-events-none" />
+                <div className="absolute bottom-[-60px] left-1/4 w-[400px] h-[300px] bg-[#7a00ff]/30 rounded-full blur-[100px] pointer-events-none" />
+                <div className="absolute bottom-[-40px] right-1/4 w-[350px] h-[250px] bg-[#00cda6]/20 rounded-full blur-[90px] pointer-events-none" />
+
+                {/* Subtle grid pattern */}
+                <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+
+                <div data-anim="fade-up" className="max-w-3xl mx-auto text-center relative z-10 space-y-8">
+                    {/* Top badge */}
+                    <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-semibold text-white/80">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        지금 무료로 시작하세요
+                    </div>
+
+                    {/* Heading */}
+                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
                         {t('catch_notes.cta_title')}
                     </h2>
-                    <a 
-                        href="https://play.google.com/store/apps/details?id=com.bksoft.catchnotes&hl=ko"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block bg-[#62fae3] text-[#006b5f] px-16 py-6 rounded-full font-bold text-xl hover:scale-110 hover:shadow-[0_20px_50px_rgba(98,250,227,0.3)] transition-all shadow-2xl active:scale-95 border-none"
-                    >
-                        {t('catch_notes.cta_btn')}
-                    </a>
+
+                    {/* Sub text */}
+                    <p className="text-lg text-white/50 font-medium max-w-xl mx-auto leading-relaxed">
+                        캐치노트와 함께 매일의 기록을 더 스마트하게.
+                    </p>
+
+                    {/* CTA Button */}
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                        <a
+                            href="https://play.google.com/store/apps/details?id=com.bksoft.catchnotes&hl=ko"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group relative inline-flex items-center gap-3 bg-white text-slate-900 px-8 py-4 rounded-2xl font-black text-base hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(255,255,255,0.15)] transition-all duration-300 shadow-lg"
+                        >
+                            <Icon icon="simple-icons:googleplay" className="text-xl text-[#004ac6]" />
+                            {t('catch_notes.cta_btn')}
+                            <span className="absolute inset-0 rounded-2xl ring-1 ring-white/20 group-hover:ring-white/40 transition-all" />
+                        </a>
+                    </div>
                 </div>
             </section>
         </div>
