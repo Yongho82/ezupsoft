@@ -282,7 +282,7 @@ export const CatchNotesPage: React.FC = () => {
                                 <div className="w-[150px] md:w-[180px] aspect-[9/19.5] bg-black rounded-[2rem] p-[2px] border-[1.5px] border-[#3C1E1E]/80 shadow-[0_25px_60px_-15px_rgba(60,30,30,0.25)]">
                                     <div className="w-full h-full bg-[#F5F5F5] rounded-[1.8rem] overflow-hidden relative">
                                         <img 
-                                            src="/img/diary_main.png" 
+                                            src="/img/chat_note.png" 
                                             alt="CatchNotes Mobile UI" 
                                             className="w-full h-full object-cover"
                                             draggable={false}
@@ -359,7 +359,7 @@ export const CatchNotesPage: React.FC = () => {
                             
                             <div className="relative w-full max-w-lg mx-auto">
                                 <img 
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEfd8B-8cWD_peJd3vpbFvcGbgqKCDKJKdWV-8lvb0qD2prDOO05JtjP83tjW4zZ59WYBoEzMZ3E2CdoK8nJtF7cjdBZwVIeI75SqKO7tj-IEEwFT8GuxzKDxitjzTg0xz8CSBiBGFco3yBbJzUz_KpiXDTq28sziwqo1d0mK3aIxGf8GoUDvl2aLpKDrzvfGsLPUYO8DSnhhV1tmLDGh3r7FbWf6TcE6O7ngS3K9RlmCFy-S6U05naQzUoyWfbuSS-nuRUs3ajlZy" 
+                                    src="/img/rt.png" 
                                     alt="Routine management" 
                                     className="w-full h-auto rounded-[2rem]" 
                                 />
@@ -460,7 +460,8 @@ export const CatchNotesPage: React.FC = () => {
                         <div className="absolute -inset-10 bg-[#C2185B]/10 rounded-full blur-[100px] opacity-40"></div>
                         <div className="relative w-full max-w-lg mx-auto">
                             <img 
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqI3Hxqdp6bubIoXjztYYVv6aK786S4eBJ3qlraHHcA0r06izne-raZbgC1vpXifBR0Nnqi7KxrrkJrLhbiuYtOqPvHzkpDF95Y2t_WBYAs9qkYchGM4ss8-Wqoxk9G1YKel9DDeS3R3bjh76wZFROHYKCy01gB0m1RjIRT-VIyCI1Rvk8x--WSu6VmJCfPGHUhPZ8fc_Un1Kw_1sIbpi-AC1JHjHSSTYp4uQ6D8Wd2QK8osXbBgsn04EwaA-Mn_Tv41-jP68NWtGR" 
+                                src="/img/todo.png" 
+                                srcSet=""
                                 alt="Task board" 
                                 className="w-full h-auto rounded-3xl" 
                             />
