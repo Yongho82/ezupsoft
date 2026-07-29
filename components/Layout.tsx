@@ -68,7 +68,7 @@ const Header: React.FC = () => {
   const navLinks = [
     { name: t('nav.catch_notes'), path: '/catch-notes', icon: "solar:pen-new-square-bold" },
     { name: t('nav.catch'), path: '/catch-capture', icon: "solar:crop-minimalistic-bold" },
-    { name: t('nav.html'), path: '/live-html', icon: "solar:monitor-play-bold" },
+    { name: t('nav.html'), path: '/live-html', icon: "solar:monitor-bold" },
     { name: t('nav.pdf'), path: '/live-pdf', icon: "solar:file-text-bold" },
   ];
 
@@ -198,9 +198,18 @@ const Header: React.FC = () => {
       {/* Side Menu Drawer */}
       <div className={`fixed inset-0 z-[60] transition-visibility duration-300 ${isMenuOpen ? 'visible' : 'invisible delay-300'}`}>
         <div className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${isMenuOpen ? 'opacity-100' : 'opacity-0'}`} onClick={() => setIsMenuOpen(false)} />
-        <div className={`absolute top-0 right-0 h-full w-[85%] max-w-[360px] bg-slate-900 border-l border-white/10 shadow-2xl transform transition-transform duration-300 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
-          <div className="flex flex-col h-full pt-20 pb-8 px-6 overflow-y-auto">
-            <div className="mb-6 p-4 bg-white/5 rounded-2xl border border-white/5">
+        <div className={`absolute top-0 right-0 h-full w-[85%] max-w-[360px] bg-white border-l border-slate-200 shadow-2xl transform transition-transform duration-300 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+          {/* Drawer Close Button */}
+          <button 
+            onClick={() => setIsMenuOpen(false)}
+            className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-all"
+            aria-label="Close Menu"
+          >
+            <Icon icon="solar:close-circle-bold" width="24" />
+          </button>
+
+          <div className="flex flex-col h-full pt-16 pb-8 px-6 overflow-y-auto">
+            <div className="mb-6 p-4 bg-slate-50 rounded-2xl border border-slate-100">
               {user ? (
                 <div className="flex flex-col gap-4">
                   <div className="flex items-center gap-3">
@@ -209,35 +218,35 @@ const Header: React.FC = () => {
                         setIsMenuOpen(false);
                         setIsProfileModalOpen(true);
                       }}
-                      className="flex items-center gap-3 flex-1 min-w-0 text-left hover:bg-white/5 p-1 rounded-xl transition-all"
+                      className="flex items-center gap-3 flex-1 min-w-0 text-left hover:bg-slate-100 p-1 rounded-xl transition-all"
                     >
                       <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-full border-2 border-[#6C5CE7]" />
                       <div className="flex-1 min-w-0">
-                        <p className="text-white font-bold text-sm truncate">{user.name}</p>
-                        <p className="text-slate-400 text-xs truncate">{user.email}</p>
+                        <p className="text-slate-800 font-black text-base truncate">{user.name}</p>
+                        <p className="text-slate-500 text-sm truncate">{user.email}</p>
                       </div>
                     </button>
-                    <button onClick={logout} className="p-2 text-white hover:text-red-400 transition-colors">
+                    <button onClick={logout} className="p-2 text-slate-600 hover:text-red-500 transition-colors" aria-label="Log Out">
                       <Icon icon="solar:logout-2-bold" width="18" />
                     </button>
                   </div>
                   
                   {/* Premium subscription info */}
-                  <div className="border-t border-white/10 pt-3 flex flex-col gap-2">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-400">멤버십 상태</span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-tight ${
+                  <div className="border-t border-slate-200 pt-3 flex flex-col gap-2">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-slate-500 font-bold">멤버십 상태</span>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-tight ${
                         user.isPremium 
-                          ? 'bg-[#6C5CE7]/20 text-[#9E92EC] border border-[#6C5CE7]/30' 
-                          : 'bg-white/5 text-slate-400'
+                          ? 'bg-[#6C5CE7]/10 text-[#6C5CE7] border border-[#6C5CE7]/20' 
+                          : 'bg-slate-200 text-slate-500'
                       }`}>
                         {user.isPremium ? (user.subscriptionPlan === 'lifetime' ? '평생 PRO 회원' : 'PRO 멤버십') : '일반 회원'}
                       </span>
                     </div>
                     {user.isPremium && (
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-400">프리미엄 기한</span>
-                        <span className="text-slate-200 font-bold">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-slate-500 font-bold">프리미엄 기한</span>
+                        <span className="text-slate-800 font-black">
                           {user.expiresAt ? user.expiresAt : (user.subscriptionPlan === 'lifetime' ? '제한 없음 (평생 소장)' : '제한 없음')}
                         </span>
                       </div>
@@ -256,43 +265,43 @@ const Header: React.FC = () => {
             {/* Mobile Drawer Promo Banner */}
             <a 
               href="/event/catchnotes"
-              className="mb-4 p-3 bg-gradient-to-r from-amber-500/10 to-rose-500/10 border border-amber-500/20 rounded-2xl flex items-center gap-3 text-left hover:bg-white/5 transition-all"
+              className="mb-4 p-3 bg-gradient-to-r from-amber-500/5 to-rose-500/5 border border-amber-500/10 rounded-2xl flex items-center gap-3 text-left hover:bg-slate-50 transition-all shadow-sm shadow-amber-500/5"
             >
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-rose-500 flex items-center justify-center text-slate-950 flex-shrink-0">
                 <Icon icon="solar:gift-bold" width="20" className="animate-bounce" style={{ animationDuration: '3s' }} />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-white font-bold text-xs">{t('nav.event')}</p>
-                <p className="text-slate-400 text-[10px] truncate">{t('nav.event_sub')}</p>
+                <p className="text-slate-800 font-black text-sm">{t('nav.event')}</p>
+                <p className="text-slate-500 text-xs truncate">{t('nav.event_sub')}</p>
               </div>
-              <Icon icon="solar:arrow-right-bold" className="text-slate-400 flex-shrink-0" width="16" />
+              <Icon icon="solar:arrow-right-bold" className="text-slate-500 flex-shrink-0" width="18" />
             </a>
 
             <nav className="flex flex-col gap-2 flex-1">
-              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 px-2">Menu</p>
+              <p className="text-xs font-black text-slate-400 uppercase tracking-wider mb-2 px-2">Menu</p>
               {navLinks.map((link) => (
-                <NavLink key={link.path} to={link.path} className={({ isActive }) => `flex items-center justify-between p-3 rounded-xl transition-all ${isActive ? 'bg-[#6C5CE7] text-white shadow-lg shadow-purple-900/50' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}>
-                  <div className="flex items-center gap-3 font-bold text-sm">
-                    <Icon icon={link.icon} width="18" />
+                <NavLink key={link.path} to={link.path} className={({ isActive }) => `flex items-center justify-between p-3 rounded-xl transition-all ${isActive ? 'bg-[#6C5CE7] text-white shadow-lg shadow-purple-200/40' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'}`}>
+                  <div className="flex items-center gap-3.5 font-extrabold text-base">
+                    <Icon icon={link.icon} width="22" />
                     {link.name}
                   </div>
                 </NavLink>
               ))}
-              <div className="h-px bg-white/10 my-4" />
-              <NavLink to="/contact" className={({ isActive }) => `flex items-center justify-between p-3 rounded-xl transition-all ${isActive ? 'bg-[#6C5CE7] text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'}`}>
-                <div className="flex items-center gap-3 font-bold text-sm">
-                  <Icon icon="solar:chat-line-bold" width="18" />
+              <div className="h-px bg-slate-200 my-4" />
+              <NavLink to="/contact" className={({ isActive }) => `flex items-center justify-between p-3 rounded-xl transition-all ${isActive ? 'bg-[#6C5CE7] text-white shadow-lg shadow-purple-200/40' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'}`}>
+                <div className="flex items-center gap-3.5 font-extrabold text-base">
+                  <Icon icon="solar:chat-line-bold" width="22" />
                   {t('nav.contact')}
                 </div>
               </NavLink>
-              <div className="h-px bg-white/10 my-4" />
-              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 px-2">Language</p>
+              <div className="h-px bg-slate-200 my-4" />
+              <p className="text-xs font-black text-slate-400 uppercase tracking-wider mb-2 px-2">Language</p>
               <div className="grid grid-cols-2 gap-2">
                 {languages.map((lang) => (
                   <button
                     key={lang.code}
                     onClick={() => setLanguage(lang.code)}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium transition-colors text-left ${language === lang.code ? 'bg-[#6C5CE7]/20 text-[#6C5CE7] border border-[#6C5CE7]/30' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}
+                    className={`px-3 py-2.5 rounded-xl text-sm font-bold transition-colors text-left ${language === lang.code ? 'bg-[#6C5CE7]/10 text-[#6C5CE7] border border-[#6C5CE7]/20 font-black' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}
                   >
                     {lang.label}
                   </button>
