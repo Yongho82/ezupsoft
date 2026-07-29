@@ -1,13 +1,16 @@
 
 export const zh = {
   nav: {
-    html: "Live HTML Studio",
-    pdf: "Live PDF Tool",
+    html: "Live HTML",
+    pdf: "Live PDF",
     catch: "Catch Capture",
+    catch_notes: "Catch Notes",
     submit: "提交工具",
     contact: "联系我们",
     login: "登录",
     logout: "登出",
+    event: "2个月免费",
+    event_sub: "立即关联Google即可获得2个月PRO福利!",
   },
   common: {
     launch_app: "启动应用",

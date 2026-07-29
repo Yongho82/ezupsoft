@@ -1,13 +1,16 @@
 
 export const ja = {
   nav: {
-    html: "Live HTML Studio",
-    pdf: "Live PDF Tool",
+    html: "Live HTML",
+    pdf: "Live PDF",
     catch: "Catch Capture",
+    catch_notes: "Catch Notes",
     submit: "ツール投稿",
     contact: "お問い合わせ",
     login: "ログイン",
     logout: "ログアウト",
+    event: "2ヶ月無料",
+    event_sub: "Google連携して2ヶ月間PRO特典を受ける!",
   },
   common: {
     launch_app: "アプリを開始",

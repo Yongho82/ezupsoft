@@ -1,14 +1,16 @@
 
 export const en = {
   nav: {
-    html: "Live HTML Studio",
-    pdf: "Live PDF Tool",
+    html: "Live HTML",
+    pdf: "Live PDF",
     catch: "Catch Capture",
     catch_notes: "Catch Notes",
     submit: "Submit Tool",
     contact: "Contact",
     login: "Log In",
     logout: "Log Out",
+    event: "2 Months Free",
+    event_sub: "Sign in with Google to get 2 months free PRO!",
   },
   common: {
     launch_app: "Launch App",

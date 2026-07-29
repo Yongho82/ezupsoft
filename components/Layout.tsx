@@ -2,7 +2,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Icon } from '@iconify/react';
-import { useGoogleLogin } from '@react-oauth/google';
 import { Button } from './Button';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -13,12 +12,17 @@ const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangDropdownOpen, setIsLangDropdownOpen] = useState(false);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { language, setLanguage, t } = useLanguage();
   const { user, login, logout, isLoading } = useAuth();
 
-  const isHomePage = location.pathname === '/';
+  const isHomePage = [
+    '/',
+    '/catch-notes',
+    '/event/catchnotes'
+  ].includes(location.pathname);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -49,25 +53,7 @@ const Header: React.FC = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const googleLogin = useGoogleLogin({
-    onSuccess: async (tokenResponse) => {
-      try {
-        const response = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-          headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
-        });
-        const userInfo = await response.json();
-        login({
-          id: userInfo.sub,
-          name: userInfo.name,
-          email: userInfo.email,
-          avatar: userInfo.picture
-        });
-      } catch (error) {
-        console.error('Failed to fetch user info:', error);
-      }
-    },
-    onError: (error) => console.log('Login Failed:', error)
-  });
+
 
   const languages: { code: Language, label: string }[] = [
     { code: 'ko', label: '한국어' },
@@ -80,10 +66,10 @@ const Header: React.FC = () => {
   ];
 
   const navLinks = [
+    { name: t('nav.catch_notes'), path: '/catch-notes', icon: "solar:pen-new-square-bold" },
+    { name: t('nav.catch'), path: '/catch-capture', icon: "solar:crop-minimalistic-bold" },
     { name: t('nav.html'), path: '/live-html', icon: "solar:monitor-play-bold" },
     { name: t('nav.pdf'), path: '/live-pdf', icon: "solar:file-text-bold" },
-    { name: t('nav.catch'), path: '/catch-capture', icon: "solar:crop-minimalistic-bold" },
-    { name: t('nav.catch_notes'), path: '/catch-notes', icon: "solar:pen-new-square-bold" },
   ];
 
   const isAppPage = location.pathname.endsWith('/app');
@@ -117,7 +103,7 @@ const Header: React.FC = () => {
                   key={link.path}
                   to={link.path}
                   className={({ isActive }) =>
-                    `flex items-center gap-2 text-[15px] font-bold transition-all duration-200 ${isActive ? 'text-[#6C5CE7]' : 'text-slate-300 hover:text-white'}`
+                    `flex items-center gap-2 text-[15px] font-bold transition-all duration-200 text-white ${isActive ? 'border-b-2 border-white pb-0.5' : 'hover:opacity-80'}`
                   }
                 >
                   {link.name}
@@ -126,6 +112,16 @@ const Header: React.FC = () => {
             </nav>
 
             <div className="flex-shrink-0 flex items-center justify-end gap-2 md:gap-3 md:min-w-[200px]">
+              {/* Event Promotion Button */}
+              <a 
+                href="/event/catchnotes"
+                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 font-black text-xs hover:scale-105 hover:shadow-xl hover:shadow-amber-500/20 transition-all animate-pulse"
+                style={{ animationDuration: '3s' }}
+              >
+                <Icon icon="solar:gift-bold" width="14" className="animate-bounce" style={{ animationDuration: '2s' }} />
+                <span>{t('nav.event')}</span>
+              </a>
+
               <div className="relative hidden md:block" ref={langRef}>
                 <button
                   onClick={() => setIsLangDropdownOpen(!isLangDropdownOpen)}
@@ -157,22 +153,32 @@ const Header: React.FC = () => {
               <NavLink
                 to="/contact"
                 className={({ isActive }) =>
-                  `hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg font-bold text-[15px] transition-colors ${isActive ? 'bg-[#6C5CE7]/10 text-[#6C5CE7]' : 'hover:bg-white/10 text-white'}`
+                  `hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg font-bold text-[15px] transition-colors text-white ${isActive ? 'bg-white/25' : 'bg-white/10 hover:bg-white/20'}`
                 }
               >
                 <Icon icon="solar:chat-line-bold" width="18" />
                 <span>{t('nav.contact')}</span>
               </NavLink>
-
               {user ? (
                 <div className="hidden lg:flex items-center gap-2">
-                  <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full border border-slate-600" />
-                  <button onClick={logout} className="p-2 text-slate-400 hover:text-red-400 rounded-full transition-colors">
+                  <button 
+                    onClick={() => setIsProfileModalOpen(true)}
+                    className="relative cursor-pointer hover:scale-105 transition-transform"
+                    aria-label="View Profile"
+                  >
+                    <img src={user.avatar} alt={user.name} className="w-8 h-8 rounded-full border border-slate-600" />
+                    {user.isPremium && (
+                      <span className="absolute -bottom-1 -right-1 bg-[#6C5CE7] text-white text-[8px] font-black px-1 rounded-full border border-slate-950 shadow scale-90">
+                        PRO
+                      </span>
+                    )}
+                  </button>
+                  <button onClick={logout} className="p-2 text-white hover:text-red-400 rounded-full transition-colors ml-1" aria-label="Log Out">
                     <Icon icon="solar:logout-2-bold" width="18" />
                   </button>
                 </div>
               ) : (
-                <Button onClick={() => googleLogin()} variant="primary" size="sm" className="hidden lg:flex bg-[#6C5CE7] font-bold shadow-none border-none text-white hover:bg-[#5a4bd4]" disabled={isLoading}>
+                <Button onClick={login} variant="primary" size="sm" className="hidden lg:flex bg-[#6C5CE7] font-bold shadow-none border-none text-white hover:bg-[#5a4bd4]" disabled={isLoading}>
                   {isLoading ? <Icon icon="solar:spinner-linear" className="animate-spin" width="16" /> : t('nav.login')}
                 </Button>
               )}
@@ -196,24 +202,71 @@ const Header: React.FC = () => {
           <div className="flex flex-col h-full pt-20 pb-8 px-6 overflow-y-auto">
             <div className="mb-6 p-4 bg-white/5 rounded-2xl border border-white/5">
               {user ? (
-                <div className="flex items-center gap-3">
-                  <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-full border-2 border-[#6C5CE7]" />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-white font-bold text-sm truncate">{user.name}</p>
-                    <p className="text-slate-400 text-xs truncate">{user.email}</p>
+                <div className="flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <button 
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        setIsProfileModalOpen(true);
+                      }}
+                      className="flex items-center gap-3 flex-1 min-w-0 text-left hover:bg-white/5 p-1 rounded-xl transition-all"
+                    >
+                      <img src={user.avatar} alt={user.name} className="w-10 h-10 rounded-full border-2 border-[#6C5CE7]" />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-white font-bold text-sm truncate">{user.name}</p>
+                        <p className="text-slate-400 text-xs truncate">{user.email}</p>
+                      </div>
+                    </button>
+                    <button onClick={logout} className="p-2 text-white hover:text-red-400 transition-colors">
+                      <Icon icon="solar:logout-2-bold" width="18" />
+                    </button>
                   </div>
-                  <button onClick={logout} className="p-2 text-slate-400 hover:text-red-400 transition-colors">
-                    <Icon icon="solar:logout-2-bold" width="18" />
-                  </button>
+                  
+                  {/* Premium subscription info */}
+                  <div className="border-t border-white/10 pt-3 flex flex-col gap-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-slate-400">멤버십 상태</span>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-bold tracking-tight ${
+                        user.isPremium 
+                          ? 'bg-[#6C5CE7]/20 text-[#9E92EC] border border-[#6C5CE7]/30' 
+                          : 'bg-white/5 text-slate-400'
+                      }`}>
+                        {user.isPremium ? (user.subscriptionPlan === 'lifetime' ? '평생 PRO 회원' : 'PRO 멤버십') : '일반 회원'}
+                      </span>
+                    </div>
+                    {user.isPremium && (
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="text-slate-400">프리미엄 기한</span>
+                        <span className="text-slate-200 font-bold">
+                          {user.expiresAt ? user.expiresAt : (user.subscriptionPlan === 'lifetime' ? '제한 없음 (평생 소장)' : '제한 없음')}
+                        </span>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <div className="text-center">
-                  <Button onClick={() => googleLogin()} variant="primary" className="w-full bg-[#6C5CE7] text-white font-bold text-sm py-2">
+                  <Button onClick={login} variant="primary" className="w-full bg-[#6C5CE7] text-white font-bold text-sm py-2">
                     {isLoading ? <Icon icon="solar:spinner-linear" className="animate-spin" width="16" /> : t('nav.login')}
                   </Button>
                 </div>
               )}
             </div>
+
+            {/* Mobile Drawer Promo Banner */}
+            <a 
+              href="/event/catchnotes"
+              className="mb-4 p-3 bg-gradient-to-r from-amber-500/10 to-rose-500/10 border border-amber-500/20 rounded-2xl flex items-center gap-3 text-left hover:bg-white/5 transition-all"
+            >
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-rose-500 flex items-center justify-center text-slate-950 flex-shrink-0">
+                <Icon icon="solar:gift-bold" width="20" className="animate-bounce" style={{ animationDuration: '3s' }} />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-white font-bold text-xs">{t('nav.event')}</p>
+                <p className="text-slate-400 text-[10px] truncate">{t('nav.event_sub')}</p>
+              </div>
+              <Icon icon="solar:arrow-right-bold" className="text-slate-400 flex-shrink-0" width="16" />
+            </a>
 
             <nav className="flex flex-col gap-2 flex-1">
               <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 px-2">Menu</p>
@@ -249,6 +302,76 @@ const Header: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Profile Info Modal */}
+      {isProfileModalOpen && user && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={() => setIsProfileModalOpen(false)} />
+          
+            <div className="relative w-full max-w-sm bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl overflow-hidden animate-fade-in-up text-slate-900">
+              <div className="absolute -top-24 -left-24 w-48 h-48 bg-[#6C5CE7]/10 rounded-full blur-[60px]" />
+              <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-200/20 rounded-full blur-[60px]" />
+              
+              <button 
+                onClick={() => setIsProfileModalOpen(false)} 
+                className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-full transition-all"
+              >
+                <Icon icon="solar:close-circle-bold" width="20" />
+              </button>
+
+              <div className="flex flex-col items-center text-center mt-3 mb-5 relative z-10">
+                <div className="relative mb-3">
+                  <img src={user.avatar} alt={user.name} className="w-20 h-20 rounded-full border-4 border-[#6C5CE7] shadow-md" />
+                  {user.isPremium && (
+                    <span className="absolute -bottom-1 -right-1 bg-[#6C5CE7] text-white text-[10px] font-black px-2 py-0.5 rounded-full border-2 border-white shadow">
+                      PRO
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-slate-800">{user.name}</h3>
+                <p className="text-slate-500 text-sm sm:text-base font-medium">{user.email}</p>
+              </div>
+
+              <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 space-y-4 mb-5 relative z-10">
+                <div className="flex justify-between items-center text-sm sm:text-base">
+                  <span className="text-slate-500 font-bold">멤버십 등급</span>
+                  <span className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-black tracking-tight ${
+                    user.isPremium 
+                      ? 'bg-[#6C5CE7]/10 text-[#6C5CE7] border border-[#6C5CE7]/20' 
+                      : 'bg-slate-200 text-slate-500'
+                  }`}>
+                    {user.isPremium ? (user.subscriptionPlan === 'lifetime' ? '평생 PRO 회원' : 'PRO 멤버십') : '일반 회원'}
+                  </span>
+                </div>
+                <div className="h-px bg-slate-200/60" />
+                <div className="flex justify-between items-center text-sm sm:text-base">
+                  <span className="text-slate-500 font-bold">프리미엄 기한</span>
+                  <span className="text-slate-800 font-black">
+                    {user.expiresAt ? user.expiresAt : (user.subscriptionPlan === 'lifetime' ? '제한 없음 (평생 소장)' : '제한 없음')}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex gap-2.5 relative z-10">
+                <button 
+                  onClick={() => {
+                    logout();
+                    setIsProfileModalOpen(false);
+                  }} 
+                  className="flex-1 py-3 bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border border-red-100 rounded-xl font-bold text-sm transition-all"
+                >
+                  로그아웃
+                </button>
+                <button 
+                  onClick={() => setIsProfileModalOpen(false)} 
+                  className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 rounded-xl font-bold text-sm transition-all"
+                >
+                  닫기
+                </button>
+              </div>
+            </div>
+        </div>
+      )}
     </>
   );
 };
@@ -328,7 +451,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   const mainPaddingClass = isAppPage
     ? 'h-screen overflow-hidden !pt-16'
-    : location.pathname === '/'
+    : [
+        '/',
+        '/catch-notes',
+        '/event/catchnotes'
+      ].includes(location.pathname)
       ? 'w-full pt-0'
       : 'w-full pt-16';
 

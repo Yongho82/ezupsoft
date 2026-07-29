@@ -22,6 +22,9 @@ export interface User {
   name: string;
   email: string;
   avatar: string;
+  isPremium?: boolean;
+  subscriptionPlan?: string;
+  expiresAt?: string | null;
 }
 
 export type ToolCategory = 'all' | 'dev' | 'design' | 'productivity';

@@ -1,14 +1,16 @@
 
 export const ko = {
   nav: {
-    html: "Live HTML Studio",
-    pdf: "Live PDF Tool",
+    html: "Live HTML",
+    pdf: "Live PDF",
     catch: "캐치 캡처",
     catch_notes: "캐치 노트",
     submit: "도구 제보",
     contact: "문의하기",
     login: "로그인",
     logout: "로그아웃",
+    event: "2개월 무료",
+    event_sub: "지금 구글 연동하고 2개월 PRO 혜택 받기!",
   },
   common: {
     launch_app: "앱 시작하기",
