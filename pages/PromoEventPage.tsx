@@ -119,6 +119,14 @@ export const PromoEventPage: React.FC = () => {
                 </div>
               </div>
               
+              <button 
+                onClick={handleClaim}
+                className="w-full max-w-md h-16 bg-white text-slate-950 hover:bg-slate-100 font-extrabold rounded-xl flex items-center justify-center gap-2.5 transition-all shadow-lg hover:-translate-y-0.5 text-lg"
+              >
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo" className="w-6 h-6" />
+                <span>구글 계정 프리미엄 쿠폰 등록하기</span>
+              </button>
+
               {/* Important Subscription Warning Notice */}
               <div className="w-full bg-amber-500/10 border border-amber-500/20 rounded-2xl p-6 flex gap-4 text-left">
                 <Icon icon="solar:info-circle-bold" className="text-amber-500 flex-shrink-0 mt-0.5" width="24" />
@@ -129,14 +137,6 @@ export const PromoEventPage: React.FC = () => {
                   </p>
                 </div>
               </div>
-
-              <button 
-                onClick={handleClaim}
-                className="w-full max-w-md h-16 bg-white text-slate-950 hover:bg-slate-100 font-extrabold rounded-xl flex items-center justify-center gap-2.5 transition-all shadow-lg hover:-translate-y-0.5 text-lg"
-              >
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo" className="w-6 h-6" />
-                <span>구글 계정 프리미엄 쿠폰 등록하기</span>
-              </button>
             </div>
           )}
 
