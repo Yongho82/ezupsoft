@@ -137,6 +137,21 @@ export const PromoEventPage: React.FC = () => {
                   </p>
                 </div>
               </div>
+
+              <div className="h-px bg-white/10 w-full my-1" />
+
+              <div className="flex flex-col items-center gap-2.5 w-full max-w-md">
+                <p className="text-slate-400 text-xs font-bold uppercase tracking-wider">캐치노트 앱 다운로드</p>
+                <a 
+                  href="https://play.google.com/store/apps/details?id=com.bksoft.catchnotes&hl=ko" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-full h-14 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-extrabold rounded-xl flex items-center justify-center gap-2.5 transition-all shadow-lg hover:-translate-y-0.5 text-base"
+                >
+                  <Icon icon="simple-icons:googleplay" className="text-white text-xl" />
+                  <span>Google Play 스토어에서 다운로드</span>
+                </a>
+              </div>
             </div>
           )}
 
