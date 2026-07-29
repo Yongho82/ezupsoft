@@ -279,7 +279,7 @@ export const CatchNotesPage: React.FC = () => {
 
                             {/* Center Phone Mockup */}
                             <div className="relative z-20 transform -rotate-1 hover:rotate-0 hover:scale-102 transition-all duration-500">
-                                <div className="w-[150px] md:w-[180px] aspect-[9/19.5] bg-black rounded-[2rem] p-[2px] border-[1.5px] border-[#3C1E1E]/80 shadow-[0_25px_60px_-15px_rgba(60,30,30,0.25)]">
+                                <div className="w-[180px] sm:w-[210px] md:w-[230px] aspect-[9/19.5] bg-black rounded-[2rem] p-[2px] border-[1.5px] border-[#3C1E1E]/80 shadow-[0_25px_60px_-15px_rgba(60,30,30,0.25)]">
                                     <div className="w-full h-full bg-[#F5F5F5] rounded-[1.8rem] overflow-hidden relative">
                                         <img 
                                             src="/img/chat_note.png" 
@@ -357,7 +357,7 @@ export const CatchNotesPage: React.FC = () => {
                             {/* Large Background Circle */}
                             <div className="absolute left-[-100px] md:left-[-150px] w-[500px] h-[500px] md:w-[700px] md:h-[700px] bg-blue-50 rounded-full" />
                             
-                            <div className="relative w-full max-w-lg mx-auto">
+                            <div className="relative w-full max-w-[560px] mx-auto">
                                 <img 
                                     src="/img/rt.png" 
                                     alt="Routine management" 
@@ -458,7 +458,7 @@ export const CatchNotesPage: React.FC = () => {
                     {/* Right: Static Image Placeholder */}
                     <div className="order-2 relative">
                         <div className="absolute -inset-10 bg-[#C2185B]/10 rounded-full blur-[100px] opacity-40"></div>
-                        <div className="relative w-full max-w-lg mx-auto">
+                        <div className="relative w-full max-w-[560px] mx-auto">
                             <img 
                                 src="/img/todo.png" 
                                 srcSet=""
