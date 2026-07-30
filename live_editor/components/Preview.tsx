@@ -205,13 +205,15 @@ const processHtmlForPreview = (html: string, css: string, js: string): string =>
   if (brokenLinks.length > 0) {
     // Remove the broken link tags so the browser doesn't show errors
     brokenLinks.forEach(link => link.remove());
-    // Inject our fallback CSS instead
-    const fallbackStyle = doc.createElement('style');
-    fallbackStyle.id = 'chrome-css-fallback';
-    fallbackStyle.textContent = CHROME_CSS_FALLBACK;
-    doc.head.insertBefore(fallbackStyle, doc.head.firstChild);
+    // Inject our fallback CSS only if user has not provided custom CSS
+    if (!css.trim()) {
+      const fallbackStyle = doc.createElement('style');
+      fallbackStyle.id = 'chrome-css-fallback';
+      fallbackStyle.textContent = CHROME_CSS_FALLBACK;
+      doc.head.insertBefore(fallbackStyle, doc.head.firstChild);
+    }
   }
-  
+
   // Inject Google Fonts link to ensure fonts are available in the preview
   const preconnect1 = doc.createElement('link');
   preconnect1.rel = 'preconnect';

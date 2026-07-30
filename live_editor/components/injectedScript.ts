@@ -1016,6 +1016,19 @@ export const injectedScript = `
                   let detectedWidth = parseInlineStylePx(inlineStyle, 'width');
                   let detectedHeight = parseInlineStylePx(inlineStyle, 'height');
 
+                  // Get size from computed styles (e.g. from chrome.css) if inline styles are missing
+                  if (!detectedWidth || !detectedHeight) {
+                      const comp = window.getComputedStyle(slideContainer);
+                      const compW = parseFloat(comp.width);
+                      const compH = parseFloat(comp.height);
+                      if (compW && compW > 0 && comp.width && comp.width.indexOf('px') !== -1) {
+                          detectedWidth = compW;
+                      }
+                      if (compH && compH > 0 && comp.height && comp.height.indexOf('px') !== -1) {
+                          detectedHeight = compH;
+                      }
+                  }
+
                   if (!detectedWidth || !detectedHeight) {
                       // Regex that handles negative px values: e.g. left:-320px → -320
                       function parseSignedPx(styleStr, prop) {

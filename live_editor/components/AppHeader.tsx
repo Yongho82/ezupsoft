@@ -36,6 +36,7 @@ interface AppHeaderProps {
     language: Language;
     setLanguage: React.Dispatch<React.SetStateAction<Language>>;
     t: TFunction;
+    onAutoFit?: () => void;
 }
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
@@ -70,6 +71,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
     language,
     setLanguage,
     t,
+    onAutoFit,
 }) => {
     const [isNewFilePopoverOpen, setIsNewFilePopoverOpen] = useState(false);
     const newFileButtonRef = useRef<HTMLButtonElement>(null);
@@ -259,6 +261,14 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
                                 />
                                 <span className="text-sm text-gray-600 w-12 text-right">{previewScale}%</span>
                             </div>
+                            {onAutoFit && (
+                                <button
+                                    onClick={onAutoFit}
+                                    className="mt-3 w-full text-xs bg-blue-50 hover:bg-blue-100 text-blue-600 font-bold py-2 rounded-lg transition-colors border border-blue-200/50"
+                                >
+                                    화면에 맞추기 (Fit to screen)
+                                </button>
+                            )}
                         </div>
                     )}
                 </div>

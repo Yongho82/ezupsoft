@@ -55,6 +55,17 @@ export const Editor: React.FC<EditorProps> = ({
     js: 'javascript'
   };
 
+  const activeTabRef = useRef<EditorTab>(activeTab);
+  const onHtmlChangeRef = useRef(onHtmlChange);
+  const onCssChangeRef = useRef(onCssChange);
+  const onJsChangeRef = useRef(onJsChange);
+
+  // Sync refs with state to prevent stale closures
+  useEffect(() => { activeTabRef.current = activeTab; }, [activeTab]);
+  useEffect(() => { onHtmlChangeRef.current = onHtmlChange; }, [onHtmlChange]);
+  useEffect(() => { onCssChangeRef.current = onCssChange; }, [onCssChange]);
+  useEffect(() => { onJsChangeRef.current = onJsChange; }, [onJsChange]);
+
   // Initialize CodeMirror editor
   useEffect(() => {
     if (!editorContainerRef.current) return;
@@ -69,8 +80,8 @@ export const Editor: React.FC<EditorProps> = ({
         editor = CodeMirror(editorContainerRef.current!, {
           lineNumbers: true,
           theme: 'material-darker',
-          mode: modeForTab[activeTab],
-          value: codeForTab[activeTab],
+          mode: modeForTab[activeTabRef.current],
+          value: codeForTab[activeTabRef.current],
           lineWrapping: false,
         });
 
@@ -79,8 +90,12 @@ export const Editor: React.FC<EditorProps> = ({
         editor.on('change', (instance: any) => {
           if (isProgrammaticChange.current) return;
           const value = instance.getValue();
-          // This check is to ensure the correct onChange is called, especially during tab switches
-          const currentOnChange = activeTab === 'html' ? onHtmlChange : (activeTab === 'css' ? onCssChange : onJsChange);
+          // Use refs to call the correct, up-to-date callback
+          const currentTab = activeTabRef.current;
+          const currentOnChange = currentTab === 'html' 
+            ? onHtmlChangeRef.current 
+            : (currentTab === 'css' ? onCssChangeRef.current : onJsChangeRef.current);
+          
           currentOnChange(value);
         });
       }

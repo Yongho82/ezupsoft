@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 
 interface MainLayoutProps {
     view: 'split' | 'editor' | 'preview';
@@ -7,6 +7,7 @@ interface MainLayoutProps {
     previewScale: number;
     pageWidth: number;
     pageHeight: number;
+    previewContainerRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export const MainLayout: React.FC<MainLayoutProps> = ({
@@ -16,10 +17,10 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
     previewScale,
     pageWidth,
     pageHeight,
+    previewContainerRef,
 }) => {
     const [editorWidth, setEditorWidth] = useState(30);
     const [isDragging, setIsDragging] = useState(false);
-    const previewContainerRef = useRef<HTMLDivElement>(null);
 
     const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
         e.preventDefault();

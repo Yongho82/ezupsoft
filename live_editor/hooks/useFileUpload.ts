@@ -19,6 +19,7 @@ interface UseFileUploadProps {
     setPreviewScale: React.Dispatch<React.SetStateAction<number>>;
     setBlobUrlMap: React.Dispatch<React.SetStateAction<Record<string, string>>>;
     t: TFunction;
+    present: EditorState;
 }
 
 export const useFileUpload = ({
@@ -28,6 +29,7 @@ export const useFileUpload = ({
     setPreviewScale,
     setBlobUrlMap,
     t,
+    present,
 }: UseFileUploadProps) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -347,7 +349,32 @@ export const useFileUpload = ({
                     reader.onload = (e) => {
                         const content = e.target?.result as string;
                         if (typeof content === 'string') {
-                            setHistory({ past: [], present: { html: content, css: '', js: '' }, future: [] });
+                            // Extract styles if present in the HTML
+                            const parser = new DOMParser();
+                            const doc = parser.parseFromString(content, 'text/html');
+                            const styleTags = doc.querySelectorAll('style');
+                            let htmlCss = '';
+                            styleTags.forEach(tag => {
+                                htmlCss += tag.textContent + '\n';
+                                tag.remove();
+                            });
+
+                            // If HTML contains embedded styles, use them. Otherwise, preserve the current CSS pasted in the editor.
+                            const finalCss = htmlCss.trim() || present.css || '';
+                            
+                            // Also extract inline script tags
+                            let htmlJs = '';
+                            const scriptTags = doc.querySelectorAll('script');
+                            scriptTags.forEach(tag => {
+                                if (!tag.getAttribute('src')) {
+                                    htmlJs += tag.textContent + '\n';
+                                    tag.remove();
+                                }
+                            });
+                            const finalJs = htmlJs.trim() || present.js || '';
+                            const finalHtml = doc.documentElement.outerHTML || content;
+
+                            setHistory({ past: [], present: { html: finalHtml, css: finalCss, js: finalJs }, future: [] });
                             setSelectedElements([]);
                             onProgress(t('loading.htmlImport'), 90);
                             resolve();

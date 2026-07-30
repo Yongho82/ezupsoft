@@ -60,7 +60,9 @@ const App: React.FC = () => {
   const { language, setLanguage, t } = useTranslations();
 
   const previewIframeRef = useRef<HTMLIFrameElement>(null);
-  
+  const previewContainerRef = useRef<HTMLDivElement>(null);
+
+
   const {
     history,
     setHistory,
@@ -98,6 +100,34 @@ const App: React.FC = () => {
     isMultiSelectMode, setIsMultiSelectMode,
     previewSizerRef,
   } = useAppUI();
+
+  const handleAutoFitScale = useCallback(() => {
+    const container = previewContainerRef.current;
+    if (container) {
+      // Subtract padding (p-8 = 32px padding on each side, total 64px)
+      const containerWidth = container.clientWidth - 64;
+      const containerHeight = container.clientHeight - 64;
+      if (containerWidth > 0 && containerHeight > 0) {
+        const scaleW = containerWidth / pageWidth;
+        const scaleH = containerHeight / pageHeight;
+        const fitScale = Math.min(scaleW, scaleH) * 100;
+        // Clamp scale between 20% and 150%
+        setPreviewScale(Math.max(20, Math.min(150, Math.floor(fitScale))));
+      }
+    }
+  }, [pageWidth, pageHeight, setPreviewScale]);
+
+  // Auto fit scale when page dimensions change
+  useEffect(() => {
+    const timer = setTimeout(handleAutoFitScale, 150);
+    return () => clearTimeout(timer);
+  }, [pageWidth, pageHeight, handleAutoFitScale]);
+
+  // Handle window resizing
+  useEffect(() => {
+    window.addEventListener('resize', handleAutoFitScale);
+    return () => window.removeEventListener('resize', handleAutoFitScale);
+  }, [handleAutoFitScale]);
 
   const {
     updateHtmlDOM,
@@ -147,6 +177,7 @@ const App: React.FC = () => {
       setPreviewScale,
       setBlobUrlMap,
       t,
+      present,
   });
   
   const {
@@ -439,6 +470,7 @@ const App: React.FC = () => {
         language={language}
         setLanguage={setLanguage}
         t={t}
+        onAutoFit={handleAutoFitScale}
       />
       
       {isControlsVisible && (
@@ -484,6 +516,7 @@ const App: React.FC = () => {
         previewScale={previewScale}
         pageWidth={pageWidth}
         pageHeight={pageHeight}
+        previewContainerRef={previewContainerRef}
       />
       
       <LayersPanel
