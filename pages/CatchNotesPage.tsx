@@ -456,7 +456,7 @@ export const CatchNotesPage: React.FC = () => {
                                     desc: "앱을 켜두고 자리를 비우거나 백그라운드로 전환했을 때, 설정해 둔 대기 시간이 지나면 자동으로 세션을 즉시 잠급니다."
                                 },
                                 {
-                                    icon: "solar:keyhole-bold-duotone",
+                                    icon: "solar:lock-keyhole-bold",
                                     badgeBg: "bg-amber-500",
                                     title: "개별 일기 비밀 잠금",
                                     desc: "보이고 싶지 않은 민감한 일기는 이중 잠금하여 대시보드, 캘린더, 전체 검색 목록의 미리보기 본문까지 철저하게 숨깁니다."
@@ -471,7 +471,8 @@ export const CatchNotesPage: React.FC = () => {
                                 <div key={i} data-anim="fade-up" data-delay={String(i * 100)} className="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full group">
                                     <div>
                                         <div className={`w-12 h-12 rounded-2xl ${item.badgeBg} flex items-center justify-center shadow-md shadow-slate-100 group-hover:scale-110 transition-transform`}>
-                                            <Icon icon={item.icon} className="text-white text-2xl" />
+                                            <Icon icon={item.icon} width="24" className="text-white" />
+
                                         </div>
                                         <h4 className="text-xl font-extrabold text-slate-800 mt-6 tracking-tight">{item.title}</h4>
                                         <p className="text-slate-500 text-sm mt-3 leading-relaxed font-medium">{item.desc}</p>

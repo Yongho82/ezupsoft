@@ -182,164 +182,310 @@ export const LivePdfPage: React.FC = () => {
     return (
         <div className="w-full bg-white selection:bg-cyan-100 selection:text-cyan-900 overflow-x-hidden">
 
-            {/* 1. Hero Section */}
-            <section className="relative pt-12 pb-16 md:pt-20 md:pb-28 overflow-hidden bg-slate-50 border-b border-slate-100">
-                <div className="absolute inset-0 w-full h-full pointer-events-none">
-                    <div className="absolute inset-0 bg-[radial-gradient(#00CEC9_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.05]"></div>
-                    <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-cyan-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-                </div>
+            {/* BENTO GRID SECTION */}
+            <section className="bg-[#f5f5f7] pt-6 pb-10 md:pt-8 md:pb-12 relative overflow-hidden">
+                <style>{`
+                    @keyframes scan-anim {
+                        0% { top: 0%; }
+                        50% { top: 85%; }
+                        100% { top: 0%; }
+                    }
+                    @keyframes sign-draw {
+                        to { stroke-dashoffset: 0; }
+                    }
+                    @keyframes bar-shrink {
+                        0% { height: 85%; }
+                        100% { height: 25%; }
+                    }
+                    @keyframes float-up {
+                        0%, 100% { transform: translateY(0px); }
+                        50% { transform: translateY(-6px); }
+                    }
+                    .bento-card { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+                    .bento-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+                    .scan-line { animation: scan-anim 2s infinite linear; animation-play-state: paused; }
+                    .group:hover .scan-line { animation-play-state: running; }
+                    .sig-path { stroke-dasharray: 120; stroke-dashoffset: 120; transition: stroke-dashoffset 0s; }
+                    .group:hover .sig-path { animation: sign-draw 1.2s ease-in-out forwards; }
+                    .compress-bar-after { height: 85%; }
+                    .group:hover .compress-bar-after { animation: bar-shrink 0.8s ease-out forwards; }
+                    .float-badge { animation: float-up 2.5s ease-in-out infinite; }
+                    .float-badge:nth-child(2) { animation-delay: 0.4s; }
+                    .float-badge:nth-child(3) { animation-delay: 0.8s; }
+                `}</style>
+                <div className="max-w-[1440px] mx-auto px-6 relative z-10">
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-cyan-100 text-[#00CEC9] text-sm font-bold mb-6 shadow-sm animate-fade-in-up">
-                        <Icon icon="solar:file-text-bold" width="16" /> {t('pdf.badge')}
-                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-12 gap-4 auto-rows-[minmax(150px,auto)] items-stretch">
 
-                    <h1 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6 leading-snug animate-fade-in-up">
-                        {t('pdf.title')}
-                    </h1>
-
-                    <p className="text-base md:text-lg text-slate-500 max-w-3xl mb-8 leading-relaxed mx-auto animate-fade-in-up">
-                        {t('pdf.desc')}
-                    </p>
-
-                    <div className="animate-fade-in-up">
-                        <Link to="/live-pdf/app">
-                            <Button size="lg" className="h-14 md:h-16 px-8 md:px-12 text-lg md:text-xl shadow-xl shadow-cyan-500/20 gap-3 hover:scale-105 transition-transform duration-300">
-                                {t('pdf.start_btn')} <Icon icon="solar:arrow-right-bold" />
-                            </Button>
+                        {/* [ROW 1] */}
+                        {/* 1. PDF 병합 */}
+                        <Link to="/live-pdf/app?tool=merge" className="bento-card col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between group cursor-pointer overflow-hidden relative">
+                            <div className="relative z-10">
+                                <div className="flex items-center gap-3 mb-3">
+                                    <div className="w-11 h-11 rounded-xl bg-cyan-50 flex items-center justify-center text-[#00CEC9] group-hover:scale-110 transition-transform duration-300">
+                                        <Icon icon="solar:file-check-bold" width="22" />
+                                    </div>
+                                    <h3 className="text-lg font-black text-slate-800 leading-tight tracking-tight">{t('pdf.bento.merge')}</h3>
+                                </div>
+                                <p className="text-slate-500 text-xs font-semibold leading-relaxed">여러 PDF 파일을 순서대로 하나의 문서로 손쉽게 합칩니다.</p>
+                            </div>
+                            {/* Visual: Merging file cards */}
+                            <div className="relative h-16 w-full flex items-center justify-center mt-3">
+                                <div className="absolute left-[18%] w-9 h-12 bg-cyan-50 border border-cyan-200 rounded-lg flex items-center justify-center shadow-sm group-hover:translate-x-4 group-hover:rotate-6 transition-all duration-500 z-10">
+                                    <Icon icon="solar:document-bold" className="text-cyan-400" width="14" />
+                                </div>
+                                <div className="absolute right-[18%] w-9 h-12 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-center shadow-sm group-hover:-translate-x-4 group-hover:-rotate-6 transition-all duration-500 z-10">
+                                    <Icon icon="solar:document-bold" className="text-slate-300" width="14" />
+                                </div>
+                                <div className="w-8 h-8 rounded-full bg-[#00CEC9] text-white flex items-center justify-center shadow-lg scale-0 group-hover:scale-100 transition-all duration-500 z-20">
+                                    <Icon icon="solar:add-bold" width="14" />
+                                </div>
+                            </div>
+                            <p className="text-[#00CEC9] text-[10px] font-black uppercase tracking-widest mt-2 relative z-10">{t('pdf.bento.fast_merge')} →</p>
                         </Link>
+
+                        {/* 2. 오피스 PDF 변환 */}
+                        <Link to="/live-pdf/app?tool=convert&sub=wordToPdf" className="bento-card col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div>
+                                <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center text-blue-500 mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:clapperboard-edit-bold" width="22" />
+                                </div>
+                                <h3 className="text-base font-black text-slate-800 leading-tight mb-1">{t('pdf.bento.office_to_pdf')}</h3>
+                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">Word·Excel·PPTX 완벽 변환</p>
+                            </div>
+                            {/* Visual: Format badges floating */}
+                            <div className="flex gap-1.5 mt-3">
+                                <span className="float-badge px-2 py-1 bg-blue-50 text-blue-600 text-[9px] font-black rounded-md border border-blue-100">DOCX</span>
+                                <span className="float-badge px-2 py-1 bg-green-50 text-green-600 text-[9px] font-black rounded-md border border-green-100">XLSX</span>
+                                <span className="float-badge px-2 py-1 bg-orange-50 text-orange-600 text-[9px] font-black rounded-md border border-orange-100">PPTX</span>
+                            </div>
+                        </Link>
+
+                        {/* 3. PDF 분할 */}
+                        <Link to="/live-pdf/app?tool=split" className="bento-card col-span-2 md:col-span-4 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex items-center justify-between group cursor-pointer overflow-hidden">
+                            <div className="flex-1 max-w-[58%]">
+                                <h3 className="text-lg font-black text-slate-800 mb-2">{t('pdf.bento.split')}</h3>
+                                <p className="text-slate-500 text-xs font-semibold leading-relaxed mb-3">필요한 페이지 범위만 골라 분할하거나 각 페이지를 개별 파일로 즉시 저장합니다.</p>
+                                <span className="text-[#00CEC9] text-[10px] font-black uppercase tracking-widest">{t('pdf.bento.precision_split')} →</span>
+                            </div>
+                            {/* Visual: Splitting document cards */}
+                            <div className="relative w-28 h-20 flex items-center justify-center flex-shrink-0">
+                                <div className="w-9 h-12 bg-slate-100 border border-slate-200 rounded-lg absolute left-1 top-4 shadow-sm rotate-[-14deg] group-hover:translate-x-[-10px] group-hover:rotate-[-20deg] transition-all duration-500 flex items-center justify-center">
+                                    <span className="text-[8px] font-black text-slate-400">P.1</span>
+                                </div>
+                                <div className="w-9 h-12 bg-white border-2 border-[#00CEC9] rounded-lg z-10 shadow-md flex items-center justify-center ring-2 ring-cyan-100">
+                                    <span className="text-[8px] font-black text-cyan-500">P.2</span>
+                                </div>
+                                <div className="w-9 h-12 bg-slate-100 border border-slate-200 rounded-lg absolute right-1 top-4 shadow-sm rotate-[14deg] group-hover:translate-x-[10px] group-hover:rotate-[20deg] transition-all duration-500 flex items-center justify-center">
+                                    <span className="text-[8px] font-black text-slate-400">P.3</span>
+                                </div>
+                            </div>
+                        </Link>
+
+                        {/* 4. PDF 압축 */}
+                        <Link to="/live-pdf/app?tool=compress" className="bento-card col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div className="flex justify-between items-start">
+                                <div>
+                                    <h3 className="text-base font-black text-slate-800 uppercase tracking-tight">{t('pdf.bento.compress')}</h3>
+                                    <p className="text-slate-400 text-[11px] font-semibold mt-1">품질 손실 없이 파일 최적화</p>
+                                </div>
+                                <span className="px-2 py-0.5 bg-rose-50 text-rose-500 text-[10px] font-black rounded-full border border-rose-100">-75%</span>
+                            </div>
+                            {/* Visual: Animated compress bars */}
+                            <div className="flex items-end gap-2 h-16 mt-3 px-1">
+                                <div className="flex-1 flex flex-col justify-end h-full">
+                                    <div className="text-[8px] font-black text-slate-400 text-center mb-1">원본</div>
+                                    <div className="w-full bg-slate-100 rounded-md overflow-hidden" style={{height:'75%'}}>
+                                        <div className="w-full h-full bg-gradient-to-t from-slate-300 to-slate-200 rounded-md"></div>
+                                    </div>
+                                </div>
+                                <div className="flex-shrink-0 flex items-center pb-4 text-slate-300">
+                                    <Icon icon="solar:arrow-right-linear" width="14" className="group-hover:text-[#00CEC9] transition-colors" />
+                                </div>
+                                <div className="flex-1 flex flex-col justify-end h-full">
+                                    <div className="text-[8px] font-black text-cyan-500 text-center mb-1">압축 후</div>
+                                    <div className="w-full bg-slate-100 rounded-md overflow-hidden" style={{height:'75%'}}>
+                                        <div className="compress-bar-after w-full bg-gradient-to-t from-[#00CEC9] to-teal-300 rounded-md shadow-[0_0_8px_rgba(0,206,201,0.4)]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </Link>
+
+                        {/* [ROW 2: MIDDLE] */}
+                        {/* 5. PDF 역변환 컬럼 */}
+                        <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
+                            <Link to="/live-pdf/app?tool=convert&sub=pdfToWord" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-center relative overflow-hidden">
+                                <div className="relative z-10">
+                                    <p className="text-[10px] font-black text-cyan-600 uppercase tracking-widest mb-1">{t('pdf.bento.reverse')}</p>
+                                    <h3 className="text-base font-black text-slate-800 leading-tight">PDF → Word<br/>변환</h3>
+                                </div>
+                                <Icon icon="solar:file-right-bold" className="absolute right-2 bottom-2 text-slate-100 group-hover:text-cyan-50 transition-colors" width="56" />
+                            </Link>
+                            <Link to="/live-pdf/app?tool=convert&sub=wordToPdf" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-center relative overflow-hidden">
+                                <div className="relative z-10">
+                                    <p className="text-[10px] font-black text-amber-600 uppercase tracking-widest mb-1">Office → PDF</p>
+                                    <h3 className="text-base font-black text-slate-800 leading-tight">오피스 →<br/>PDF 변환</h3>
+                                </div>
+                                <Icon icon="solar:file-left-bold" className="absolute right-2 bottom-2 text-slate-100 group-hover:text-amber-50 transition-colors" width="56" />
+                            </Link>
+                        </div>
+
+                        {/* 6. Center Hero Card */}
+                        <div className="bento-card col-span-2 md:col-span-8 bg-white rounded-[2.5rem] p-2 shadow-xl shadow-slate-200/60 border border-white/80 relative overflow-hidden group cursor-pointer">
+                            {/* Background glow blob */}
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-gradient-to-tr from-cyan-200 to-teal-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 group-hover:scale-125 transition-transform duration-700 pointer-events-none"></div>
+
+                            <div className="relative z-10 w-full h-full rounded-[2.3rem] overflow-hidden flex flex-col items-center justify-center text-center p-7 md:p-9">
+                                {/* Glowing play button */}
+                                <div className="relative mb-4">
+                                    <div className="absolute inset-0 rounded-[1.5rem] bg-cyan-400 blur-xl opacity-40 group-hover:opacity-70 transition-opacity duration-500 scale-110"></div>
+                                    <div className="relative w-14 h-14 rounded-[1.5rem] bg-gradient-to-br from-[#00CEC9] to-teal-500 flex items-center justify-center text-white shadow-2xl shadow-cyan-500/30 group-hover:rotate-6 group-hover:scale-110 transition-all duration-500">
+                                        <Icon icon="solar:play-circle-bold" width="30" />
+                                    </div>
+                                </div>
+
+                                <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-3 tracking-tighter leading-tight">{t('pdf.start_btn')}</h3>
+
+                                {/* Stat badges */}
+                                <div className="flex gap-2 mb-4 flex-wrap justify-center">
+                                    <span className="px-2.5 py-1 bg-cyan-50 text-cyan-700 text-[11px] font-black rounded-full border border-cyan-100">🔒 100% 로컬 처리</span>
+                                    <span className="px-2.5 py-1 bg-slate-50 text-slate-600 text-[11px] font-black rounded-full border border-slate-100">⚡ 서버 저장 없음</span>
+                                    <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-black rounded-full border border-emerald-100">✓ 브라우저에서 즉시</span>
+                                </div>
+
+                                <p className="text-slate-500 text-xs md:text-sm mb-5 font-medium max-w-md leading-relaxed">{t('pdf.security_promise')}</p>
+
+                                <Link to="/live-pdf/app">
+                                    <Button size="lg" className="!bg-slate-900 !text-white px-10 py-3.5 text-base font-black rounded-[1.2rem] gap-3 shadow-2xl hover:scale-105 hover:!bg-[#0B1F3A] transition-all duration-300">
+                                        {t('common.launch_app')} <Icon icon="solar:arrow-right-bold" width="18" />
+                                    </Button>
+                                </Link>
+                            </div>
+                        </div>
+
+                        {/* 7. PDF 편집 컬럼 */}
+                        <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
+                            <Link to="/live-pdf/app?tool=edit" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                                <div className="flex justify-between items-start">
+                                    <Icon icon="solar:pen-new-square-bold" width="24" className="text-[#00CEC9] group-hover:rotate-12 transition-transform duration-300" />
+                                    <span className="px-1.5 py-0.5 bg-cyan-50 text-cyan-500 text-[8px] font-black rounded-md uppercase tracking-wider">Editor</span>
+                                </div>
+                                {/* Animated highlight lines */}
+                                <div className="space-y-1.5 mt-2">
+                                    <div className="h-2 w-16 bg-slate-100 rounded-sm"></div>
+                                    <div className="h-2 w-20 bg-slate-50 rounded-sm relative overflow-hidden">
+                                        <div className="absolute inset-0 bg-cyan-300/60 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-700 ease-out rounded-sm"></div>
+                                    </div>
+                                    <div className="h-2 w-12 bg-slate-100 rounded-sm"></div>
+                                </div>
+                                <h3 className="text-base font-black text-slate-800 uppercase mt-2">PDF 편집</h3>
+                            </Link>
+                            <Link to="/live-pdf/app?tool=edit" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-between overflow-hidden">
+                                <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Text &amp; Shape</div>
+                                <div>
+                                    <h3 className="text-base font-black text-slate-800 uppercase">{t('pdf.bento.edit')}</h3>
+                                    <div className="h-[3px] w-full bg-gradient-to-r from-[#00CEC9] to-teal-300 mt-2 rounded-full shadow-[0_0_8px_rgba(0,206,201,0.5)] group-hover:shadow-[0_0_14px_rgba(0,206,201,0.7)] transition-all duration-300"></div>
+                                </div>
+                            </Link>
+                        </div>
+
+                        {/* [ROW 3: BOTTOM] */}
+                        {/* 8. JPG를 PDF로 */}
+                        <Link to="/live-pdf/app?tool=convert&sub=jpgToPdf" className="bento-card col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div className="flex items-center gap-3">
+                                <div className="w-11 h-11 bg-rose-50 rounded-xl flex items-center justify-center text-rose-500 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:gallery-bold" width="22" />
+                                </div>
+                                <div>
+                                    <h3 className="text-base font-black text-slate-800 tracking-tight">{t('pdf.bento.jpg_to_pdf')}</h3>
+                                    <p className="text-[10px] font-bold text-slate-400 uppercase">{t('pdf.bento.image_convert')}</p>
+                                </div>
+                            </div>
+                            {/* Visual: Image → PDF animation */}
+                            <div className="relative h-14 w-full flex items-center justify-center mt-2">
+                                <div className="w-10 h-10 bg-rose-500 text-white rounded-lg flex items-center justify-center absolute left-[22%] shadow-md group-hover:rotate-6 group-hover:-translate-x-2 transition-all duration-500">
+                                    <Icon icon="solar:gallery-bold" width="18" />
+                                </div>
+                                <Icon icon="solar:arrow-right-bold" className="text-slate-300 group-hover:text-rose-400 transition-colors z-10" width="16" />
+                                <div className="w-10 h-14 bg-red-50 border-2 border-red-200 rounded-lg flex items-center justify-center absolute right-[22%] shadow-md group-hover:-rotate-6 group-hover:translate-x-2 transition-all duration-500">
+                                    <span className="text-[10px] font-black text-red-500">PDF</span>
+                                </div>
+                            </div>
+                        </Link>
+
+                        {/* 9. 서명 */}
+                        <Link to="/live-pdf/app?tool=edit" className="bento-card col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col items-center justify-between text-center group cursor-pointer overflow-hidden">
+                            <div className="w-11 h-11 rounded-xl bg-purple-50 flex items-center justify-center text-purple-500 group-hover:scale-110 transition-transform duration-300">
+                                <Icon icon="solar:user-speak-bold" width="22" />
+                            </div>
+                            <p className="text-base font-black text-slate-800">{t('pdf.bento.sign')}</p>
+                            {/* Visual: Signature SVG path drawing */}
+                            <svg width="70" height="22" viewBox="0 0 70 22" className="overflow-visible">
+                                <path className="sig-path" d="M5,17 Q18,6 28,14 Q38,22 48,8 Q56,0 65,12" fill="none" stroke="#A855F7" strokeWidth="2.5" strokeLinecap="round" />
+                            </svg>
+                        </Link>
+
+                        {/* 10. 보안 */}
+                        <Link to="/live-pdf/app?tool=edit" className="bento-card col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col items-center justify-between text-center group cursor-pointer overflow-hidden">
+                            <div className="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-500 group-hover:scale-110 transition-transform duration-300">
+                                <Icon icon="solar:shield-keyhole-bold" width="22" />
+                            </div>
+                            <p className="text-base font-black text-slate-800">{t('pdf.bento.security')}</p>
+                            {/* Visual: Lock badge */}
+                            <div className="flex gap-1.5">
+                                <span className="px-2 py-0.5 bg-emerald-50 text-emerald-600 text-[9px] font-black rounded-md border border-emerald-100 group-hover:scale-105 transition-transform">AES-256</span>
+                                <span className="px-2 py-0.5 bg-slate-50 text-slate-500 text-[9px] font-black rounded-md border border-slate-100 group-hover:scale-105 transition-transform">LOCAL</span>
+                            </div>
+                        </Link>
+
+                        {/* 11. OCR */}
+                        <Link to="/live-pdf/app?tool=edit" className="bento-card col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col items-center justify-between text-center group cursor-pointer overflow-hidden">
+                            <div className="w-11 h-11 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-500 group-hover:scale-110 transition-transform duration-300">
+                                <Icon icon="solar:scanner-bold" width="22" />
+                            </div>
+                            <p className="text-base font-black text-slate-800">{t('pdf.bento.ocr')}</p>
+                            {/* Visual: Scanner animation */}
+                            <div className="w-14 h-8 border-2 border-indigo-100 bg-indigo-50/50 rounded-md relative overflow-hidden flex items-center justify-center">
+                                <span className="text-[9px] font-black text-indigo-300 tracking-wider">TEXT</span>
+                                <div className="scan-line absolute left-0 right-0 h-[2px] bg-indigo-500 shadow-[0_0_6px_#6366F1]" style={{top: '0%'}}></div>
+                            </div>
+                        </Link>
+
+                        {/* 12. 워터마크 */}
+                        <Link to="/live-pdf/app?tool=watermark" className="bento-card col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between items-center text-center group cursor-pointer overflow-hidden relative">
+                            <div className="w-11 h-11 rounded-xl bg-violet-50 flex items-center justify-center text-violet-500 group-hover:scale-110 transition-transform duration-300">
+                                <Icon icon="solar:waterdrops-bold" width="22" />
+                            </div>
+                            <h3 className="text-base font-black text-slate-800 uppercase tracking-tight">{t('pdf.bento.watermark')}</h3>
+                            <p className="text-[10px] font-semibold text-slate-400">투명도·글자·위치 자유 설정</p>
+                            {/* Visual: Watermark text overlay */}
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+                                <span className="text-slate-900 font-black text-3xl tracking-widest uppercase rotate-[20deg] opacity-[0.04] group-hover:opacity-[0.09] transition-opacity duration-500">EZUP</span>
+                            </div>
+                        </Link>
+
                     </div>
                 </div>
             </section>
 
             <TechMarquee />
 
-            {/* 2. ULTIMATE BENTO GRID SECTION */}
-            <section className="bg-[#f5f5f7] py-16 md:py-24 relative overflow-hidden">
-                <div className="max-w-[1440px] mx-auto px-6 relative z-10">
-
-                    <div className="text-center mb-16 md:mb-20">
-                        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 tracking-tight">{t('pdf.feat_title')}</h2>
-                        <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto">{t('pdf.feat_subtitle')}</p>
-                    </div>
-
-                    <div className="grid grid-cols-2 md:grid-cols-12 gap-4 auto-rows-[minmax(120px,auto)] items-stretch">
-
-                        {/* [ROW 1] */}
-                        <Link to="/live-pdf/app?tool=merge" className="col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between group hover:shadow-md transition-all cursor-pointer">
-                            <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-cyan-50 flex items-center justify-center text-[#00CEC9] group-hover:scale-110 transition-transform">
-                                    <Icon icon="solar:file-check-bold" width="20" />
-                                </div>
-                                <h3 className="text-base font-black text-slate-800 uppercase leading-tight tracking-tight">{t('pdf.bento.merge')}</h3>
-                            </div>
-                            <p className="text-slate-300 text-xs font-bold uppercase tracking-widest mt-4">{t('pdf.bento.fast_merge')}</p>
-                        </Link>
-
-                        <Link to="/live-pdf/app?tool=convert&sub=wordToPdf" className="col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between group hover:shadow-md transition-all cursor-pointer">
-                            <div className="flex flex-col gap-2">
-                                <Icon icon="solar:clapperboard-edit-bold" className="text-blue-500" width="22" />
-                                <h3 className="text-sm font-black text-slate-800 leading-tight uppercase">{t('pdf.bento.office_to_pdf')}</h3>
-                            </div>
-                        </Link>
-
-                        <Link to="/live-pdf/app?tool=split" className="col-span-2 md:col-span-4 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex items-center justify-between group hover:shadow-md transition-all cursor-pointer">
-                            <div>
-                                <h3 className="text-base font-black text-slate-800 mb-1">{t('pdf.bento.split')}</h3>
-                                <p className="text-slate-400 text-xs font-medium uppercase tracking-tighter">{t('pdf.bento.precision_split')}</p>
-                            </div>
-                            <Icon icon="solar:layers-minimalistic-bold" className="text-cyan-500" width="18" />
-                        </Link>
-
-                        <Link to="/live-pdf/app?tool=compress" className="col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-between group hover:shadow-md transition-all cursor-pointer">
-                            <h3 className="text-sm font-black text-slate-800 uppercase tracking-widest">{t('pdf.bento.compress')}</h3>
-                            <div className="flex items-end gap-1 h-6">
-                                {[20, 40, 80, 50, 40].map((h, i) => (
-                                    <div key={i} className="flex-1 bg-cyan-100 rounded-sm group-hover:bg-cyan-500 transition-all duration-500" style={{ height: `${h}%` }}></div>
-                                ))}
-                            </div>
-                        </Link>
-
-                        {/* [ROW 2: MIDDLE] */}
-                        <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
-                            <Link to="/live-pdf/app?tool=convert&sub=pdfToWord" className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group hover:shadow-md transition-all flex flex-col justify-center cursor-pointer">
-                                <p className="text-xs font-black text-cyan-600 uppercase tracking-tighter mb-1">{t('pdf.bento.reverse')}</p>
-                                <h3 className="text-base font-black text-slate-800 leading-tight uppercase">{t('pdf.bento.pdf_to')}</h3>
-                            </Link>
-                            <Link to="/live-pdf/app?tool=convert&sub=wordToPdf" className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group hover:shadow-md transition-all flex items-center justify-center overflow-hidden relative cursor-pointer">
-                                <h3 className="text-base font-black text-slate-800 leading-tight uppercase">{t('pdf.bento.office')}</h3>
-                            </Link>
-                        </div>
-
-                        <div className="col-span-2 md:col-span-8 bg-white rounded-[3.5rem] p-2 shadow-xl shadow-slate-200/60 border border-white/80 relative overflow-hidden group">
-                            <div className="relative z-10 w-full h-full rounded-[3.2rem] overflow-hidden flex flex-col items-center justify-center text-center p-16 md:p-20">
-                                <div className="w-20 h-20 rounded-[2rem] bg-gradient-to-br from-[#00CEC9] to-teal-400 flex items-center justify-center text-white mb-8 shadow-2xl shadow-cyan-500/20 group-hover:rotate-6 transition-transform">
-                                    <Icon icon="solar:play-circle-bold" width="40" />
-                                </div>
-                                <h3 className="text-3xl md:text-5xl font-black text-slate-900 mb-4 tracking-tighter leading-tight">{t('pdf.start_btn')}</h3>
-                                <p className="text-slate-400 text-sm md:text-base mb-10 font-medium">{t('pdf.security_promise')}</p>
-                                <Link to="/live-pdf/app">
-                                    <Button size="lg" className="!bg-slate-900 !text-white px-16 py-5 text-xl font-black rounded-[1.5rem] gap-3 shadow-2xl hover:scale-105 transition-transform">
-                                        {t('common.launch_app')} <Icon icon="solar:arrow-right-bold" width="20" />
-                                    </Button>
-                                </Link>
-                            </div>
-                        </div>
-
-                        <div className="col-span-1 md:col-span-2 flex flex-col gap-4">
-                            <Link to="/live-pdf/app?tool=edit" className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group hover:shadow-md transition-all flex flex-col justify-between cursor-pointer">
-                                <Icon icon="solar:pen-new-square-bold" width="22" className="text-slate-300 group-hover:text-cyan-500" />
-                                <h3 className="text-base font-black text-slate-800 uppercase">PDF</h3>
-                            </Link>
-                            <Link to="/live-pdf/app?tool=edit" className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group hover:shadow-md transition-all flex flex-col justify-end cursor-pointer">
-                                <h3 className="text-base font-black text-slate-800 uppercase">{t('pdf.bento.edit')}</h3>
-                                <div className="h-1 w-full bg-cyan-400 mt-2 rounded-full shadow-[0_0_8px_rgba(34,211,238,0.5)]"></div>
-                            </Link>
-                        </div>
-
-                        {/* [ROW 3: BOTTOM] */}
-                        <Link to="/live-pdf/app?tool=convert&sub=jpgToPdf" className="col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex items-center gap-4 group hover:shadow-md transition-all cursor-pointer">
-                            <div className="w-10 h-10 bg-rose-50 rounded-xl flex items-center justify-center text-rose-500 group-hover:scale-110 transition-transform">
-                                <Icon icon="solar:gallery-bold" width="20" />
-                            </div>
-                            <div>
-                                <h3 className="text-sm font-black text-slate-800 uppercase tracking-tighter">{t('pdf.bento.jpg_to_pdf')}</h3>
-                                <p className="text-xs font-bold text-slate-300 uppercase">{t('pdf.bento.image_convert')}</p>
-                            </div>
-                        </Link>
-
-                        <Link to="/live-pdf/app?tool=edit" className="col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col items-center justify-center text-center group hover:shadow-md transition-all cursor-pointer">
-                            <Icon icon="solar:user-speak-bold" className="text-slate-300 mb-1 group-hover:text-cyan-500" width="18" />
-                            <p className="text-sm font-black text-slate-800">{t('pdf.bento.sign')}</p>
-                        </Link>
-
-                        <Link to="/live-pdf/app?tool=edit" className="col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col items-center justify-center text-center group hover:shadow-md transition-all cursor-pointer">
-                            <Icon icon="solar:shield-keyhole-bold" className="text-slate-300 mb-1 group-hover:text-emerald-500" width="18" />
-                            <p className="text-sm font-black text-slate-800">{t('pdf.bento.security')}</p>
-                        </Link>
-
-                        <Link to="/live-pdf/app?tool=edit" className="col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col items-center justify-center text-center group hover:shadow-md transition-all cursor-pointer">
-                            <Icon icon="solar:scanner-bold" className="text-slate-300 mb-1 group-hover:text-blue-500" width="18" />
-                            <p className="text-sm font-black text-slate-800">{t('pdf.bento.ocr')}</p>
-                        </Link>
-
-                        <Link to="/live-pdf/app?tool=watermark" className="col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex flex-col justify-center items-center text-center group hover:shadow-md transition-all overflow-hidden cursor-pointer">
-                            <Icon icon="solar:waterdrops-bold" className="text-indigo-200 mb-1" width="20" />
-                            <h3 className="text-sm font-black text-slate-800 italic tracking-tighter uppercase">{t('pdf.bento.watermark')}</h3>
-                        </Link>
-
-                    </div>
-                </div>
-            </section>
-
             {/* 3. Workflow Steps */}
             <section className="bg-white py-16 md:py-32">
                 <div className="max-w-7xl mx-auto px-4">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                         <div className="order-2 lg:order-1 relative">
-                            <div className="bg-slate-50 rounded-[2.5rem] p-3 shadow-inner border border-slate-100 relative z-10 overflow-hidden aspect-video h-[300px] md:h-[425px]">
-                                <img src="/img/pdf_hero.jpg" alt="BKSOFT PDF Studio" className="rounded-2xl w-full h-full object-cover" />
+                            <div className="bg-slate-900 rounded-[2.5rem] p-4 shadow-2xl shadow-slate-300/50 border border-slate-700 relative z-10 overflow-hidden">
+                                <img
+                                    src="/img/pdf_hero.jpg"
+                                    alt="BKSOFT PDF Studio"
+                                    className="rounded-2xl w-full h-auto block object-contain"
+                                    style={{ maxHeight: '420px', objectFit: 'contain' }}
+                                />
                             </div>
+                            {/* Decorative accent */}
+                            <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-cyan-100 rounded-full blur-2xl opacity-60 pointer-events-none z-0"></div>
+                            <div className="absolute -top-4 -left-4 w-24 h-24 bg-teal-50 rounded-full blur-xl opacity-50 pointer-events-none z-0"></div>
                         </div>
                         <div className="order-1 lg:order-2 space-y-8 text-left">
                             <h2 className="text-3xl font-bold text-slate-900 leading-tight">{t('pdf.flow_title')}</h2>
@@ -355,6 +501,7 @@ export const LivePdfPage: React.FC = () => {
                     </div>
                 </div>
             </section>
+
 
             <section className="bg-white py-16 md:py-24">
                 <FAQBoard />

@@ -219,80 +219,324 @@ export const LiveHtmlPage: React.FC = () => {
             <TechMarquee />
 
             {/* 2. Premium Bento Grid Section */}
-            <section className="bg-white py-16 md:py-24 relative overflow-hidden isolate">
-                <div className="max-w-7xl mx-auto px-6 relative z-10">
+            <section className="bg-[#f5f5f7] py-16 md:py-24 relative overflow-hidden">
+                <style>{`
+                    @keyframes html-float {
+                        0%, 100% { transform: translateY(0px); }
+                        50% { transform: translateY(-8px); }
+                    }
+                    @keyframes code-scroll {
+                        0% { transform: translateY(0); }
+                        100% { transform: translateY(-50%); }
+                    }
+                    @keyframes cursor-blink {
+                        0%, 100% { opacity: 1; }
+                        50% { opacity: 0; }
+                    }
+                    @keyframes drag-slide {
+                        0% { transform: translateX(0); }
+                        50% { transform: translateX(12px); }
+                        100% { transform: translateX(0); }
+                    }
+                    @keyframes ocr-scan {
+                        0% { top: 0%; }
+                        50% { top: 85%; }
+                        100% { top: 0%; }
+                    }
+                    @keyframes chart-grow {
+                        0% { transform: scaleY(0); }
+                        100% { transform: scaleY(1); }
+                    }
+                    .html-bento { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+                    .html-bento:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+                    .code-scroll-inner { animation: code-scroll 8s linear infinite; animation-play-state: paused; }
+                    .group:hover .code-scroll-inner { animation-play-state: running; }
+                    .cursor-blink { animation: cursor-blink 1s step-end infinite; }
+                    .drag-el { animation: drag-slide 2s ease-in-out infinite; animation-play-state: paused; }
+                    .group:hover .drag-el { animation-play-state: running; }
+                    .ocr-scan-line { animation: ocr-scan 2s infinite linear; animation-play-state: paused; }
+                    .group:hover .ocr-scan-line { animation-play-state: running; }
+                    .html-float-badge { animation: html-float 2.5s ease-in-out infinite; }
+                    .html-float-badge:nth-child(2) { animation-delay: 0.5s; }
+                    .html-float-badge:nth-child(3) { animation-delay: 1s; }
+                `}</style>
+
+                <div className="max-w-[1440px] mx-auto px-6 relative z-10">
                     <div className="text-center mb-16 md:mb-20">
-                        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">{t('html.feat_title')}</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4 tracking-tight">{t('html.feat_title')}</h2>
                         <p className="text-base md:text-lg text-slate-500 max-w-2xl mx-auto">{t('html.feat_subtitle')}</p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
+                    <div className="grid grid-cols-2 md:grid-cols-12 gap-4 auto-rows-[minmax(150px,auto)] items-stretch">
 
-                        {/* Smart Variants */}
-                        <div className="md:col-span-1 md:row-span-2 bg-slate-50/50 backdrop-blur-md rounded-[2.5rem] p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all group flex flex-col min-h-[400px]">
-                            <div className="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center text-[#6C5CE7] mb-8 shadow-inner">
-                                <Icon icon="solar:layers-minimalistic-bold" width="24" />
+                        {/* === ROW 1 === */}
+                        {/* 1. PDF/PPTX 지능형 변환 — col-span-3 */}
+                        <Link to="/live-html/app" className="html-bento col-span-1 md:col-span-3 bg-white rounded-[2rem] p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between group cursor-pointer overflow-hidden relative">
+                            <div className="relative z-10">
+                                <div className="flex items-center gap-3 mb-3">
+                                    <div className="w-11 h-11 rounded-xl bg-purple-100 flex items-center justify-center text-[#6C5CE7] group-hover:scale-110 transition-transform duration-300">
+                                        <Icon icon="solar:layers-minimalistic-bold" width="22" />
+                                    </div>
+                                    <h3 className="text-base font-black text-slate-800 leading-tight">{t('html.feat_1')}</h3>
+                                </div>
+                                <p className="text-slate-500 text-xs font-semibold leading-relaxed">{t('html.feat_1_desc')}</p>
                             </div>
-                            <h3 className="text-xl font-bold text-slate-900 mb-4">{t('html.feat_1')}</h3>
-                            <p className="text-slate-500 text-sm leading-relaxed">{t('html.feat_1_desc')}</p>
-                            <div className="mt-auto space-y-3 pt-10">
-                                <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
-                                    <div className="h-full w-[70%] bg-[#6C5CE7] group-hover:w-full transition-all duration-700"></div>
+                            {/* Visual: format badges */}
+                            <div className="flex gap-2 mt-4">
+                                <span className="html-float-badge px-2 py-1 bg-red-50 text-red-500 text-[9px] font-black rounded-md border border-red-100">PDF</span>
+                                <span className="html-float-badge px-2 py-1 bg-orange-50 text-orange-500 text-[9px] font-black rounded-md border border-orange-100">PPTX</span>
+                                <span className="html-float-badge px-2 py-1 bg-purple-50 text-purple-500 text-[9px] font-black rounded-md border border-purple-100">HTML</span>
+                            </div>
+                            <div className="h-1 w-[70%] bg-gradient-to-r from-[#6C5CE7] to-purple-300 rounded-full mt-3 group-hover:w-full transition-all duration-700"></div>
+                        </Link>
+
+                        {/* 2. 실시간 코드 미리보기 — col-span-5 (center large) */}
+                        <div className="html-bento col-span-2 md:col-span-5 bg-slate-900 rounded-[2rem] border border-slate-700 shadow-2xl flex flex-col overflow-hidden group cursor-pointer relative">
+                            {/* Fake code editor header */}
+                            <div className="flex items-center gap-2 px-5 py-3 border-b border-slate-700/60 bg-slate-800/60 flex-shrink-0">
+                                <span className="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span className="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span className="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                <span className="ml-4 text-[11px] font-mono text-slate-400">index.html</span>
+                            </div>
+                            {/* Scrolling code lines */}
+                            <div className="flex-1 overflow-hidden px-5 py-4 relative">
+                                <div className="code-scroll-inner space-y-1 font-mono text-[11px]">
+                                    <div><span className="text-purple-400">&lt;div</span> <span className="text-blue-300">class</span><span className="text-white">="</span><span className="text-amber-300">slide-container</span><span className="text-white">"&gt;</span></div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;h1</span> <span className="text-blue-300">style</span><span className="text-white">="</span><span className="text-green-300">color:#6C5CE7</span><span className="text-white">"&gt;</span><span className="text-slate-300">Hello!</span><span className="text-purple-400">&lt;/h1&gt;</span></div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;p</span> <span className="text-blue-300">class</span><span className="text-white">="</span><span className="text-amber-300">desc</span><span className="text-white">"&gt;</span><span className="text-slate-300">실시간 편집</span><span className="text-purple-400">&lt;/p&gt;</span></div>
+                                    <div className="pl-4 text-slate-500">{`/* drag & drop enabled */`}</div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;img</span> <span className="text-blue-300">src</span><span className="text-white">="logo.png"</span> <span className="text-blue-300">alt</span><span className="text-white">="BKSOFT" /&gt;</span></div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;button</span> <span className="text-blue-300">onclick</span><span className="text-white">="</span><span className="text-green-300">export()</span><span className="text-white">"&gt;</span><span className="text-slate-300">내보내기</span><span className="text-purple-400">&lt;/button&gt;</span></div>
+                                    <div><span className="text-purple-400">&lt;/div&gt;</span></div>
+                                    <div className="mt-2"><span className="text-slate-500">{`/* mirror above for scroll loop */`}</span></div>
+                                    <div><span className="text-purple-400">&lt;div</span> <span className="text-blue-300">class</span><span className="text-white">="</span><span className="text-amber-300">slide-container</span><span className="text-white">"&gt;</span></div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;h1</span><span className="text-white">&gt;</span><span className="text-slate-300">Hello!</span><span className="text-purple-400">&lt;/h1&gt;</span></div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;p&gt;</span><span className="text-slate-300">실시간 편집</span><span className="text-purple-400">&lt;/p&gt;</span></div>
+                                    <div><span className="text-purple-400">&lt;/div&gt;</span></div>
+                                </div>
+                            </div>
+                            <div className="px-5 pb-4 flex-shrink-0">
+                                <div className="inline-flex items-center gap-2 bg-slate-800 rounded-lg px-3 py-1.5">
+                                    <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                                    <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">실시간 렌더링</span>
+                                    <span className="cursor-blink text-emerald-400 font-mono text-xs">|</span>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Main Center Preview */}
-                        <div className="md:col-span-2 md:row-span-2 bg-slate-900 rounded-[3rem] p-[3px] shadow-2xl relative overflow-hidden group">
-                            <div className="relative z-10 w-full aspect-video rounded-[2.8rem] overflow-hidden">
-                                <img src="/img/html_hero.jpg" alt="BKSOFT HTML Studio" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                                <div className="absolute bottom-8 left-8 right-8 text-white">
-                                    <h3 className="text-2xl font-bold mb-2">BKSOFT STUDIO v2.1</h3>
-                                    <p className="text-white/60 text-sm font-medium uppercase tracking-widest">Client-Side Document Authoring</p>
+                        {/* 3. Stats + PPTX 내보내기 — col-span-4 split vertically */}
+                        <div className="col-span-1 md:col-span-4 flex flex-col gap-4">
+                            {/* Stats row: 2 boxes side by side */}
+                            <div className="flex gap-4 flex-1">
+                                <div className="html-bento flex-1 bg-[#6C5CE7] rounded-[2rem] p-6 text-white flex flex-col justify-between shadow-xl group cursor-pointer relative overflow-hidden">
+                                    <div className="absolute -top-6 -right-6 w-24 h-24 bg-white/10 rounded-full pointer-events-none"></div>
+                                    <p className="text-3xl font-black">3.8k+</p>
+                                    <p className="text-purple-200 text-[10px] font-black uppercase tracking-widest">{t('html.ui_elements')}</p>
+                                </div>
+                                <div className="html-bento flex-1 bg-gradient-to-br from-pink-500 to-rose-500 rounded-[2rem] p-6 text-white flex flex-col justify-between shadow-xl group cursor-pointer relative overflow-hidden">
+                                    <div className="absolute -top-6 -right-6 w-24 h-24 bg-white/10 rounded-full pointer-events-none"></div>
+                                    <p className="text-3xl font-black">900+</p>
+                                    <p className="text-pink-100 text-[10px] font-black uppercase tracking-widest">{t('html.smart_icons')}</p>
                                 </div>
                             </div>
-                        </div>
-
-                        {/* Stats Box */}
-                        <div className="md:col-span-1 md:row-span-2 bg-purple-600 rounded-[2.5rem] p-10 text-white flex flex-col justify-between shadow-2xl relative overflow-hidden group">
-                            <div className="space-y-8 relative z-10">
+                            {/* PPTX 내보내기 card */}
+                            <Link to="/live-html/app" className="html-bento bg-white rounded-[2rem] p-6 border border-slate-200/60 shadow-sm flex items-center justify-between group cursor-pointer overflow-hidden flex-1">
                                 <div>
-                                    <p className="text-4xl font-black mb-1">3.8k+</p>
-                                    <p className="text-purple-100 text-[10px] font-bold uppercase tracking-widest opacity-80">{t('html.ui_elements')}</p>
+                                    <p className="text-[10px] font-black text-rose-500 uppercase tracking-widest mb-1">Export</p>
+                                    <h3 className="text-base font-black text-slate-800">{t('html.feat_3')}</h3>
+                                    <p className="text-slate-400 text-[11px] font-semibold mt-1">텍스트·레이아웃 살아있는 네이티브 PPTX</p>
+                                </div>
+                                {/* Visual: stacked file icons */}
+                                <div className="relative w-16 h-14 flex-shrink-0">
+                                    <div className="absolute left-0 top-2 w-10 h-12 bg-orange-50 border border-orange-200 rounded-lg flex items-center justify-center shadow-sm rotate-[-8deg] group-hover:-translate-x-1 transition-transform duration-300">
+                                        <span className="text-[9px] font-black text-orange-500">PPT</span>
+                                    </div>
+                                    <div className="absolute right-0 top-0 w-10 h-12 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-center shadow-md z-10 group-hover:rotate-6 transition-transform duration-300">
+                                        <Icon icon="solar:presentation-graph-bold" className="text-blue-500" width="16" />
+                                    </div>
+                                </div>
+                            </Link>
+                        </div>
+
+                        {/* === ROW 2 === */}
+                        {/* 4. 드래그&드롭 노코드 편집 — col-span-2 */}
+                        <Link to="/live-html/app" className="html-bento col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div>
+                                <div className="w-11 h-11 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-500 mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:hand-stars-bold" width="22" />
+                                </div>
+                                <h3 className="text-base font-black text-slate-800 mb-1">{t('html.feat_2')}</h3>
+                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">마우스 드래그만으로 파워포인트처럼</p>
+                            </div>
+                            {/* Visual: drag element simulation */}
+                            <div className="relative h-10 mt-3 flex items-center gap-2">
+                                <div className="drag-el w-8 h-8 bg-indigo-500 text-white rounded-lg flex items-center justify-center shadow-lg">
+                                    <Icon icon="solar:cursor-bold" width="14" />
+                                </div>
+                                <div className="flex-1 h-1 bg-indigo-100 rounded-full relative">
+                                    <div className="absolute left-0 h-full w-[60%] bg-indigo-400 rounded-full group-hover:w-full transition-all duration-700"></div>
+                                </div>
+                            </div>
+                        </Link>
+
+                        {/* 5. 더블클릭 텍스트 편집 — col-span-2 */}
+                        <Link to="/live-html/app" className="html-bento col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div>
+                                <div className="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:text-bold" width="22" />
+                                </div>
+                                <h3 className="text-base font-black text-slate-800 mb-1">더블클릭 텍스트 편집</h3>
+                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">화면의 글자를 바로 클릭해 수정</p>
+                            </div>
+                            {/* Visual: editable text line */}
+                            <div className="mt-3 space-y-1.5">
+                                <div className="h-2 w-20 bg-slate-100 rounded-sm"></div>
+                                <div className="h-2 w-28 bg-amber-200/60 rounded-sm relative overflow-hidden">
+                                    <div className="absolute inset-0 bg-amber-400/50 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 rounded-sm"></div>
+                                </div>
+                                <div className="h-2 w-16 bg-slate-100 rounded-sm"></div>
+                            </div>
+                        </Link>
+
+                        {/* 6. Center launch card — col-span-4 */}
+                        <div className="html-bento col-span-2 md:col-span-4 bg-white rounded-[3rem] p-2 shadow-xl shadow-slate-200/60 border border-white/80 relative overflow-hidden group cursor-pointer">
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-gradient-to-tr from-purple-200 to-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 group-hover:scale-125 transition-transform duration-700 pointer-events-none"></div>
+                            <div className="relative z-10 w-full h-full rounded-[2.8rem] flex flex-col items-center justify-center text-center p-10 md:p-12">
+                                <div className="relative mb-6">
+                                    <div className="absolute inset-0 rounded-[2rem] bg-purple-400 blur-xl opacity-40 group-hover:opacity-70 transition-opacity duration-500 scale-110"></div>
+                                    <div className="relative w-18 h-18 w-16 h-16 rounded-[1.5rem] bg-gradient-to-br from-[#6C5CE7] to-purple-500 flex items-center justify-center text-white shadow-2xl shadow-purple-500/30 group-hover:rotate-6 group-hover:scale-110 transition-all duration-500">
+                                        <Icon icon="solar:code-square-bold" width="36" />
+                                    </div>
+                                </div>
+                                <h3 className="text-2xl md:text-4xl font-black text-slate-900 mb-3 tracking-tighter">{t('html.start_btn')}</h3>
+                                <div className="flex gap-2 mb-6 flex-wrap justify-center">
+                                    <span className="px-3 py-1 bg-purple-50 text-purple-700 text-xs font-black rounded-full border border-purple-100">🎨 노코드 편집</span>
+                                    <span className="px-3 py-1 bg-slate-50 text-slate-600 text-xs font-black rounded-full border border-slate-100">⚡ 실시간 렌더링</span>
+                                    <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-black rounded-full border border-emerald-100">✓ 무료 시작</span>
+                                </div>
+                                <Link to="/live-html/app">
+                                    <Button size="lg" className="!bg-[#6C5CE7] !text-white px-10 py-4 text-lg font-black rounded-[1.2rem] gap-3 shadow-xl hover:scale-105 transition-all duration-300">
+                                        {t('common.launch_app')} <Icon icon="solar:arrow-right-bold" width="18" />
+                                    </Button>
+                                </Link>
+                            </div>
+                        </div>
+
+                        {/* 7. OCR 텍스트 추출 — col-span-2 */}
+                        <Link to="/live-html/app" className="html-bento col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div>
+                                <div className="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-500 mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:scanner-bold" width="22" />
+                                </div>
+                                <h3 className="text-base font-black text-slate-800 mb-1">{t('html.feat_4')}</h3>
+                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">이미지 속 텍스트를 AI가 자동 추출</p>
+                            </div>
+                            {/* Visual: scanner animation */}
+                            <div className="w-full h-8 border-2 border-emerald-100 bg-emerald-50/50 rounded-md relative overflow-hidden flex items-center justify-center mt-3">
+                                <span className="text-[9px] font-black text-emerald-300 tracking-wider">OCR TEXT</span>
+                                <div className="ocr-scan-line absolute left-0 right-0 h-[2px] bg-emerald-500 shadow-[0_0_6px_#10B981]" style={{top:'0%'}}></div>
+                            </div>
+                        </Link>
+
+                        {/* 8. 데이터 차트 — col-span-2 */}
+                        <Link to="/live-html/app" className="html-bento col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div>
+                                <div className="w-11 h-11 rounded-xl bg-sky-50 flex items-center justify-center text-sky-500 mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:chart-bold" width="22" />
+                                </div>
+                                <h3 className="text-base font-black text-slate-800 mb-1">{t('html.feat_5')}</h3>
+                                <p className="text-slate-400 text-[11px] font-semibold">막대·선·파이 차트 삽입</p>
+                            </div>
+                            {/* Visual: mini bar chart */}
+                            <div className="flex items-end gap-1.5 h-10 mt-3 px-1">
+                                {[40, 70, 55, 90, 65, 80].map((h, i) => (
+                                    <div key={i} className="flex-1 bg-sky-100 rounded-sm group-hover:bg-sky-500 transition-all duration-500 origin-bottom" style={{height: `${h}%`, transitionDelay: `${i * 60}ms`}}></div>
+                                ))}
+                            </div>
+                        </Link>
+
+                        {/* === ROW 3 === */}
+                        {/* 9. 이미지/도형 추가 — col-span-2 */}
+                        <Link to="/live-html/app" className="html-bento col-span-1 md:col-span-2 bg-white rounded-[2rem] p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div className="flex items-center gap-3">
+                                <div className="w-11 h-11 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:gallery-add-bold" width="22" />
                                 </div>
                                 <div>
-                                    <p className="text-4xl font-black mb-1">900+</p>
-                                    <p className="text-purple-100 text-[10px] font-bold uppercase tracking-widest opacity-80">{t('html.smart_icons')}</p>
+                                    <h3 className="text-base font-black text-slate-800">이미지·도형 추가</h3>
+                                    <p className="text-[10px] font-bold text-slate-400">클릭 한 번으로 삽입</p>
                                 </div>
                             </div>
-                        </div>
-
-                        {/* Bottom Row */}
-                        <div className="md:col-span-1 md:row-span-1 bg-white border border-slate-100 rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between min-h-[200px]">
-                            <div>
-                                <h3 className="text-lg font-bold text-slate-900 mb-2">{t('html.feat_2')}</h3>
-                                <p className="text-slate-400 text-xs line-clamp-2">{t('html.feat_2_desc')}</p>
+                            {/* Visual: shape palette */}
+                            <div className="flex gap-2 mt-4 items-center">
+                                <div className="w-8 h-8 bg-rose-400 rounded-full group-hover:scale-110 transition-transform duration-300 shadow-md"></div>
+                                <div className="w-8 h-8 bg-purple-400 rounded-lg group-hover:rotate-12 transition-transform duration-300 shadow-md"></div>
+                                <div className="w-8 h-8 bg-sky-400 group-hover:scale-110 transition-transform duration-300 shadow-md" style={{clipPath:'polygon(50% 0%,100% 100%,0% 100%)'}}></div>
+                                <Icon icon="solar:add-circle-bold" className="text-slate-300 group-hover:text-rose-400 transition-colors ml-1" width="24" />
                             </div>
-                        </div>
+                        </Link>
 
-                        <div className="md:col-span-1 md:row-span-1 bg-white border border-slate-100 rounded-[2.5rem] p-8 shadow-sm hover:shadow-xl transition-all group flex flex-col justify-between min-h-[200px]">
-                            <div>
-                                <h3 className="text-lg font-bold text-slate-900 mb-2">{t('html.typography_system')}</h3>
-                                <p className="text-slate-400 text-xs line-clamp-2">{t('html.typography_desc')}</p>
+                        {/* 10. 실시간 미리보기 — col-span-2 */}
+                        <Link to="/live-html/app" className="html-bento col-span-1 md:col-span-2 bg-gradient-to-br from-slate-900 to-slate-800 rounded-[2rem] p-6 border border-slate-700 shadow-xl flex flex-col justify-between group cursor-pointer overflow-hidden relative">
+                            <div className="absolute inset-0 bg-[radial-gradient(#6C5CE7_1px,transparent_1px)] [background-size:18px_18px] opacity-[0.06] pointer-events-none"></div>
+                            <div className="relative z-10">
+                                <div className="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:eye-bold" width="22" />
+                                </div>
+                                <h3 className="text-base font-black text-white mb-1">실시간 미리보기</h3>
+                                <p className="text-slate-400 text-[11px] font-semibold">코드 수정 즉시 화면 반영</p>
                             </div>
-                        </div>
+                            <div className="flex gap-1.5 mt-3 relative z-10">
+                                <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 text-[9px] font-black rounded-md">Live</span>
+                                <span className="px-2 py-0.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[9px] font-black rounded-md">0ms delay</span>
+                            </div>
+                        </Link>
 
-                        <div className="md:col-span-2 md:row-span-1 bg-slate-50 border border-slate-100 rounded-[2.5rem] p-8 flex items-center justify-between shadow-sm hover:shadow-xl transition-all group min-h-[200px]">
-                            <div className="max-w-[150px]">
-                                <h3 className="text-lg font-bold text-slate-900 mb-1">{t('html.auto_spacing')}</h3>
-                                <p className="text-slate-400 text-xs">{t('html.auto_spacing_desc')}</p>
+                        {/* 11. 다중 슬라이드 관리 — col-span-3 */}
+                        <Link to="/live-html/app" className="html-bento col-span-2 md:col-span-3 bg-white rounded-[2rem] p-6 border border-slate-200/60 shadow-sm flex flex-col justify-between group cursor-pointer overflow-hidden">
+                            <div className="flex items-center gap-3 mb-3">
+                                <div className="w-11 h-11 rounded-xl bg-violet-50 flex items-center justify-center text-violet-500 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:copy-bold" width="22" />
+                                </div>
+                                <div>
+                                    <h3 className="text-base font-black text-slate-800">다중 슬라이드 관리</h3>
+                                    <p className="text-[10px] font-bold text-slate-400">무제한 페이지 추가·삭제·순서 변경</p>
+                                </div>
                             </div>
-                        </div>
+                            {/* Visual: slide thumbnails */}
+                            <div className="flex gap-2 items-end mt-1">
+                                {[1,2,3].map((n, i) => (
+                                    <div key={n} className={`rounded-lg border flex items-center justify-center text-[9px] font-black transition-all duration-300 ${i === 1 ? 'w-16 h-12 border-violet-400 bg-violet-50 text-violet-500 shadow-md scale-110' : 'w-12 h-9 border-slate-200 bg-slate-50 text-slate-300 group-hover:border-violet-200'}`}>
+                                        P.{n}
+                                    </div>
+                                ))}
+                                <div className="w-9 h-9 rounded-lg border-2 border-dashed border-slate-200 flex items-center justify-center text-slate-300 group-hover:border-violet-300 group-hover:text-violet-400 transition-all duration-300">
+                                    <Icon icon="solar:add-bold" width="14" />
+                                </div>
+                            </div>
+                        </Link>
+
+                        {/* 12. 프라이버시 보호 — col-span-3 */}
+                        <Link to="/live-html/app" className="html-bento col-span-2 md:col-span-3 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-[2rem] p-6 text-white shadow-xl flex flex-col justify-between group cursor-pointer overflow-hidden relative">
+                            <div className="absolute -top-8 -right-8 w-28 h-28 bg-white/10 rounded-full pointer-events-none"></div>
+                            <div className="relative z-10">
+                                <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300">
+                                    <Icon icon="solar:shield-check-bold" width="22" />
+                                </div>
+                                <h3 className="text-base font-black mb-1">{t('html.feat_6')}</h3>
+                                <p className="text-emerald-100 text-[11px] font-semibold leading-snug">{t('html.feat_6_desc')}</p>
+                            </div>
+                            <div className="flex gap-1.5 mt-3 relative z-10">
+                                <span className="px-2 py-0.5 bg-white/20 text-white text-[9px] font-black rounded-md">서버 업로드 없음</span>
+                                <span className="px-2 py-0.5 bg-white/20 text-white text-[9px] font-black rounded-md">100% 로컬</span>
+                            </div>
+                        </Link>
 
                     </div>
                 </div>
             </section>
+
 
             {/* 3. Workflow Steps */}
             <section className="bg-slate-50 py-16 md:py-32">
