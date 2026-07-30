@@ -23,8 +23,8 @@ const TechMarquee: React.FC = () => {
 
     return (
         <div className="w-full bg-[#6C5CE7] py-6 overflow-hidden relative z-10">
-            <style>
-                {`
+            <style dangerouslySetInnerHTML={{
+                __html: `
                 @keyframes marquee {
                     0% { transform: translateX(0); }
                     100% { transform: translateX(-33.33%); }
@@ -34,8 +34,7 @@ const TechMarquee: React.FC = () => {
                     display: flex;
                     width: max-content;
                 }
-                `}
-            </style>
+            ` }} />
 
             <div className="max-w-7xl mx-auto px-4 text-center mb-4">
                 <p className="text-white/80 font-bold uppercase tracking-[0.2em] text-[10px] mb-1">
@@ -435,7 +434,7 @@ export const LiveHtmlPage: React.FC = () => {
                             {/* Visual: scanner animation */}
                             <div className="w-full h-8 border-2 border-emerald-100 bg-emerald-50/50 rounded-md relative overflow-hidden flex items-center justify-center mt-3">
                                 <span className="text-[9px] font-black text-emerald-300 tracking-wider">OCR TEXT</span>
-                                <div className="ocr-scan-line absolute left-0 right-0 h-[2px] bg-emerald-500 shadow-[0_0_6px_#10B981]" style={{top:'0%'}}></div>
+                                <div className="ocr-scan-line absolute left-0 right-0 h-[2px] bg-emerald-500 shadow-[0_0_6px_#10B981]" style={{ top: '0%' }}></div>
                             </div>
                         </Link>
 
@@ -451,7 +450,7 @@ export const LiveHtmlPage: React.FC = () => {
                             {/* Visual: mini bar chart */}
                             <div className="flex items-end gap-1.5 h-10 mt-3 px-1">
                                 {[40, 70, 55, 90, 65, 80].map((h, i) => (
-                                    <div key={i} className="flex-1 bg-sky-100 rounded-sm group-hover:bg-sky-500 transition-all duration-500 origin-bottom" style={{height: `${h}%`, transitionDelay: `${i * 60}ms`}}></div>
+                                    <div key={i} className="flex-1 bg-sky-100 rounded-sm group-hover:bg-sky-500 transition-all duration-500 origin-bottom" style={{ height: `${h}%`, transitionDelay: `${i * 60}ms` }}></div>
                                 ))}
                             </div>
                         </Link>
@@ -472,7 +471,7 @@ export const LiveHtmlPage: React.FC = () => {
                             <div className="flex gap-2 mt-4 items-center">
                                 <div className="w-8 h-8 bg-rose-400 rounded-full group-hover:scale-110 transition-transform duration-300 shadow-md"></div>
                                 <div className="w-8 h-8 bg-purple-400 rounded-lg group-hover:rotate-12 transition-transform duration-300 shadow-md"></div>
-                                <div className="w-8 h-8 bg-sky-400 group-hover:scale-110 transition-transform duration-300 shadow-md" style={{clipPath:'polygon(50% 0%,100% 100%,0% 100%)'}}></div>
+                                <div className="w-8 h-8 bg-sky-400 group-hover:scale-110 transition-transform duration-300 shadow-md" style={{ clipPath: 'polygon(50% 0%,100% 100%,0% 100%)' }}></div>
                                 <Icon icon="solar:add-circle-bold" className="text-slate-300 group-hover:text-rose-400 transition-colors ml-1" width="24" />
                             </div>
                         </Link>
@@ -506,7 +505,7 @@ export const LiveHtmlPage: React.FC = () => {
                             </div>
                             {/* Visual: slide thumbnails */}
                             <div className="flex gap-2 items-end mt-1">
-                                {[1,2,3].map((n, i) => (
+                                {[1, 2, 3].map((n, i) => (
                                     <div key={n} className={`rounded-lg border flex items-center justify-center text-[9px] font-black transition-all duration-300 ${i === 1 ? 'w-16 h-12 border-violet-400 bg-violet-50 text-violet-500 shadow-md scale-110' : 'w-12 h-9 border-slate-200 bg-slate-50 text-slate-300 group-hover:border-violet-200'}`}>
                                         P.{n}
                                     </div>
@@ -561,6 +560,80 @@ export const LiveHtmlPage: React.FC = () => {
                                 <div className="flex gap-5 group">
                                     <div className="w-10 h-10 rounded-full bg-[#6C5CE7] text-white flex items-center justify-center font-bold shrink-0 shadow-lg shadow-purple-200">3</div>
                                     <p className="text-slate-600 leading-relaxed text-base md:text-lg font-medium">{t('html.flow_3')}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 3.5 Technical Spec Section (AdSense & Premium Specs) */}
+            <section className="bg-[#f5f5f7] py-16 md:py-24 border-t border-slate-100 relative overflow-hidden">
+                <div className="max-w-7xl mx-auto px-6 relative z-10">
+                    <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 rounded-[3rem] p-8 md:p-12 border border-slate-700/60 shadow-2xl relative overflow-hidden text-left group/spec">
+                        {/* Gradient glow decoration */}
+                        <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#6C5CE7]/10 rounded-full blur-3xl pointer-events-none group-hover/spec:scale-125 transition-transform duration-700"></div>
+                        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                        {/* Title and Badge */}
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-700/40">
+                            <div>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#6C5CE7]/10 border border-[#6C5CE7]/20 text-[#6C5CE7] text-xs font-black uppercase tracking-wider mb-2">
+                                    <Icon icon="solar:settings-bold" className="animate-spin-slow" width="14" />
+                                    ENGINE SPECS
+                                </span>
+                                <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">{t('html.detail_title')}</h3>
+                            </div>
+                            <div className="flex gap-2">
+                                <span className="px-3 py-1.5 bg-slate-800/80 border border-slate-700 text-slate-300 text-xs font-black rounded-xl">V2.1 SECURE RENDERER</span>
+                                <span className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-black rounded-xl">ACTIVE STATUS</span>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                            {/* Core Specs List (5/12 width) */}
+                            <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#6C5CE7]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#6C5CE7]/10 flex items-center justify-center shrink-0 text-purple-400">
+                                        <Icon icon="solar:bolt-circle-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">0ms Real-Time</div>
+                                        <p className="text-slate-400 text-xs">최신 하드웨어 가속 웹 표준 렌더링 엔진</p>
+                                    </div>
+                                </div>
+
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#6C5CE7]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#6C5CE7]/10 flex items-center justify-center shrink-0 text-purple-400">
+                                        <Icon icon="solar:scanner-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">Up to 99.8%</div>
+                                        <p className="text-slate-400 text-xs">AI OCR 고정밀도 이미지 문자 추출</p>
+                                    </div>
+                                </div>
+
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#6C5CE7]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#6C5CE7]/10 flex items-center justify-center shrink-0 text-purple-400">
+                                        <Icon icon="solar:shield-check-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">100% Client-Side</div>
+                                        <p className="text-slate-400 text-xs">브라우저 내 샌드박스 독립 실행 보안</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Detailed Rich Explanations (7/12 width) */}
+                            <div className="lg:col-span-7 relative bg-slate-950/40 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between">
+                                <div className="absolute top-5 right-5 flex items-center gap-1.5 opacity-30">
+                                    <Icon icon="solar:file-code-bold" className="text-slate-400" width="16" />
+                                    <span className="text-xs font-mono text-slate-400">ARCH OVERVIEW</span>
+                                </div>
+                                <div className="flex-1 flex flex-col justify-center">
+                                    <p className="text-slate-300 text-sm md:text-base leading-[1.8] whitespace-pre-line font-medium tracking-wide">
+                                        {t('html.detail_desc')}
+                                    </p>
                                 </div>
                             </div>
                         </div>

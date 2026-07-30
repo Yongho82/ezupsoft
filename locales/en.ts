@@ -109,7 +109,9 @@ export const en = {
     typography_system: "Typography System",
     typography_desc: "Optimized for high-fidelity PDF output.",
     auto_spacing: "Auto Spacing",
-    auto_spacing_desc: "Precise 4px grid system mapping."
+    auto_spacing_desc: "Precise 4px grid system mapping.",
+    detail_title: "Technical Architecture & Operational Principles",
+    detail_desc: "Live HTML Studio is a next-generation real-time WYSIWYG editor engineered to optimize document editing and presentation design within modern web environments. Built on robust front-end architectures, it fully supports HTML5 tags and advanced CSS3 layouts. It offers real-time code editing for developers, coupled with a drag-and-drop, no-code slide management interface for business users. At its core, a proprietary document compiler parses static web elements into text, image, and style layers, exporting them back as Microsoft PowerPoint (PPTX) files. The editor also integrates a client-side OCR engine that extracts text from scanned documents and images with up to 99% accuracy. For optimal performance, it leverages hardware acceleration to update layout changes with 0ms latency. All calculations run strictly client-side inside the browser sandbox, ensuring absolute protection against server-side leaks for high-security design projects."
   },
   pdf: {
     title: "Live PDF Tool",
@@ -156,7 +158,9 @@ export const en = {
       security: "SECURITY",
       ocr: "OCR",
       watermark: "WATERMARK"
-    }
+    },
+    detail_title: "Local Secure Document Processing Architecture",
+    detail_desc: "Live PDF Tool is a high-performance local document utility built to push browser security and efficiency to enterprise standards. Unlike online converters that upload documents to remote servers, it processes files entirely within your local browser memory (100% Client-side). This guarantees zero leakage risk, fully complying with GDPR and strict local privacy acts. Key modules include a merge engine that bundles large documents and a high-fidelity split engine to isolate specific page ranges. The tool also integrates a smart compression algorithm that downsizes file footprints by up to 75% without resolution loss. It supports local conversion of Word, Excel, and PPTX files into PDF/A formats, drag-to-draw digital signature tools, and customizable non-destructive watermark layers. All encryption tasks utilize AES-256 bit keys, injecting security directly into file headers offline on PC, tablet, and mobile platforms."
   },
   catch: {
     title: "Catch Capture",
@@ -210,7 +214,9 @@ export const en = {
       tool_scroll: "Scroll",
       tool_ocr: "OCR",
       tool_record: "Record"
-    }
+    },
+    detail_title: "Desktop Capture Engine & OCR Core Architecture",
+    detail_desc: "CatchCapture is a low-latency, high-performance screen capture and recording desktop solution optimized for the Windows OS environment. By utilizing native Windows graphics APIs (GDI+ and DXGI Desktop Duplication), it supports smooth 60fps high-definition screen recording and pixel-perfect screenshots while consuming minimal system resources.\n\nIt features an AI-powered Text Extraction (OCR) engine that instantly decodes text from dragged screen areas. By combining the native Windows OCR API with a hybrid neural language model, it converts Korean, English, and special characters into editable text with up to 99.5% accuracy. Additionally, its Scroll Capture mode utilizes a pixel-level image stitching algorithm to smoothly merge long webpages and document layouts without distortion. Since all operations execute locally on your PC without requiring internet connectivity, there is zero risk of data leakage, making it an entirely secure, offline-safe productivity utility."
   },
   contact: {
     title: "Get in Touch",

@@ -20,8 +20,8 @@ const TechMarquee: React.FC = () => {
 
     return (
         <div className="w-full bg-[#00CEC9] py-6 overflow-hidden relative z-10">
-            <style>
-                {`
+            <style dangerouslySetInnerHTML={{
+                __html: `
                 @keyframes marquee {
                     0% { transform: translateX(0); }
                     100% { transform: translateX(-33.33%); }
@@ -31,8 +31,7 @@ const TechMarquee: React.FC = () => {
                     display: flex;
                     width: max-content;
                 }
-                `}
-            </style>
+            ` }} />
 
             <div className="max-w-7xl mx-auto px-4 text-center mb-4">
                 <p className="text-white/80 font-bold uppercase tracking-[0.2em] text-[10px] mb-1">
@@ -295,7 +294,7 @@ export const LivePdfPage: React.FC = () => {
                             <div className="flex items-end gap-2 h-16 mt-3 px-1">
                                 <div className="flex-1 flex flex-col justify-end h-full">
                                     <div className="text-[8px] font-black text-slate-400 text-center mb-1">원본</div>
-                                    <div className="w-full bg-slate-100 rounded-md overflow-hidden" style={{height:'75%'}}>
+                                    <div className="w-full bg-slate-100 rounded-md overflow-hidden" style={{ height: '75%' }}>
                                         <div className="w-full h-full bg-gradient-to-t from-slate-300 to-slate-200 rounded-md"></div>
                                     </div>
                                 </div>
@@ -304,7 +303,7 @@ export const LivePdfPage: React.FC = () => {
                                 </div>
                                 <div className="flex-1 flex flex-col justify-end h-full">
                                     <div className="text-[8px] font-black text-cyan-500 text-center mb-1">압축 후</div>
-                                    <div className="w-full bg-slate-100 rounded-md overflow-hidden" style={{height:'75%'}}>
+                                    <div className="w-full bg-slate-100 rounded-md overflow-hidden" style={{ height: '75%' }}>
                                         <div className="compress-bar-after w-full bg-gradient-to-t from-[#00CEC9] to-teal-300 rounded-md shadow-[0_0_8px_rgba(0,206,201,0.4)]"></div>
                                     </div>
                                 </div>
@@ -317,14 +316,14 @@ export const LivePdfPage: React.FC = () => {
                             <Link to="/live-pdf/app?tool=convert&sub=pdfToWord" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-center relative overflow-hidden">
                                 <div className="relative z-10">
                                     <p className="text-[10px] font-black text-cyan-600 uppercase tracking-widest mb-1">{t('pdf.bento.reverse')}</p>
-                                    <h3 className="text-base font-black text-slate-800 leading-tight">PDF → Word<br/>변환</h3>
+                                    <h3 className="text-base font-black text-slate-800 leading-tight">PDF → Word<br />변환</h3>
                                 </div>
                                 <Icon icon="solar:file-right-bold" className="absolute right-2 bottom-2 text-slate-100 group-hover:text-cyan-50 transition-colors" width="56" />
                             </Link>
                             <Link to="/live-pdf/app?tool=convert&sub=wordToPdf" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-center relative overflow-hidden">
                                 <div className="relative z-10">
                                     <p className="text-[10px] font-black text-amber-600 uppercase tracking-widest mb-1">Office → PDF</p>
-                                    <h3 className="text-base font-black text-slate-800 leading-tight">오피스 →<br/>PDF 변환</h3>
+                                    <h3 className="text-base font-black text-slate-800 leading-tight">오피스 →<br />PDF 변환</h3>
                                 </div>
                                 <Icon icon="solar:file-left-bold" className="absolute right-2 bottom-2 text-slate-100 group-hover:text-amber-50 transition-colors" width="56" />
                             </Link>
@@ -447,7 +446,7 @@ export const LivePdfPage: React.FC = () => {
                             {/* Visual: Scanner animation */}
                             <div className="w-14 h-8 border-2 border-indigo-100 bg-indigo-50/50 rounded-md relative overflow-hidden flex items-center justify-center">
                                 <span className="text-[9px] font-black text-indigo-300 tracking-wider">TEXT</span>
-                                <div className="scan-line absolute left-0 right-0 h-[2px] bg-indigo-500 shadow-[0_0_6px_#6366F1]" style={{top: '0%'}}></div>
+                                <div className="scan-line absolute left-0 right-0 h-[2px] bg-indigo-500 shadow-[0_0_6px_#6366F1]" style={{ top: '0%' }}></div>
                             </div>
                         </Link>
 
@@ -496,6 +495,80 @@ export const LivePdfPage: React.FC = () => {
                                         <p className="text-slate-600 leading-relaxed text-base md:text-lg font-medium">{t(`pdf.flow_${i}`)}</p>
                                     </div>
                                 ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 3.5 Technical Spec Section (AdSense & Premium Specs) */}
+            <section className="bg-[#f5f5f7] py-16 md:py-24 border-t border-slate-100 relative overflow-hidden">
+                <div className="max-w-7xl mx-auto px-6 relative z-10">
+                    <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 rounded-[3rem] p-8 md:p-12 border border-slate-700/60 shadow-2xl relative overflow-hidden text-left group/spec">
+                        {/* Gradient glow decoration */}
+                        <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#00CEC9]/10 rounded-full blur-3xl pointer-events-none group-hover/spec:scale-125 transition-transform duration-700"></div>
+                        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                        {/* Title and Badge */}
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-700/40">
+                            <div>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00CEC9]/10 border border-[#00CEC9]/20 text-[#00CEC9] text-xs font-black uppercase tracking-wider mb-2">
+                                    <Icon icon="solar:settings-bold" className="animate-spin-slow" width="14" />
+                                    ENGINE SPECS
+                                </span>
+                                <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">{t('pdf.detail_title')}</h3>
+                            </div>
+                            <div className="flex gap-2">
+                                <span className="px-3 py-1.5 bg-slate-800/80 border border-slate-700 text-slate-300 text-xs font-black rounded-xl">AES-256 SECURE ENGINE</span>
+                                <span className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-black rounded-xl">ACTIVE STATUS</span>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                            {/* Core Specs List (5/12 width) */}
+                            <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#00CEC9]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#00CEC9]/10 flex items-center justify-center shrink-0 text-cyan-400">
+                                        <Icon icon="solar:lock-keyhole-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">AES-256 Bit</div>
+                                        <p className="text-slate-400 text-xs">보안 표준 규격 브라우저 오프라인 암호화</p>
+                                    </div>
+                                </div>
+
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#00CEC9]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#00CEC9]/10 flex items-center justify-center shrink-0 text-cyan-400">
+                                        <Icon icon="solar:server-square-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">0% Zero Storage</div>
+                                        <p className="text-slate-400 text-xs">외부 원격 서버 전송 없는 완전한 로컬 처리</p>
+                                    </div>
+                                </div>
+
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#00CEC9]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#00CEC9]/10 flex items-center justify-center shrink-0 text-cyan-400">
+                                        <Icon icon="solar:settings-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">All-in-One Utility</div>
+                                        <p className="text-slate-400 text-xs">Merge / Split / Compress / PDF-A</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Detailed Rich Explanations (7/12 width) */}
+                            <div className="lg:col-span-7 relative bg-slate-950/40 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between">
+                                <div className="absolute top-5 right-5 flex items-center gap-1.5 opacity-30">
+                                    <Icon icon="solar:file-text-bold" className="text-slate-400" width="16" />
+                                    <span className="text-xs font-mono text-slate-400">ARCH OVERVIEW</span>
+                                </div>
+                                <div className="flex-1 flex flex-col justify-center">
+                                    <p className="text-slate-300 text-sm md:text-base leading-[1.8] whitespace-pre-line font-medium tracking-wide">
+                                        {t('pdf.detail_desc')}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>

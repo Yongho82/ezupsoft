@@ -25,8 +25,7 @@ const TechMarquee: React.FC = () => {
 
     return (
         <div className="w-full bg-[#4F46E5] py-4 overflow-hidden relative z-10 border-b border-white/10">
-            <style>
-                {`
+            <style dangerouslySetInnerHTML={{ __html: `
                 @keyframes marquee {
                     0% { transform: translateX(0); }
                     100% { transform: translateX(-33.33%); }
@@ -36,8 +35,7 @@ const TechMarquee: React.FC = () => {
                     display: flex;
                     width: max-content;
                 }
-                `}
-            </style>
+            ` }} />
             <div className="relative">
                 <div className="animate-marquee flex gap-12 items-center">
                     {scrollItems.map((item, idx) => (
@@ -439,6 +437,80 @@ export const CatchCapturePage: React.FC = () => {
                                         <p className="text-xl text-slate-700 font-black">{item.text}</p>
                                     </div>
                                 ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* 2.5 Technical Spec Section (AdSense & Premium Specs) */}
+            <section className="bg-[#f5f5f7] py-16 md:py-24 border-t border-slate-100 relative overflow-hidden">
+                <div className="max-w-7xl mx-auto px-6 relative z-10">
+                    <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 rounded-[3rem] p-8 md:p-12 border border-slate-700/60 shadow-2xl relative overflow-hidden text-left group/spec">
+                        {/* Gradient glow decoration */}
+                        <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#4F46E5]/10 rounded-full blur-3xl pointer-events-none group-hover/spec:scale-125 transition-transform duration-700"></div>
+                        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                        {/* Title and Badge */}
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-slate-700/40">
+                            <div>
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4F46E5]/10 border border-[#4F46E5]/20 text-[#4F46E5] text-xs font-black uppercase tracking-wider mb-2">
+                                    <Icon icon="solar:settings-bold" className="animate-spin-slow" width="14" />
+                                    ENGINE SPECS
+                                </span>
+                                <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight">{t('catch.detail_title')}</h3>
+                            </div>
+                            <div className="flex gap-2">
+                                <span className="px-3 py-1.5 bg-slate-800/80 border border-slate-700 text-slate-300 text-xs font-black rounded-xl">WINDOWS NATIVE ENGINE</span>
+                                <span className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-black rounded-xl">ACTIVE STATUS</span>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                            {/* Core Specs List (5/12 width) */}
+                            <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#4F46E5]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#4F46E5]/10 flex items-center justify-center shrink-0 text-indigo-400">
+                                        <Icon icon="solar:bolt-circle-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">60fps Low-Latency</div>
+                                        <p className="text-slate-400 text-xs">DXGI API 기반 초저지연 그래픽 엔진 캡처</p>
+                                    </div>
+                                </div>
+
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#4F46E5]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#4F46E5]/10 flex items-center justify-center shrink-0 text-indigo-400">
+                                        <Icon icon="solar:scanner-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">AI OCR Model</div>
+                                        <p className="text-slate-400 text-xs">인공지능 기반 드래그 영역 문자 즉시 추출</p>
+                                    </div>
+                                </div>
+
+                                <div className="bg-slate-800/30 border border-slate-700/20 rounded-[2rem] p-5 hover:border-[#4F46E5]/40 transition-colors duration-300 flex items-center gap-4">
+                                    <div className="w-12 h-12 rounded-xl bg-[#4F46E5]/10 flex items-center justify-center shrink-0 text-indigo-400">
+                                        <Icon icon="solar:shield-check-bold" width="24" />
+                                    </div>
+                                    <div>
+                                        <div className="text-lg font-black text-slate-100 mb-0.5">100% Offline</div>
+                                        <p className="text-slate-400 text-xs">보안 유출 없는 컴퓨터 내부 독립 연산</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Detailed Rich Explanations (7/12 width) */}
+                            <div className="lg:col-span-7 relative bg-slate-950/40 border border-slate-800 rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between">
+                                <div className="absolute top-5 right-5 flex items-center gap-1.5 opacity-30">
+                                    <Icon icon="solar:monitor-bold" className="text-slate-400" width="16" />
+                                    <span className="text-xs font-mono text-slate-400">ARCH OVERVIEW</span>
+                                </div>
+                                <div className="flex-1 flex flex-col justify-center">
+                                    <p className="text-slate-300 text-sm md:text-base leading-[1.8] whitespace-pre-line font-medium tracking-wide">
+                                        {t('catch.detail_desc')}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
