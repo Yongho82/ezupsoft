@@ -43,19 +43,19 @@ export const PromoEventPage: React.FC = () => {
           const expDate = new Date(rawExpiry);
           setExpiryDate(`${expDate.getFullYear()}년 ${expDate.getMonth() + 1}월 ${expDate.getDate()}일`);
         } else {
-          setExpiryDate("지금으로부터 60일 후");
+          setExpiryDate("등록일로부터 60일간");
         }
         setStatus('success');
       } else {
-        throw new Error(apiResponse.data?.message || "이벤트 권한 지급 처리에 실패했습니다.");
+        throw new Error(apiResponse.data?.message || "시크릿 쿠폰 등록 처리에 실패했습니다.");
       }
     } catch (error: any) {
-      console.error("이벤트 신청 에러:", error);
-      let msg = "이벤트 신청 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+      console.error("시크릿 쿠폰 등록 에러:", error);
+      let msg = "쿠폰 등록 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
       
       if (error.code) {
         if (error.code === 'functions/already-exists' || error.message?.includes('already-exists')) {
-          msg = "이미 본 이벤트에 참여하신 구글 계정입니다. (계정당 1회 참여 가능)";
+          msg = "이미 시크릿 쿠폰을 수령하신 구글 계정입니다. (계정당 1회 참여 가능)";
         } else if (error.code === 'functions/unauthenticated') {
           msg = "구글 인증에 실패하였습니다. 다시 로그인해 주세요.";
         } else {
@@ -70,70 +70,76 @@ export const PromoEventPage: React.FC = () => {
     }
   };
 
+  const handleAppleClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    alert("현재 iOS(App Store) 버전은 개발 중입니다. 안드로이드 기기 또는 Windows PC 버전을 이용해 주세요.");
+  };
+
   return (
     <div 
-      className="w-full min-h-[90vh] bg-[#0d0f20] text-white flex items-center justify-center py-20 px-6 relative overflow-hidden"
+      className="w-full min-h-[92vh] bg-[#090b14] text-white flex items-center justify-center py-20 px-6 relative overflow-hidden"
       style={{
         backgroundImage: `
-          radial-gradient(circle at 50% 50%, rgba(108, 92, 231, 0.16) 0%, rgba(59, 130, 246, 0.08) 50%, transparent 80%),
-          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px)
+          radial-gradient(circle at 50% 40%, rgba(108, 92, 231, 0.18) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 75%),
+          linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px)
         `,
-        backgroundSize: '100% 100%, 56px 56px, 56px 56px',
+        backgroundSize: '100% 100%, 48px 48px, 48px 48px',
         backgroundPosition: 'center'
       }}
     >
-      {/* Soft background glow lights that are actually visible */}
-      <div className="absolute top-1/4 -left-20 w-[450px] h-[450px] bg-[#6C5CE7]/12 rounded-full blur-[110px] pointer-events-none animate-pulse" style={{ animationDuration: '8s' }} />
-      <div className="absolute bottom-1/4 -right-20 w-[450px] h-[450px] bg-[#3b82f6]/12 rounded-full blur-[110px] pointer-events-none animate-pulse" style={{ animationDuration: '10s' }} />
+      {/* Background ambient lighting */}
+      <div className="absolute top-1/4 -left-28 w-[500px] h-[500px] bg-[#6C5CE7]/15 rounded-full blur-[130px] pointer-events-none animate-pulse" style={{ animationDuration: '8s' }} />
+      <div className="absolute bottom-1/4 -right-28 w-[500px] h-[500px] bg-[#00CEC9]/12 rounded-full blur-[130px] pointer-events-none animate-pulse" style={{ animationDuration: '10s' }} />
+      
       <div className="max-w-xl w-full flex flex-col items-center gap-10 relative z-10">
         {/* Header Text */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-rose-500/20 border border-amber-500/30 text-amber-300 font-bold text-sm uppercase tracking-wider">
-            <Icon icon="solar:gift-bold" className="animate-bounce" />
-            <span>Premium Event</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-500/20 via-indigo-500/20 to-teal-500/20 border border-purple-500/30 text-purple-300 font-extrabold text-xs uppercase tracking-widest shadow-inner shadow-purple-500/20">
+            <Icon icon="solar:ticket-sale-bold" className="text-amber-400" width="16" />
+            <span>VIP SECRET COUPON</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight bg-gradient-to-r from-white via-white to-purple-300 bg-clip-text text-transparent">
-            캐치노트 프리미엄<br />2개월 무료 제공 이벤트
+          <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight bg-gradient-to-b from-white via-slate-100 to-purple-200 bg-clip-text text-transparent">
+            캐치노트 PRO 2개월<br />시크릿 쿠폰 등록
           </h1>
-          <p className="text-slate-200 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
-            다이어리, 루틴, 투두, AI 분석 등 캐치노트 PRO의 모든 프리미엄 혜택을 광고 제한 없이 무제한으로 누려보세요.
+          <p className="text-slate-300 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
+            비공개 링크로 초대받으신 분들을 위한 한정 시크릿 쿠폰입니다.<br />
+            구글 계정 연동 시 광고 없는 클린 환경, 스마트 기프티콘 지갑, 루틴/투두, AI 분석 등 캐치노트 PRO의 모든 프리미엄 기능을 2개월간 무료로 이용하실 수 있습니다.
           </p>
         </div>
 
         {/* Claim Card */}
-        <div className="w-full bg-slate-900/60 border border-white/10 rounded-[32px] p-8 backdrop-blur-xl relative overflow-hidden shadow-2xl">
-          {/* Top colored strip */}
-          <div className="absolute top-0 left-0 w-full h-[4px] bg-gradient-to-r from-amber-500 via-purple-500 to-blue-500" />
+        <div className="w-full bg-slate-900/70 border border-white/10 rounded-[32px] p-8 sm:p-10 backdrop-blur-2xl relative overflow-hidden shadow-2xl">
+          {/* Top glowing strip */}
+          <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-purple-500 via-indigo-500 to-teal-400" />
 
           {status === 'idle' && (
             <div className="flex flex-col items-center text-center gap-6 animate-fade-in">
-              <div className="space-y-3">
-                <h2 className="text-3xl font-black">이벤트 간편 신청</h2>
-                <p className="text-base text-slate-200 leading-relaxed max-w-sm">
-                  구글 계정 연동 시 즉시 2개월 PRO 쿠폰 혜택이 적용됩니다.
-                </p>
-                <div className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-sm text-amber-400 font-bold">
-                  <Icon icon="solar:calendar-date-bold" />
-                  <span>기간: 2026.08.01 ~ 2026.08.30</span>
+              <div className="space-y-2">
+                <div className="w-12 h-12 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-purple-400 mb-2">
+                  <Icon icon="solar:key-minimalistic-square-3-bold" width="26" />
                 </div>
+                <h2 className="text-2xl sm:text-3xl font-black text-white">시크릿 쿠폰 즉시 활성화</h2>
+                <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
+                  사용 중이시거나 사용할 구글 계정으로 연동하시면 해당 계정에 2개월 PRO 이용 권한이 즉시 적용됩니다.
+                </p>
               </div>
               
               <button 
                 onClick={handleClaim}
-                className="w-full max-w-md h-16 bg-white text-slate-950 hover:bg-slate-100 font-extrabold rounded-xl flex items-center justify-center gap-2.5 transition-all shadow-lg hover:-translate-y-0.5 text-lg"
+                className="w-full max-w-md h-16 bg-white text-slate-950 hover:bg-slate-100 font-extrabold rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl hover:-translate-y-0.5 text-base sm:text-lg cursor-pointer group"
               >
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo" className="w-6 h-6" />
-                <span>구글 계정 프리미엄 쿠폰 등록하기</span>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo" className="w-6 h-6 group-hover:scale-105 transition-transform" />
+                <span>구글 계정으로 시크릿 쿠폰 등록</span>
               </button>
 
-              {/* Important Subscription Warning Notice */}
-              <div className="w-full bg-amber-500/10 border border-amber-500/20 rounded-2xl p-6 flex gap-4 text-left">
-                <Icon icon="solar:info-circle-bold" className="text-amber-500 flex-shrink-0 mt-0.5" width="24" />
+              {/* Safe Guarantee Notice */}
+              <div className="w-full bg-purple-500/10 border border-purple-500/20 rounded-2xl p-5 flex gap-3.5 text-left">
+                <Icon icon="solar:shield-check-bold" className="text-purple-400 flex-shrink-0 mt-0.5" width="22" />
                 <div className="space-y-1">
-                  <p className="text-base font-black text-amber-300">정기 결제 구독이 아닙니다!</p>
-                  <p className="text-sm text-slate-200 leading-relaxed">
-                    본 이벤트는 2개월 체험 만료 시 자동으로 결제되지 않는 안전한 쿠폰 선물 형태이므로 안심하고 연동하셔도 됩니다.
+                  <p className="text-sm font-black text-purple-300">정기 결제 자동 구독이 아닙니다!</p>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    본 혜택은 카드 등록이나 자동 결제 없이 제공되는 비공개 선물 쿠폰입니다. 2개월 만료 시 유료로 자동 전환되지 않으니 안심하고 등록하셔도 됩니다.
                   </p>
                 </div>
               </div>
@@ -146,22 +152,22 @@ export const PromoEventPage: React.FC = () => {
                   href="https://play.google.com/store/apps/details?id=com.bksoft.catchnotes&hl=ko" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="w-full h-14 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-extrabold rounded-xl flex items-center justify-center gap-2.5 transition-all shadow-lg hover:-translate-y-0.5 text-base"
+                  className="w-full h-13 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-white font-extrabold rounded-xl flex items-center justify-center gap-2.5 transition-all shadow-md hover:-translate-y-0.5 text-sm"
                 >
-                  <Icon icon="simple-icons:googleplay" className="text-white text-xl" />
-                  <span>Google Play 스토어에서 다운로드</span>
+                  <Icon icon="simple-icons:googleplay" className="text-white text-lg" />
+                  <span>Google Play 스토어에서 앱 받기</span>
                 </a>
               </div>
             </div>
           )}
 
           {status === 'loading' && (
-            <div className="flex flex-col items-center text-center gap-6 py-6 animate-fade-in">
+            <div className="flex flex-col items-center text-center gap-6 py-8 animate-fade-in">
               <div className="w-16 h-16 border-4 border-slate-700 border-t-purple-500 rounded-full animate-spin" />
               <div className="space-y-2">
-                <h2 className="text-3xl font-black">신청 처리 중...</h2>
-                <p className="text-base text-slate-200">
-                  구글 계정을 식별하고 2개월 프리미엄 권한을 세팅하고 있습니다.
+                <h2 className="text-2xl sm:text-3xl font-black">시크릿 쿠폰 등록 중...</h2>
+                <p className="text-sm text-slate-300">
+                  구글 계정을 확인하고 2개월 PRO 이용 권한을 적용하고 있습니다.
                 </p>
               </div>
             </div>
@@ -169,69 +175,67 @@ export const PromoEventPage: React.FC = () => {
 
           {status === 'success' && (
             <div className="flex flex-col items-center text-center gap-6 animate-fade-in">
-              <div className="w-18 h-18 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center">
-                <Icon icon="solar:verified-check-bold" width="40" />
+              <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/10">
+                <Icon icon="solar:verified-check-bold" width="36" />
               </div>
               <div className="space-y-2">
-                <h2 className="text-3xl font-black">이벤트 신청 완료! 🎉</h2>
-                <p className="text-base text-slate-200">
-                  해당 구글 계정으로 2개월 프리미엄 PRO 권한이 부여되었습니다.
+                <h2 className="text-2xl sm:text-3xl font-black">시크릿 쿠폰 등록 완료! 🎉</h2>
+                <p className="text-sm text-slate-300">
+                  해당 구글 계정으로 캐치노트 PRO 2개월 권한이 정상 부여되었습니다.
                 </p>
               </div>
               
-              <div className="w-full bg-white/5 border border-white/5 rounded-2xl p-6 text-base space-y-4 text-left">
-                <div className="flex justify-between">
-                  <span className="text-slate-400">신청 계정</span>
+              <div className="w-full bg-white/5 border border-white/5 rounded-2xl p-5 text-sm space-y-3 text-left">
+                <div className="flex justify-between items-center">
+                  <span className="text-slate-400">등록 계정</span>
                   <span className="text-slate-200 font-bold">{userEmail}</span>
                 </div>
                 <div className="h-px bg-white/10" />
-                <div className="flex justify-between">
-                  <span className="text-slate-400">체험 만료일</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-slate-400">혜택 만료일</span>
                   <span className="text-purple-300 font-bold">{expiryDate}</span>
                 </div>
               </div>
 
-              <p className="text-sm text-slate-300 leading-relaxed max-w-xs">
-                ※ 기존 로그인 상태인 경우, 정상 반영을 위해 앱을 완전히 종료 후 다시 재실행해 주세요.
-              </p>
+              <div className="p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs text-amber-200 leading-relaxed text-left w-full">
+                💡 <strong>앱을 이용 중이신 경우:</strong> 권한이 즉시 동기화되도록 캐치노트 앱을 완전히 종료(백그라운드 앱 닫기) 후 다시 실행해 주세요.
+              </div>
 
-              <div className="flex gap-3 w-full max-w-md mt-2">
+              <div className="flex gap-3 w-full max-w-md mt-1">
                 <a 
-                  href="https://play.google.com/store/apps/details?id=com.bksoft.catchnotes" 
+                  href="https://play.google.com/store/apps/details?id=com.bksoft.catchnotes&hl=ko" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-white/10 rounded-xl flex items-center justify-center gap-2 text-base font-bold transition-colors"
+                  className="flex-1 py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold rounded-xl flex items-center justify-center gap-2 text-sm transition-all shadow-lg shadow-purple-500/20"
                 >
                   <Icon icon="simple-icons:googleplay" width="18" />
-                  <span>Google Play</span>
+                  <span>Google Play 열기</span>
                 </a>
-                <a 
-                  href="https://apps.apple.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3.5 bg-slate-800 hover:bg-slate-700 border border-white/10 rounded-xl flex items-center justify-center gap-2 text-base font-bold transition-colors"
+                <button 
+                  onClick={handleAppleClick}
+                  className="flex-1 py-3.5 bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-slate-300 hover:text-white font-bold rounded-xl flex items-center justify-center gap-2 text-sm transition-all"
                 >
                   <Icon icon="solar:apple-bold" width="18" />
-                  <span>App Store</span>
-                </a>
+                  <span>iOS (준비 중)</span>
+                </button>
               </div>
             </div>
           )}
 
           {status === 'error' && (
-            <div className="flex flex-col items-center text-center gap-6 animate-fade-in">
-              <div className="w-18 h-18 bg-red-500/10 border border-red-500/20 text-red-400 rounded-full flex items-center justify-center">
-                <Icon icon="solar:danger-bold" width="40" />
+            <div className="flex flex-col items-center text-center gap-6 py-4 animate-fade-in">
+              <div className="w-16 h-16 bg-red-500/10 border border-red-500/20 text-red-400 rounded-2xl flex items-center justify-center">
+                <Icon icon="solar:danger-bold" width="36" />
               </div>
               <div className="space-y-2">
-                <h2 className="text-3xl font-black">신청 실패</h2>
-                <p className="text-base text-red-400 max-w-sm leading-relaxed">
+                <h2 className="text-2xl sm:text-3xl font-black">등록 실패</h2>
+                <p className="text-sm text-red-300 max-w-sm leading-relaxed">
                   {errorMsg}
                 </p>
               </div>
               <button 
                 onClick={handleClaim}
-                className="w-full max-w-md h-16 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl font-extrabold text-lg transition-all"
+                className="w-full max-w-md h-14 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl font-extrabold text-base transition-all cursor-pointer"
               >
                 다시 시도하기
               </button>
@@ -242,3 +246,4 @@ export const PromoEventPage: React.FC = () => {
     </div>
   );
 };
+

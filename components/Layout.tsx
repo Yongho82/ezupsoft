@@ -112,15 +112,6 @@ const Header: React.FC = () => {
             </nav>
 
             <div className="flex-shrink-0 flex items-center justify-end gap-2 md:gap-3 md:min-w-[200px]">
-              {/* Event Promotion Button */}
-              <a 
-                href="/event/catchnotes"
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 text-slate-950 font-black text-xs hover:scale-105 hover:shadow-xl hover:shadow-amber-500/20 transition-all animate-pulse"
-                style={{ animationDuration: '3s' }}
-              >
-                <Icon icon="solar:gift-bold" width="14" className="animate-bounce" style={{ animationDuration: '2s' }} />
-                <span>{t('nav.event')}</span>
-              </a>
 
               <div className="relative hidden md:block" ref={langRef}>
                 <button
@@ -261,21 +252,6 @@ const Header: React.FC = () => {
                 </div>
               )}
             </div>
-
-            {/* Mobile Drawer Promo Banner */}
-            <a 
-              href="/event/catchnotes"
-              className="mb-4 p-3 bg-gradient-to-r from-amber-500/5 to-rose-500/5 border border-amber-500/10 rounded-2xl flex items-center gap-3 text-left hover:bg-slate-50 transition-all shadow-sm shadow-amber-500/5"
-            >
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-rose-500 flex items-center justify-center text-slate-950 flex-shrink-0">
-                <Icon icon="solar:gift-bold" width="20" className="animate-bounce" style={{ animationDuration: '3s' }} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-slate-800 font-black text-sm">{t('nav.event')}</p>
-                <p className="text-slate-500 text-xs truncate">{t('nav.event_sub')}</p>
-              </div>
-              <Icon icon="solar:arrow-right-bold" className="text-slate-500 flex-shrink-0" width="18" />
-            </a>
 
             <nav className="flex flex-col gap-2 flex-1">
               <p className="text-xs font-black text-slate-400 uppercase tracking-wider mb-2 px-2">Menu</p>

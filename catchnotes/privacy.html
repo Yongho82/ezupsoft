@@ -116,19 +116,22 @@
                 투명하게 공개하는 것을 목적으로 합니다.</p>
 
             <h3>제1조 (수집하는 개인정보 항목)</h3>
-            <p>회사는 원활한 서비스 제공 및 사용자 식별을 위해 아래와 같은 정보를 수집할 수 있습니다.</p>
+            <p>회사는 원활한 서비스 제공 및 사용자 식별, 건강 루틴 관리를 위해 아래와 같은 정보를 수집 및 접근할 수 있습니다.</p>
             <ul>
                 <li><strong>로그인 시 (필수)</strong>: 이메일 주소, 이름(닉네임), 프로필 사진 (Google 로그인 등 소셜 로그인 연동 시 제공되는 정보)</li>
                 <li><strong>구독 및 유료 결제 시</strong>: 결제 여부, 기간, 영수증 번호 (단, 신용카드 번호 등 민감한 결제 정보는 Apple/Google 스토어에서 직접 관리하며
                     회사는 이를 수집하거나 저장하지 않음)</li>
                 <li><strong>서비스 이용 과정 (자동 수집)</strong>: 기기 고유 번호(Device ID), 기기 모델명, OS 버전, 접속 로그, 서비스 이용 통계, 광고
                     식별자(ADID/IDFA)</li>
+                <li><strong>건강 및 활동 데이터 (Health Data - 선택)</strong>: 걸음 수(Steps), 수면 시간 및 분석 데이터(Sleep), 활동 소모 칼로리(Active Calories Burned), 수분 섭취량(Hydration), 신체 활동 인식(Activity Recognition)
+                    <br><em>※ 해당 데이터는 안드로이드 <strong>Health Connect(헬스 커넥트)</strong> API 및 기기 센서를 통해 사용자가 명시적으로 권한을 승인한 경우에만 접근 및 수집됩니다.</em></li>
             </ul>
 
             <h3>제2조 (개인정보의 수집 및 이용 목적)</h3>
             <p>회사는 수집한 정보를 다음의 목적을 위해 활용합니다.</p>
             <ol>
                 <li><strong>서비스 제공 및 관리</strong>: 회원 가입 및 식별, 기기간 데이터 동기화, 고객 문의 응대</li>
+                <li><strong>건강 루틴 자동 체크 및 통계 제공</strong>: 사용자가 등록한 일일 루틴(걸음 수, 수면, 물 마시기, 운동 칼로리 목표)의 달성 여부를 헬스 커넥트 데이터와 연동하여 자동으로 완료 체크하고, 개인별 달성 통계 및 차트를 제공</li>
                 <li><strong>프리미엄 혜택 제공</strong>: 유료 구독 상태 확인, 구매 복원 처리 및 프리미엄 기능 활성화</li>
                 <li><strong>서비스 개선 및 보안</strong>: 비정상적 이용 행위 방지, 앱 오류 분석 및 신규 기능 개발을 위한 통계 활용</li>
             </ol>
@@ -144,21 +147,30 @@
             </ul>
             <p>Google Workspace API로부터 수신한 원본 또는 파생된 사용자 데이터의 사용 및 전송은 제한적 사용(Limited Use) 요구사항을 포함한 Google API 서비스 사용자 데이터 정책을 준수합니다.</p>
 
-            <h3>제4조 (개인정보의 보유 및 파기)</h3>
+            <h3>제4조 (건강 데이터(Health Data)의 처리 및 보호 정책)</h3>
+            <p>회사는 사용자의 민감한 건강 데이터를 철저히 보호하기 위해 다음과 같은 엄격한 보안 방침을 적용합니다.</p>
+            <ol>
+                <li><strong>로컬 저장 원칙</strong>: 헬스 커넥트를 통해 연동된 건강 데이터는 <strong>사용자의 기기 내부 로컬 저장소(SQLite)에만 안전하게 저장</strong>되며, 회사의 외부 서버로 전송되거나 보관되지 않습니다.</li>
+                <li><strong>제3자 제공 및 광고 활용 절대 금지</strong>: 회사는 사용자의 건강 데이터를 제3자에게 판매, 대여, 전송하거나 맞춤형 광고, 마케팅, 신용 평가 등의 목적으로 절대 사용하지 않습니다.</li>
+                <li><strong>권한 철회 및 데이터 삭제</strong>: 사용자는 언제든지 스마트폰의 <code>설정 > 보안 및 개인정보 보호 > Health Connect</code> 메뉴에서 건강 데이터 접근 권한을 철회할 수 있으며, 앱 내에서 루틴 기록을 삭제하여 기기에 저장된 데이터를 즉시 파기할 수 있습니다.</li>
+                <li><strong>Health Connect 정책 준수 선언</strong>: <strong>캐치노트(CatchNotes)의 헬스 커넥트(Health Connect)로부터 수신된 정보의 사용 및 다른 앱으로의 전송은 제한적 사용 요구사항(Limited Use requirements)을 포함한 <a href="https://support.google.com/googleplay/android-developer/answer/9888379" target="_blank">Google Health Connect 권한 정책</a>을 엄격히 준수합니다.</strong></li>
+            </ol>
+
+            <h3>제5조 (개인정보의 보유 및 파기)</h3>
             <ol>
                 <li>회사는 회원 탈퇴 시 사용자의 개인정보를 지체 없이 파기하는 것을 원칙으로 합니다.</li>
                 <li>단, 관련 법령(전자상거래법 등)에 따라 보존할 필요가 있는 결제 증빙 정보(영수증 기록 등)는 해당 법령에서 정한 기간 동안 보관한 후 파기합니다.</li>
                 <li>파기 시에는 전자적 파일 형태의 정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 삭제합니다.</li>
             </ol>
 
-            <h3>제5조 (사용자의 권리 및 거부권)</h3>
+            <h3>제6조 (사용자의 권리 및 거부권)</h3>
             <ol>
                 <li>사용자는 언제든지 앱 내 설정을 통해 본인의 개인정보를 확인 및 수정하거나, 계정 탈퇴를 통해 개인정보 제공 동의를 철회할 수 있습니다.</li>
                 <li>사용자가 개인정보의 오류에 대한 정정을 요청한 경우, 정정을 완료하기 전까지 해당 개인정보를 이용 또는 제공하지 않습니다.</li>
                 <li>서비스 이용에 필요한 최소한의 정보 제공에 동의하지 않을 경우, 회원 가입 및 동기화 서비스 이용이 제한될 수 있습니다.</li>
             </ol>
 
-            <h3>제6조 (개인정보 보호책임자 및 연락처)</h3>
+            <h3>제7조 (개인정보 보호책임자 및 연락처)</h3>
             <p>회사는 사용자의 개인정보를 보호하고 관련 불만을 처리하기 위해 아래와 같이 연락처를 운영하고 있습니다.</p>
             <ul>
                 <li><strong>담당 부서</strong>: BKSoft 운영팀</li>
@@ -167,7 +179,7 @@
             </ul>
 
             <div class="footer">
-                공고 일자: 2024년 4월 2일 | 시행 일자: 2024년 4월 2일
+                공고 일자: 2024년 4월 2일 | 개정 일자: 2026년 8월 17일
             </div>
         </div>
 
@@ -184,12 +196,15 @@
                     is managed by Apple/Google, not the Company).</li>
                 <li><strong>Automatically Collected</strong>: Device ID, Device model, OS version, access logs, and
                     usage statistics.</li>
+                <li><strong>Health & Activity Data (Optional)</strong>: Steps, Sleep duration and analysis, Active Calories Burned, Hydration, and Physical Activity Recognition.
+                    <br><em>* Accessed and collected via Android <strong>Health Connect</strong> API only after explicit user permission.</em></li>
             </ol>
 
             <h3>Article 2 (Purpose of Collection)</h3>
             <ol>
                 <li><strong>Service Management</strong>: Member identification, data synchronization, and customer
                     support.</li>
+                <li><strong>Habit Routine Tracking & Statistics</strong>: Automatically tracking completion of daily user-defined routines (e.g., daily steps goal, sleep tracking, water intake, active workout calories) and displaying progress statistics and charts.</li>
                 <li><strong>Premium Benefits</strong>: Verification of subscription status and purchase restoration.
                 </li>
                 <li><strong>Security & Improvements</strong>: Prevention of abnormal use, bug analysis, and new feature
@@ -208,21 +223,30 @@
             </ul>
             <p>The use and transfer of raw or derived user data received from Google Workspace APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
 
-            <h3>Article 4 (Retention and Destruction)</h3>
+            <h3>Article 4 (Health Data Processing & Limited Use Policy)</h3>
+            <p>The Company applies strict security and privacy standards to protect your health data:</p>
+            <ol>
+                <li><strong>Local Storage Only</strong>: Health data obtained via Health Connect is processed and stored <strong>solely on the user's local device storage (SQLite)</strong>. It is never uploaded to or stored on the Company's external servers.</li>
+                <li><strong>Prohibition of Third-Party Sharing & Advertising</strong>: The Company never sells, leases, or transfers health data to third parties, nor does it use health data for advertising, marketing, or profiling.</li>
+                <li><strong>Permission Revocation & Deletion</strong>: Users can revoke access permissions at any time via <code>Device Settings > Security & Privacy > Health Connect</code>, or delete stored routine history within the app.</li>
+                <li><strong>Health Connect Limited Use Statement</strong>: <strong>CatchNotes' use of information received from Health Connect will adhere to the <a href="https://support.google.com/googleplay/android-developer/answer/9888379" target="_blank">Health Connect Permissions policy</a>, including the Limited Use requirements.</strong></li>
+            </ol>
+
+            <h3>Article 5 (Retention and Destruction)</h3>
             <p>The Company destroys personal information without delay upon membership withdrawal, except for payment
                 records required to be kept by law (e.g., E-commerce Act).</p>
 
-            <h3>Article 5 (User Rights)</h3>
+            <h3>Article 6 (User Rights)</h3>
             <p>Users can check, modify their information, or request account deletion at any time via in-app settings.
             </p>
 
-            <h3>Article 6 (Contact Information)</h3>
+            <h3>Article 7 (Contact Information)</h3>
             <ul>
                 <li><strong>Email</strong>: <a href="mailto:ezupsoft@gmail.com">ezupsoft@gmail.com</a></li>
             </ul>
 
             <div class="footer">
-                Effective Date: April 2, 2024
+                Effective Date: April 2, 2024 | Revised Date: August 17, 2026
             </div>
         </div>
     </div>
