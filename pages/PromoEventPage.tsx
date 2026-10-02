@@ -1,30 +1,61 @@
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 import { getApp } from 'firebase/app';
 import { getAuth, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { getFunctions, httpsCallable } from 'firebase/functions';
 
 export const PromoEventPage: React.FC = () => {
   const { t } = useLanguage();
+  const { user: authUser, login: authLogin } = useAuth();
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [userEmail, setUserEmail] = useState('');
+  const [targetEmail, setTargetEmail] = useState('');
   const [expiryDate, setExpiryDate] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handleClaim = async () => {
+  const executeClaim = async (email: string) => {
+    const app = getApp();
+    const functions = getFunctions(app, 'asia-northeast3'); // Seoul region
+    const claimPromoPremium = httpsCallable(functions, 'claimPromoPremium');
+    const apiResponse = await claimPromoPremium() as any;
+
+    if (apiResponse.data && apiResponse.data.success) {
+      setTargetEmail(email);
+      const rawExpiry = apiResponse.data.expiresAt;
+      if (rawExpiry) {
+        const expDate = new Date(rawExpiry);
+        setExpiryDate(`${expDate.getFullYear()}년 ${expDate.getMonth() + 1}월 ${expDate.getDate()}일`);
+      } else {
+        setExpiryDate("등록일로부터 60일간");
+      }
+      setStatus('success');
+    } else {
+      throw new Error(apiResponse.data?.message || "시크릿 쿠폰 등록 처리에 실패했습니다.");
+    }
+  };
+
+  const handleClaim = async (forceSwitchAccount: boolean = false) => {
     setStatus('loading');
     setErrorMsg('');
 
     try {
-      // Get the initialized Firebase app
       const app = getApp();
       const auth = getAuth(app);
-      const functions = getFunctions(app, 'asia-northeast3'); // Seoul region
 
+      // 이미 상단에서 로그인되어 있고 계정 변경을 강제하지 않는 경우 -> 팝업 없이 즉시 쿠폰 발급!
+      if (auth.currentUser && auth.currentUser.email && !forceSwitchAccount) {
+        await executeClaim(auth.currentUser.email);
+        return;
+      }
+
+      // 비로그인이거나 다른 계정으로 등록을 원하는 경우 -> 팝업 로그인 후 발급
       const provider = new GoogleAuthProvider();
       provider.addScope('profile');
       provider.addScope('email');
+      if (forceSwitchAccount) {
+        provider.setCustomParameters({ prompt: 'select_account' });
+      }
 
       const result = await signInWithPopup(auth, provider);
       const user = result.user;
@@ -33,22 +64,7 @@ export const PromoEventPage: React.FC = () => {
         throw new Error("구글 로그인 정보에서 이메일을 읽어올 수 없습니다.");
       }
 
-      const claimPromoPremium = httpsCallable(functions, 'claimPromoPremium');
-      const apiResponse = await claimPromoPremium() as any;
-
-      if (apiResponse.data && apiResponse.data.success) {
-        setUserEmail(user.email);
-        const rawExpiry = apiResponse.data.expiresAt;
-        if (rawExpiry) {
-          const expDate = new Date(rawExpiry);
-          setExpiryDate(`${expDate.getFullYear()}년 ${expDate.getMonth() + 1}월 ${expDate.getDate()}일`);
-        } else {
-          setExpiryDate("등록일로부터 60일간");
-        }
-        setStatus('success');
-      } else {
-        throw new Error(apiResponse.data?.message || "시크릿 쿠폰 등록 처리에 실패했습니다.");
-      }
+      await executeClaim(user.email);
     } catch (error: any) {
       console.error("시크릿 쿠폰 등록 에러:", error);
       let msg = "쿠폰 등록 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
@@ -121,17 +137,60 @@ export const PromoEventPage: React.FC = () => {
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-white">시크릿 쿠폰 즉시 활성화</h2>
                 <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
-                  사용 중이시거나 사용할 구글 계정으로 연동하시면 해당 계정에 2개월 PRO 이용 권한이 즉시 적용됩니다.
+                  구글 계정을 연동하시면 해당 계정에 2개월 PRO 이용 권한이 즉시 지급됩니다.
                 </p>
               </div>
-              
-              <button 
-                onClick={handleClaim}
-                className="w-full max-w-md h-16 bg-white text-slate-950 hover:bg-slate-100 font-extrabold rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl hover:-translate-y-0.5 text-base sm:text-lg cursor-pointer group"
-              >
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo" className="w-6 h-6 group-hover:scale-105 transition-transform" />
-                <span>구글 계정으로 시크릿 쿠폰 등록</span>
-              </button>
+
+              {authUser ? (
+                /* 이미 상단에서 로그인되어 있는 경우 */
+                <div className="w-full max-w-md space-y-4">
+                  <div className="w-full bg-white/5 border border-purple-500/30 rounded-2xl p-4 flex items-center justify-between text-left">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <img src={authUser.avatar} alt={authUser.name} className="w-10 h-10 rounded-full border-2 border-[#6C5CE7] flex-shrink-0" />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <p className="text-white font-extrabold text-sm truncate">{authUser.name}</p>
+                          <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-full ${authUser.isPremium ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' : 'bg-slate-800 text-slate-400'}`}>
+                            {authUser.isPremium ? 'PRO 적용중' : '일반 회원'}
+                          </span>
+                        </div>
+                        <p className="text-slate-400 text-xs truncate">{authUser.email}</p>
+                      </div>
+                    </div>
+                    <button 
+                      onClick={() => handleClaim(true)} 
+                      className="text-xs text-purple-300 hover:text-purple-200 underline font-semibold flex-shrink-0 ml-2 cursor-pointer"
+                    >
+                      다른 계정
+                    </button>
+                  </div>
+
+                  {authUser.isPremium ? (
+                    <div className="w-full bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-5 text-center space-y-2">
+                      <p className="text-emerald-400 font-extrabold text-base">🎉 이미 PRO 시크릿 혜택이 적용되어 있습니다!</p>
+                      <p className="text-slate-300 text-xs">만료일: {authUser.expiresAt || '60일 이용중'}</p>
+                      <p className="text-slate-400 text-xs">캐치노트 앱에서 광고 없이 모든 프리미엄 기능을 즐겨보세요.</p>
+                    </div>
+                  ) : (
+                    <button 
+                      onClick={() => handleClaim(false)}
+                      className="w-full h-16 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl hover:-translate-y-0.5 text-base sm:text-lg cursor-pointer"
+                    >
+                      <Icon icon="solar:ticket-sale-bold" width="22" />
+                      <span>현재 계정으로 시크릿 쿠폰 즉시 등록</span>
+                    </button>
+                  )}
+                </div>
+              ) : (
+                /* 아직 비로그인 상태인 경우 */
+                <button 
+                  onClick={() => handleClaim(false)}
+                  className="w-full max-w-md h-16 bg-white text-slate-950 hover:bg-slate-100 font-extrabold rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl hover:-translate-y-0.5 text-base sm:text-lg cursor-pointer group"
+                >
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google logo" className="w-6 h-6 group-hover:scale-105 transition-transform" />
+                  <span>구글 계정으로 시크릿 쿠폰 등록</span>
+                </button>
+              )}
 
               {/* Safe Guarantee Notice */}
               <div className="w-full bg-purple-500/10 border border-purple-500/20 rounded-2xl p-5 flex gap-3.5 text-left">
@@ -188,7 +247,7 @@ export const PromoEventPage: React.FC = () => {
               <div className="w-full bg-white/5 border border-white/5 rounded-2xl p-5 text-sm space-y-3 text-left">
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400">등록 계정</span>
-                  <span className="text-slate-200 font-bold">{userEmail}</span>
+                  <span className="text-slate-200 font-bold">{targetEmail}</span>
                 </div>
                 <div className="h-px bg-white/10" />
                 <div className="flex justify-between items-center">

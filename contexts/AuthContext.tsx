@@ -2,7 +2,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { initializeApp } from 'firebase/app';
 import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from 'firebase/auth';
-import { getFirestore, doc, getDoc } from 'firebase/firestore';
+import { getFirestore, doc, onSnapshot } from 'firebase/firestore';
 import { User } from '../types';
 
 const firebaseConfig = {
@@ -32,44 +32,78 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        let isPremium = false;
-        let subscriptionPlan = 'free';
-        let expiresAtStr = null;
+    let unsubscribeDoc: (() => void) | null = null;
 
-        try {
-          const userDocRef = doc(db, "users", firebaseUser.uid);
-          const userDocSnap = await getDoc(userDocRef);
-          if (userDocSnap.exists()) {
-            const data = userDocSnap.data();
-            isPremium = !!data.isPremium;
+    const unsubscribeAuth = onAuthStateChanged(auth, (firebaseUser) => {
+      if (unsubscribeDoc) {
+        unsubscribeDoc();
+        unsubscribeDoc = null;
+      }
+
+      if (firebaseUser) {
+        setIsLoading(true);
+        const userDocRef = doc(db, "users", firebaseUser.uid);
+
+        unsubscribeDoc = onSnapshot(userDocRef, (docSnap) => {
+          let isPremium = false;
+          let subscriptionPlan = 'free';
+          let expiresAtStr: string | null = null;
+
+          if (docSnap.exists()) {
+            const data = docSnap.data();
             subscriptionPlan = data.subscriptionPlan || 'free';
+            
+            let isValidExpiry = false;
             if (data.expiresAt) {
-              const date = data.expiresAt.toDate ? data.expiresAt.toDate() : new Date(data.expiresAt);
-              expiresAtStr = date.toLocaleDateString();
+              const expDate = data.expiresAt.toDate ? data.expiresAt.toDate() : new Date(data.expiresAt);
+              isValidExpiry = expDate.getTime() > Date.now();
+              expiresAtStr = expDate.toLocaleDateString();
+            }
+
+            const hasActivePlan = subscriptionPlan === 'annual' || subscriptionPlan === 'monthly' || subscriptionPlan === 'lifetime';
+            const isManualPremium = data.isPremium === true || data.isPremium === 'true';
+
+            // 만료일이 남아있거나, 평생권이거나, 명시적으로 isPremium이 true인 경우 프리미엄(PRO)으로 인정
+            isPremium = isValidExpiry || subscriptionPlan === 'lifetime' || (isManualPremium && (data.expiresAt ? isValidExpiry : true));
+            
+            if (isPremium && subscriptionPlan === 'free') {
+              subscriptionPlan = 'annual';
             }
           }
-        } catch (error) {
-          console.error("Failed to fetch user premium info from Firestore:", error);
-        }
 
-        setUser({
-          id: firebaseUser.uid,
-          name: firebaseUser.displayName || 'User',
-          email: firebaseUser.email || '',
-          avatar: firebaseUser.photoURL || 'https://www.gravatar.com/avatar/?d=mp',
-          isPremium,
-          subscriptionPlan,
-          expiresAt: expiresAtStr
+          setUser({
+            id: firebaseUser.uid,
+            name: firebaseUser.displayName || 'User',
+            email: firebaseUser.email || '',
+            avatar: firebaseUser.photoURL || 'https://www.gravatar.com/avatar/?d=mp',
+            isPremium,
+            subscriptionPlan,
+            expiresAt: expiresAtStr
+          });
+          setIsLoading(false);
+        }, (error) => {
+          console.error("Failed to subscribe user premium info from Firestore:", error);
+          setUser({
+            id: firebaseUser.uid,
+            name: firebaseUser.displayName || 'User',
+            email: firebaseUser.email || '',
+            avatar: firebaseUser.photoURL || 'https://www.gravatar.com/avatar/?d=mp',
+            isPremium: false,
+            subscriptionPlan: 'free',
+            expiresAt: null
+          });
+          setIsLoading(false);
         });
       } else {
         setUser(null);
+        setIsLoading(false);
       }
-      setIsLoading(false);
     });
 
-    return () => unsubscribe();
+    return () => {
+      unsubscribeAuth();
+      if (unsubscribeDoc) unsubscribeDoc();
+    };
   }, []);
 
   const login = async () => {
