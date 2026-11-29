@@ -303,22 +303,22 @@ export const LiveHtmlPage: React.FC = () => {
                                 <div className="code-scroll-inner space-y-1 font-mono text-[11px]">
                                     <div><span className="text-purple-400">&lt;div</span> <span className="text-blue-300">class</span><span className="text-white">="</span><span className="text-amber-300">slide-container</span><span className="text-white">"&gt;</span></div>
                                     <div className="pl-4"><span className="text-purple-400">&lt;h1</span> <span className="text-blue-300">style</span><span className="text-white">="</span><span className="text-green-300">color:#6C5CE7</span><span className="text-white">"&gt;</span><span className="text-slate-300">Hello!</span><span className="text-purple-400">&lt;/h1&gt;</span></div>
-                                    <div className="pl-4"><span className="text-purple-400">&lt;p</span> <span className="text-blue-300">class</span><span className="text-white">="</span><span className="text-amber-300">desc</span><span className="text-white">"&gt;</span><span className="text-slate-300">실시간 편집</span><span className="text-purple-400">&lt;/p&gt;</span></div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;p</span> <span className="text-blue-300">class</span><span className="text-white">="</span><span className="text-amber-300">desc</span><span className="text-white">"&gt;</span><span className="text-slate-300">{t('html.bento_live_edit')}</span><span className="text-purple-400">&lt;/p&gt;</span></div>
                                     <div className="pl-4 text-slate-500">{`/* drag & drop enabled */`}</div>
                                     <div className="pl-4"><span className="text-purple-400">&lt;img</span> <span className="text-blue-300">src</span><span className="text-white">="logo.png"</span> <span className="text-blue-300">alt</span><span className="text-white">="BKSOFT" /&gt;</span></div>
-                                    <div className="pl-4"><span className="text-purple-400">&lt;button</span> <span className="text-blue-300">onclick</span><span className="text-white">="</span><span className="text-green-300">export()</span><span className="text-white">"&gt;</span><span className="text-slate-300">내보내기</span><span className="text-purple-400">&lt;/button&gt;</span></div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;button</span> <span className="text-blue-300">onclick</span><span className="text-white">="</span><span className="text-green-300">export()</span><span className="text-white">"&gt;</span><span className="text-slate-300">{t('html.bento_export_btn')}</span><span className="text-purple-400">&lt;/button&gt;</span></div>
                                     <div><span className="text-purple-400">&lt;/div&gt;</span></div>
                                     <div className="mt-2"><span className="text-slate-500">{`/* mirror above for scroll loop */`}</span></div>
                                     <div><span className="text-purple-400">&lt;div</span> <span className="text-blue-300">class</span><span className="text-white">="</span><span className="text-amber-300">slide-container</span><span className="text-white">"&gt;</span></div>
                                     <div className="pl-4"><span className="text-purple-400">&lt;h1</span><span className="text-white">&gt;</span><span className="text-slate-300">Hello!</span><span className="text-purple-400">&lt;/h1&gt;</span></div>
-                                    <div className="pl-4"><span className="text-purple-400">&lt;p&gt;</span><span className="text-slate-300">실시간 편집</span><span className="text-purple-400">&lt;/p&gt;</span></div>
+                                    <div className="pl-4"><span className="text-purple-400">&lt;p&gt;</span><span className="text-slate-300">{t('html.bento_live_edit')}</span><span className="text-purple-400">&lt;/p&gt;</span></div>
                                     <div><span className="text-purple-400">&lt;/div&gt;</span></div>
                                 </div>
                             </div>
                             <div className="px-5 pb-4 flex-shrink-0">
                                 <div className="inline-flex items-center gap-2 bg-slate-800 rounded-lg px-3 py-1.5">
                                     <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-                                    <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">실시간 렌더링</span>
+                                    <span className="text-[10px] font-black text-slate-300 uppercase tracking-widest">{t('html.bento_live_rendering')}</span>
                                     <span className="cursor-blink text-emerald-400 font-mono text-xs">|</span>
                                 </div>
                             </div>
@@ -344,7 +344,7 @@ export const LiveHtmlPage: React.FC = () => {
                                 <div>
                                     <p className="text-[10px] font-black text-rose-500 uppercase tracking-widest mb-1">Export</p>
                                     <h3 className="text-base font-black text-slate-800">{t('html.feat_3')}</h3>
-                                    <p className="text-slate-400 text-[11px] font-semibold mt-1">텍스트·레이아웃 살아있는 네이티브 PPTX</p>
+                                    <p className="text-slate-400 text-[11px] font-semibold mt-1">{t('html.bento_pptx_sub')}</p>
                                 </div>
                                 {/* Visual: stacked file icons */}
                                 <div className="relative w-16 h-14 flex-shrink-0">
@@ -366,7 +366,7 @@ export const LiveHtmlPage: React.FC = () => {
                                     <Icon icon="solar:hand-stars-bold" width="22" />
                                 </div>
                                 <h3 className="text-base font-black text-slate-800 mb-1">{t('html.feat_2')}</h3>
-                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">마우스 드래그만으로 파워포인트처럼</p>
+                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">{t('html.bento_nocode_sub')}</p>
                             </div>
                             {/* Visual: drag element simulation */}
                             <div className="relative h-10 mt-3 flex items-center gap-2">
@@ -385,8 +385,8 @@ export const LiveHtmlPage: React.FC = () => {
                                 <div className="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center text-amber-500 mb-3 group-hover:scale-110 transition-transform duration-300">
                                     <Icon icon="solar:text-bold" width="22" />
                                 </div>
-                                <h3 className="text-base font-black text-slate-800 mb-1">더블클릭 텍스트 편집</h3>
-                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">화면의 글자를 바로 클릭해 수정</p>
+                                <h3 className="text-base font-black text-slate-800 mb-1">{t('html.bento_dblclick_title')}</h3>
+                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">{t('html.bento_dblclick_sub')}</p>
                             </div>
                             {/* Visual: editable text line */}
                             <div className="mt-3 space-y-1.5">
@@ -410,9 +410,9 @@ export const LiveHtmlPage: React.FC = () => {
                                 </div>
                                 <h3 className="text-2xl md:text-4xl font-black text-slate-900 mb-3 tracking-tighter">{t('html.start_btn')}</h3>
                                 <div className="flex gap-2 mb-6 flex-wrap justify-center">
-                                    <span className="px-3 py-1 bg-purple-50 text-purple-700 text-xs font-black rounded-full border border-purple-100">🎨 노코드 편집</span>
-                                    <span className="px-3 py-1 bg-slate-50 text-slate-600 text-xs font-black rounded-full border border-slate-100">⚡ 실시간 렌더링</span>
-                                    <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-black rounded-full border border-emerald-100">✓ 무료 시작</span>
+                                    <span className="px-3 py-1 bg-purple-50 text-purple-700 text-xs font-black rounded-full border border-purple-100">🎨 {t('html.bento_pill_nocode')}</span>
+                                    <span className="px-3 py-1 bg-slate-50 text-slate-600 text-xs font-black rounded-full border border-slate-100">⚡ {t('html.bento_live_rendering')}</span>
+                                    <span className="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-black rounded-full border border-emerald-100">✓ {t('html.bento_pill_free')}</span>
                                 </div>
                                 <Link to="/live-html/app">
                                     <Button size="lg" className="!bg-[#6C5CE7] !text-white px-10 py-4 text-lg font-black rounded-[1.2rem] gap-3 shadow-xl hover:scale-105 transition-all duration-300">
@@ -429,7 +429,7 @@ export const LiveHtmlPage: React.FC = () => {
                                     <Icon icon="solar:scanner-bold" width="22" />
                                 </div>
                                 <h3 className="text-base font-black text-slate-800 mb-1">{t('html.feat_4')}</h3>
-                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">이미지 속 텍스트를 AI가 자동 추출</p>
+                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">{t('html.bento_ocr_sub')}</p>
                             </div>
                             {/* Visual: scanner animation */}
                             <div className="w-full h-8 border-2 border-emerald-100 bg-emerald-50/50 rounded-md relative overflow-hidden flex items-center justify-center mt-3">
@@ -445,7 +445,7 @@ export const LiveHtmlPage: React.FC = () => {
                                     <Icon icon="solar:chart-bold" width="22" />
                                 </div>
                                 <h3 className="text-base font-black text-slate-800 mb-1">{t('html.feat_5')}</h3>
-                                <p className="text-slate-400 text-[11px] font-semibold">막대·선·파이 차트 삽입</p>
+                                <p className="text-slate-400 text-[11px] font-semibold">{t('html.bento_chart_sub')}</p>
                             </div>
                             {/* Visual: mini bar chart */}
                             <div className="flex items-end gap-1.5 h-10 mt-3 px-1">
@@ -463,8 +463,8 @@ export const LiveHtmlPage: React.FC = () => {
                                     <Icon icon="solar:gallery-add-bold" width="22" />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-800">이미지·도형 추가</h3>
-                                    <p className="text-[10px] font-bold text-slate-400">클릭 한 번으로 삽입</p>
+                                    <h3 className="text-base font-black text-slate-800">{t('html.bento_media_title')}</h3>
+                                    <p className="text-[10px] font-bold text-slate-400">{t('html.bento_media_sub')}</p>
                                 </div>
                             </div>
                             {/* Visual: shape palette */}
@@ -483,8 +483,8 @@ export const LiveHtmlPage: React.FC = () => {
                                 <div className="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-300 mb-3 group-hover:scale-110 transition-transform duration-300">
                                     <Icon icon="solar:eye-bold" width="22" />
                                 </div>
-                                <h3 className="text-base font-black text-white mb-1">실시간 미리보기</h3>
-                                <p className="text-slate-400 text-[11px] font-semibold">코드 수정 즉시 화면 반영</p>
+                                <h3 className="text-base font-black text-white mb-1">{t('html.bento_preview_title')}</h3>
+                                <p className="text-slate-400 text-[11px] font-semibold">{t('html.bento_preview_sub')}</p>
                             </div>
                             <div className="flex gap-1.5 mt-3 relative z-10">
                                 <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 text-[9px] font-black rounded-md">Live</span>
@@ -499,8 +499,8 @@ export const LiveHtmlPage: React.FC = () => {
                                     <Icon icon="solar:copy-bold" width="22" />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-black text-slate-800">다중 슬라이드 관리</h3>
-                                    <p className="text-[10px] font-bold text-slate-400">무제한 페이지 추가·삭제·순서 변경</p>
+                                    <h3 className="text-base font-black text-slate-800">{t('html.bento_slides_title')}</h3>
+                                    <p className="text-[10px] font-bold text-slate-400">{t('html.bento_slides_sub')}</p>
                                 </div>
                             </div>
                             {/* Visual: slide thumbnails */}
@@ -527,8 +527,8 @@ export const LiveHtmlPage: React.FC = () => {
                                 <p className="text-emerald-100 text-[11px] font-semibold leading-snug">{t('html.feat_6_desc')}</p>
                             </div>
                             <div className="flex gap-1.5 mt-3 relative z-10">
-                                <span className="px-2 py-0.5 bg-white/20 text-white text-[9px] font-black rounded-md">서버 업로드 없음</span>
-                                <span className="px-2 py-0.5 bg-white/20 text-white text-[9px] font-black rounded-md">100% 로컬</span>
+                                <span className="px-2 py-0.5 bg-white/20 text-white text-[9px] font-black rounded-md">{t('html.bento_no_upload')}</span>
+                                <span className="px-2 py-0.5 bg-white/20 text-white text-[9px] font-black rounded-md">{t('html.bento_local_100')}</span>
                             </div>
                         </Link>
 
@@ -599,7 +599,7 @@ export const LiveHtmlPage: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="text-lg font-black text-slate-100 mb-0.5">0ms Real-Time</div>
-                                        <p className="text-slate-400 text-xs">최신 하드웨어 가속 웹 표준 렌더링 엔진</p>
+                                        <p className="text-slate-400 text-xs">{t('html.spec_realtime_desc')}</p>
                                     </div>
                                 </div>
 
@@ -609,7 +609,7 @@ export const LiveHtmlPage: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="text-lg font-black text-slate-100 mb-0.5">Up to 99.8%</div>
-                                        <p className="text-slate-400 text-xs">AI OCR 고정밀도 이미지 문자 추출</p>
+                                        <p className="text-slate-400 text-xs">{t('html.spec_ocr_desc')}</p>
                                     </div>
                                 </div>
 
@@ -619,7 +619,7 @@ export const LiveHtmlPage: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="text-lg font-black text-slate-100 mb-0.5">100% Client-Side</div>
-                                        <p className="text-slate-400 text-xs">브라우저 내 샌드박스 독립 실행 보안</p>
+                                        <p className="text-slate-400 text-xs">{t('html.spec_client_desc')}</p>
                                     </div>
                                 </div>
                             </div>

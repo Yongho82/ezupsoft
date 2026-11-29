@@ -226,7 +226,7 @@ export const LivePdfPage: React.FC = () => {
                                     </div>
                                     <h3 className="text-lg font-black text-slate-800 leading-tight tracking-tight">{t('pdf.bento.merge')}</h3>
                                 </div>
-                                <p className="text-slate-500 text-xs font-semibold leading-relaxed">여러 PDF 파일을 순서대로 하나의 문서로 손쉽게 합칩니다.</p>
+                                <p className="text-slate-500 text-xs font-semibold leading-relaxed">{t('pdf.bento_merge_desc')}</p>
                             </div>
                             {/* Visual: Merging file cards */}
                             <div className="relative h-16 w-full flex items-center justify-center mt-3">
@@ -250,7 +250,7 @@ export const LivePdfPage: React.FC = () => {
                                     <Icon icon="solar:clapperboard-edit-bold" width="22" />
                                 </div>
                                 <h3 className="text-base font-black text-slate-800 leading-tight mb-1">{t('pdf.bento.office_to_pdf')}</h3>
-                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">Word·Excel·PPTX 완벽 변환</p>
+                                <p className="text-slate-400 text-[11px] font-semibold leading-snug">{t('pdf.bento_office_sub')}</p>
                             </div>
                             {/* Visual: Format badges floating */}
                             <div className="flex gap-1.5 mt-3">
@@ -264,7 +264,7 @@ export const LivePdfPage: React.FC = () => {
                         <Link to="/live-pdf/app?tool=split" className="bento-card col-span-2 md:col-span-4 bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex items-center justify-between group cursor-pointer overflow-hidden">
                             <div className="flex-1 max-w-[58%]">
                                 <h3 className="text-lg font-black text-slate-800 mb-2">{t('pdf.bento.split')}</h3>
-                                <p className="text-slate-500 text-xs font-semibold leading-relaxed mb-3">필요한 페이지 범위만 골라 분할하거나 각 페이지를 개별 파일로 즉시 저장합니다.</p>
+                                <p className="text-slate-500 text-xs font-semibold leading-relaxed mb-3">{t('pdf.bento_split_desc')}</p>
                                 <span className="text-[#00CEC9] text-[10px] font-black uppercase tracking-widest">{t('pdf.bento.precision_split')} →</span>
                             </div>
                             {/* Visual: Splitting document cards */}
@@ -286,14 +286,14 @@ export const LivePdfPage: React.FC = () => {
                             <div className="flex justify-between items-start">
                                 <div>
                                     <h3 className="text-base font-black text-slate-800 uppercase tracking-tight">{t('pdf.bento.compress')}</h3>
-                                    <p className="text-slate-400 text-[11px] font-semibold mt-1">품질 손실 없이 파일 최적화</p>
+                                    <p className="text-slate-400 text-[11px] font-semibold mt-1">{t('pdf.bento_compress_sub')}</p>
                                 </div>
                                 <span className="px-2 py-0.5 bg-rose-50 text-rose-500 text-[10px] font-black rounded-full border border-rose-100">-75%</span>
                             </div>
                             {/* Visual: Animated compress bars */}
                             <div className="flex items-end gap-2 h-16 mt-3 px-1">
                                 <div className="flex-1 flex flex-col justify-end h-full">
-                                    <div className="text-[8px] font-black text-slate-400 text-center mb-1">원본</div>
+                                    <div className="text-[8px] font-black text-slate-400 text-center mb-1">{t('pdf.bento_before')}</div>
                                     <div className="w-full bg-slate-100 rounded-md overflow-hidden" style={{ height: '75%' }}>
                                         <div className="w-full h-full bg-gradient-to-t from-slate-300 to-slate-200 rounded-md"></div>
                                     </div>
@@ -302,7 +302,7 @@ export const LivePdfPage: React.FC = () => {
                                     <Icon icon="solar:arrow-right-linear" width="14" className="group-hover:text-[#00CEC9] transition-colors" />
                                 </div>
                                 <div className="flex-1 flex flex-col justify-end h-full">
-                                    <div className="text-[8px] font-black text-cyan-500 text-center mb-1">압축 후</div>
+                                    <div className="text-[8px] font-black text-cyan-500 text-center mb-1">{t('pdf.bento_after')}</div>
                                     <div className="w-full bg-slate-100 rounded-md overflow-hidden" style={{ height: '75%' }}>
                                         <div className="compress-bar-after w-full bg-gradient-to-t from-[#00CEC9] to-teal-300 rounded-md shadow-[0_0_8px_rgba(0,206,201,0.4)]"></div>
                                     </div>
@@ -316,14 +316,14 @@ export const LivePdfPage: React.FC = () => {
                             <Link to="/live-pdf/app?tool=convert&sub=pdfToWord" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-center relative overflow-hidden">
                                 <div className="relative z-10">
                                     <p className="text-[10px] font-black text-cyan-600 uppercase tracking-widest mb-1">{t('pdf.bento.reverse')}</p>
-                                    <h3 className="text-base font-black text-slate-800 leading-tight">PDF → Word<br />변환</h3>
+                                    <h3 className="text-base font-black text-slate-800 leading-tight">{t('pdf.bento_pdf_to_word')}</h3>
                                 </div>
                                 <Icon icon="solar:file-right-bold" className="absolute right-2 bottom-2 text-slate-100 group-hover:text-cyan-50 transition-colors" width="56" />
                             </Link>
                             <Link to="/live-pdf/app?tool=convert&sub=wordToPdf" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-center relative overflow-hidden">
                                 <div className="relative z-10">
                                     <p className="text-[10px] font-black text-amber-600 uppercase tracking-widest mb-1">Office → PDF</p>
-                                    <h3 className="text-base font-black text-slate-800 leading-tight">오피스 →<br />PDF 변환</h3>
+                                    <h3 className="text-base font-black text-slate-800 leading-tight">{t('pdf.bento_office_convert')}</h3>
                                 </div>
                                 <Icon icon="solar:file-left-bold" className="absolute right-2 bottom-2 text-slate-100 group-hover:text-amber-50 transition-colors" width="56" />
                             </Link>
@@ -347,9 +347,9 @@ export const LivePdfPage: React.FC = () => {
 
                                 {/* Stat badges */}
                                 <div className="flex gap-2 mb-4 flex-wrap justify-center">
-                                    <span className="px-2.5 py-1 bg-cyan-50 text-cyan-700 text-[11px] font-black rounded-full border border-cyan-100">🔒 100% 로컬 처리</span>
-                                    <span className="px-2.5 py-1 bg-slate-50 text-slate-600 text-[11px] font-black rounded-full border border-slate-100">⚡ 서버 저장 없음</span>
-                                    <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-black rounded-full border border-emerald-100">✓ 브라우저에서 즉시</span>
+                                    <span className="px-2.5 py-1 bg-cyan-50 text-cyan-700 text-[11px] font-black rounded-full border border-cyan-100">🔒 {t('pdf.bento_pill_local')}</span>
+                                    <span className="px-2.5 py-1 bg-slate-50 text-slate-600 text-[11px] font-black rounded-full border border-slate-100">⚡ {t('pdf.bento_pill_noserver')}</span>
+                                    <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-black rounded-full border border-emerald-100">✓ {t('pdf.bento_pill_instant')}</span>
                                 </div>
 
                                 <p className="text-slate-500 text-xs md:text-sm mb-5 font-medium max-w-md leading-relaxed">{t('pdf.security_promise')}</p>
@@ -377,7 +377,7 @@ export const LivePdfPage: React.FC = () => {
                                     </div>
                                     <div className="h-2 w-12 bg-slate-100 rounded-sm"></div>
                                 </div>
-                                <h3 className="text-base font-black text-slate-800 uppercase mt-2">PDF 편집</h3>
+                                <h3 className="text-base font-black text-slate-800 uppercase mt-2">{t('pdf.bento_edit_label')}</h3>
                             </Link>
                             <Link to="/live-pdf/app?tool=edit" className="bento-card bg-white rounded-[2rem] p-6 shadow-sm border border-slate-200/60 flex-1 group cursor-pointer flex flex-col justify-between overflow-hidden">
                                 <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Text &amp; Shape</div>
@@ -456,7 +456,7 @@ export const LivePdfPage: React.FC = () => {
                                 <Icon icon="solar:waterdrops-bold" width="22" />
                             </div>
                             <h3 className="text-base font-black text-slate-800 uppercase tracking-tight">{t('pdf.bento.watermark')}</h3>
-                            <p className="text-[10px] font-semibold text-slate-400">투명도·글자·위치 자유 설정</p>
+                            <p className="text-[10px] font-semibold text-slate-400">{t('pdf.bento_watermark_sub')}</p>
                             {/* Visual: Watermark text overlay */}
                             <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
                                 <span className="text-slate-900 font-black text-3xl tracking-widest uppercase rotate-[20deg] opacity-[0.04] group-hover:opacity-[0.09] transition-opacity duration-500">EZUP</span>
@@ -533,7 +533,7 @@ export const LivePdfPage: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="text-lg font-black text-slate-100 mb-0.5">AES-256 Bit</div>
-                                        <p className="text-slate-400 text-xs">보안 표준 규격 브라우저 오프라인 암호화</p>
+                                        <p className="text-slate-400 text-xs">{t('pdf.spec_aes_desc')}</p>
                                     </div>
                                 </div>
 
@@ -543,7 +543,7 @@ export const LivePdfPage: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="text-lg font-black text-slate-100 mb-0.5">0% Zero Storage</div>
-                                        <p className="text-slate-400 text-xs">외부 원격 서버 전송 없는 완전한 로컬 처리</p>
+                                        <p className="text-slate-400 text-xs">{t('pdf.spec_zero_desc')}</p>
                                     </div>
                                 </div>
 

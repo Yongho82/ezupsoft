@@ -60,6 +60,7 @@ const Header: React.FC = () => {
     { code: 'en', label: 'English' },
     { code: 'ja', label: '日本語' },
     { code: 'zh', label: '简体中文' },
+    { code: 'zh-TW', label: '繁體中文' },
     { code: 'es', label: 'Español' },
     { code: 'fr', label: 'Français' },
     { code: 'de', label: 'Deutsch' },
@@ -225,20 +226,20 @@ const Header: React.FC = () => {
                   {/* Premium subscription info */}
                   <div className="border-t border-slate-200 pt-3 flex flex-col gap-2">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-slate-500 font-bold">멤버십 상태</span>
+                      <span className="text-slate-500 font-bold">{t('auth.membership_status')}</span>
                       <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-tight ${
                         user.isPremium 
                           ? 'bg-[#6C5CE7]/10 text-[#6C5CE7] border border-[#6C5CE7]/20' 
                           : 'bg-slate-200 text-slate-500'
                       }`}>
-                        {user.isPremium ? (user.subscriptionPlan === 'lifetime' ? '평생 PRO 회원' : 'PRO 멤버십') : '일반 회원'}
+                        {user.isPremium ? (user.subscriptionPlan === 'lifetime' ? t('auth.pro_lifetime') : t('auth.pro_member')) : t('auth.free_member')}
                       </span>
                     </div>
                     {user.isPremium && (
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-slate-500 font-bold">프리미엄 기한</span>
+                        <span className="text-slate-500 font-bold">{t('auth.premium_expiry')}</span>
                         <span className="text-slate-800 font-black">
-                          {user.expiresAt ? user.expiresAt : (user.subscriptionPlan === 'lifetime' ? '제한 없음 (평생 소장)' : '제한 없음')}
+                          {user.expiresAt ? user.expiresAt : (user.subscriptionPlan === 'lifetime' ? t('auth.unlimited_lifetime') : t('auth.unlimited'))}
                         </span>
                       </div>
                     )}
@@ -319,20 +320,20 @@ const Header: React.FC = () => {
 
               <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 space-y-4 mb-5 relative z-10">
                 <div className="flex justify-between items-center text-sm sm:text-base">
-                  <span className="text-slate-500 font-bold">멤버십 등급</span>
+                  <span className="text-slate-500 font-bold">{t('auth.membership_tier')}</span>
                   <span className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-black tracking-tight ${
                     user.isPremium 
                       ? 'bg-[#6C5CE7]/10 text-[#6C5CE7] border border-[#6C5CE7]/20' 
                       : 'bg-slate-200 text-slate-500'
                   }`}>
-                    {user.isPremium ? (user.subscriptionPlan === 'lifetime' ? '평생 PRO 회원' : 'PRO 멤버십') : '일반 회원'}
+                    {user.isPremium ? (user.subscriptionPlan === 'lifetime' ? t('auth.pro_lifetime') : t('auth.pro_member')) : t('auth.free_member')}
                   </span>
                 </div>
                 <div className="h-px bg-slate-200/60" />
                 <div className="flex justify-between items-center text-sm sm:text-base">
-                  <span className="text-slate-500 font-bold">프리미엄 기한</span>
+                  <span className="text-slate-500 font-bold">{t('auth.premium_expiry')}</span>
                   <span className="text-slate-800 font-black">
-                    {user.expiresAt ? user.expiresAt : (user.subscriptionPlan === 'lifetime' ? '제한 없음 (평생 소장)' : '제한 없음')}
+                    {user.expiresAt ? user.expiresAt : (user.subscriptionPlan === 'lifetime' ? t('auth.unlimited_lifetime') : t('auth.unlimited'))}
                   </span>
                 </div>
               </div>
@@ -345,13 +346,13 @@ const Header: React.FC = () => {
                   }} 
                   className="flex-1 py-3 bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border border-red-100 rounded-xl font-bold text-sm transition-all"
                 >
-                  로그아웃
+                  {t('auth.logout')}
                 </button>
                 <button 
                   onClick={() => setIsProfileModalOpen(false)} 
                   className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 rounded-xl font-bold text-sm transition-all"
                 >
-                  닫기
+                  {t('auth.close')}
                 </button>
               </div>
             </div>

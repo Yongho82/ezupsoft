@@ -1,5 +1,5 @@
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Language } from '../types';
 import { translations } from '../i18n';
 
@@ -16,13 +16,17 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const getInitialLanguage = (): Language => {
     // Check if we have a saved preference first
     const savedLang = localStorage.getItem('ezup_language') as Language;
-    if (savedLang && ['en', 'ko', 'ja', 'zh', 'es', 'fr', 'de'].includes(savedLang)) {
+    const supportedLanguages: Language[] = ['en', 'ko', 'ja', 'zh', 'zh-TW', 'es', 'fr', 'de'];
+    if (savedLang && supportedLanguages.includes(savedLang)) {
       return savedLang;
     }
 
-    const browserLang = navigator.language.split('-')[0].toLowerCase();
-    const supportedLanguages: Language[] = ['en', 'ko', 'ja', 'zh', 'es', 'fr', 'de'];
+    const navLang = (navigator.language || 'en').toLowerCase();
+    if (navLang.startsWith('zh-tw') || navLang.startsWith('zh-hk') || navLang.startsWith('zh-mo') || navLang.startsWith('zh-hant')) {
+      return 'zh-TW';
+    }
 
+    const browserLang = navLang.split('-')[0].toLowerCase();
     if (supportedLanguages.includes(browserLang as Language)) {
       return browserLang as Language;
     }
@@ -32,9 +36,15 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   const [language, setLanguageState] = useState<Language>(getInitialLanguage);
 
+  useEffect(() => {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
+  }, [language]);
+
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem('ezup_language', lang);
+    localStorage.setItem('ezup_policy_lang', lang === 'zh' ? 'zh-CN' : lang);
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
 
     // Notify all iframes on the page about the language change
     const iframes = document.getElementsByTagName('iframe');

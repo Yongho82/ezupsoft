@@ -1,267 +1,279 @@
 <!DOCTYPE html>
-<html lang="ko">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>캐치노트 개인정보 처리방침 | CatchNotes Privacy Policy</title>
-    <style>
-        :root {
-            --primary-color: #4a90e2;
-            --text-color: #333;
-            --bg-color: #f9f9f9;
-            --container-bg: #fff;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--container-bg);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-        }
-
-        h1 {
-            color: var(--primary-color);
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-            margin-top: 0;
-        }
-
-        h2 {
-            font-size: 1.5em;
-            margin-top: 30px;
-            color: #444;
-            border-left: 4px solid var(--primary-color);
-            padding-left: 15px;
-        }
-
-        h3 {
-            font-size: 1.2em;
-            margin-top: 25px;
-            color: #555;
-        }
-
-        p,
-        li {
-            font-size: 1em;
-            margin-bottom: 10px;
-        }
-
-        .version-switcher {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            background: #eee;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9em;
-            transition: all 0.2s;
-        }
-
-        .btn.active {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        .section-en {
-            display: none;
-            border-top: 1px dashed #ccc;
-            margin-top: 50px;
-            padding-top: 30px;
-        }
-
-        .footer {
-            margin-top: 40px;
-            font-size: 0.9em;
-            color: #888;
-            text-align: center;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catch Notes (캐치노트) - Privacy Policy</title>
+  <meta name="description" content="Official Privacy Policy for Catch Notes (com.bksoft.catchnotes) in 8 languages. Operated by BK Soft Inc. (dev@bksw.co.kr)." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eef2ff;
+      --accent-text: #1e3a8a;
+      --chip-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans TC", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    .navlinks a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .navlinks a.active { color: var(--accent-text); }
+    .langs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-bg); color: var(--accent-text); border-color: #c7d2fe;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 28px 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.3; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    h2 { font-size: 16.5px; margin: 22px 0 8px; color: var(--text); }
+    p, li { font-size: 14.5px; color: #334155; }
+    ul { padding-left: 20px; margin: 8px 0 12px; }
+    .contact-box {
+      margin-top: 24px; padding: 16px; border-radius: 14px; background: var(--chip-bg);
+      font-size: 14px;
+    }
+    a.mail { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+  </style>
 </head>
-
 <body>
-
-    <div class="container">
-        <div class="version-switcher">
-            <button class="btn active" onclick="showLang('ko')">한국어</button>
-            <button class="btn" onclick="showLang('en')">English</button>
-        </div>
-
-        <div id="lang-ko">
-            <h1>캐치노트 개인정보 처리방침</h1>
-            <p><strong>BKSoft</strong>(이하 "회사")는 사용자의 개인정보를 소중히 다루며, 『개인정보 보호법』 및 관련 법령을 준수하기 위해 다음과 같은 처리방침을 수립하여
-                공지합니다. 본 방침은 사용자가 <strong>캐치노트(CatchNotes)</strong> 서비스를 안심하고 이용할 수 있도록 회사가 수집하는 정보와 그 이용 목적, 보안 조치 등을
-                투명하게 공개하는 것을 목적으로 합니다.</p>
-
-            <h3>제1조 (수집하는 개인정보 항목)</h3>
-            <p>회사는 원활한 서비스 제공 및 사용자 식별, 건강 루틴 관리를 위해 아래와 같은 정보를 수집 및 접근할 수 있습니다.</p>
-            <ul>
-                <li><strong>로그인 시 (필수)</strong>: 이메일 주소, 이름(닉네임), 프로필 사진 (Google 로그인 등 소셜 로그인 연동 시 제공되는 정보)</li>
-                <li><strong>구독 및 유료 결제 시</strong>: 결제 여부, 기간, 영수증 번호 (단, 신용카드 번호 등 민감한 결제 정보는 Apple/Google 스토어에서 직접 관리하며
-                    회사는 이를 수집하거나 저장하지 않음)</li>
-                <li><strong>서비스 이용 과정 (자동 수집)</strong>: 기기 고유 번호(Device ID), 기기 모델명, OS 버전, 접속 로그, 서비스 이용 통계, 광고
-                    식별자(ADID/IDFA)</li>
-                <li><strong>건강 및 활동 데이터 (Health Data - 선택)</strong>: 걸음 수(Steps), 수면 시간 및 분석 데이터(Sleep), 활동 소모 칼로리(Active Calories Burned), 수분 섭취량(Hydration), 신체 활동 인식(Activity Recognition)
-                    <br><em>※ 해당 데이터는 안드로이드 <strong>Health Connect(헬스 커넥트)</strong> API 및 기기 센서를 통해 사용자가 명시적으로 권한을 승인한 경우에만 접근 및 수집됩니다.</em></li>
-            </ul>
-
-            <h3>제2조 (개인정보의 수집 및 이용 목적)</h3>
-            <p>회사는 수집한 정보를 다음의 목적을 위해 활용합니다.</p>
-            <ol>
-                <li><strong>서비스 제공 및 관리</strong>: 회원 가입 및 식별, 기기간 데이터 동기화, 고객 문의 응대</li>
-                <li><strong>건강 루틴 자동 체크 및 통계 제공</strong>: 사용자가 등록한 일일 루틴(걸음 수, 수면, 물 마시기, 운동 칼로리 목표)의 달성 여부를 헬스 커넥트 데이터와 연동하여 자동으로 완료 체크하고, 개인별 달성 통계 및 차트를 제공</li>
-                <li><strong>프리미엄 혜택 제공</strong>: 유료 구독 상태 확인, 구매 복원 처리 및 프리미엄 기능 활성화</li>
-                <li><strong>서비스 개선 및 보안</strong>: 비정상적 이용 행위 방지, 앱 오류 분석 및 신규 기능 개발을 위한 통계 활용</li>
-            </ol>
-
-            <h3>제3조 (제3자에게 제공 및 위탁)</h3>
-            <p>회사는 원활한 서비스 운영을 위해 다음과 같은 글로벌 전문 업체에 데이터를 위탁하여 처리하며, 해당 업체들은 각자의 보안 규정에 따라 데이터를 엄격히 보호합니다.</p>
-            <ul>
-                <li><strong>Google Firebase</strong>: 사용자 인증(Auth), 실시간 데이터베이스 연동, 앱 로그 분석 및 푸시 알림 전송</li>
-                <li><strong>Google Drive</strong>: <strong>사용자의 개인 Google Drive 공간을 활용한 노트 및 미디어 데이터(이미지, 오디오 등)의 클라우드
-                        동기화 및 백업 서비스 제공</strong> (회사는 사용자의 드라이브에 저장된 데이터 원본을 직접 수집하거나 열람하지 않으며, 사용자의 통제하에 데이터가 전송됨)</li>
-                <li><strong>RevenueCat</strong>: 인앱 결제 영수증 검증 및 구독 상태 관리</li>
-                <li><strong>Google Play Store / Apple App Store</strong>: 인앱 결제 처리 및 앱 배포 관리</li>
-            </ul>
-            <p>Google Workspace API로부터 수신한 원본 또는 파생된 사용자 데이터의 사용 및 전송은 제한적 사용(Limited Use) 요구사항을 포함한 Google API 서비스 사용자 데이터 정책을 준수합니다.</p>
-
-            <h3>제4조 (건강 데이터(Health Data)의 처리 및 보호 정책)</h3>
-            <p>회사는 사용자의 민감한 건강 데이터를 철저히 보호하기 위해 다음과 같은 엄격한 보안 방침을 적용합니다.</p>
-            <ol>
-                <li><strong>로컬 저장 원칙</strong>: 헬스 커넥트를 통해 연동된 건강 데이터는 <strong>사용자의 기기 내부 로컬 저장소(SQLite)에만 안전하게 저장</strong>되며, 회사의 외부 서버로 전송되거나 보관되지 않습니다.</li>
-                <li><strong>제3자 제공 및 광고 활용 절대 금지</strong>: 회사는 사용자의 건강 데이터를 제3자에게 판매, 대여, 전송하거나 맞춤형 광고, 마케팅, 신용 평가 등의 목적으로 절대 사용하지 않습니다.</li>
-                <li><strong>권한 철회 및 데이터 삭제</strong>: 사용자는 언제든지 스마트폰의 <code>설정 > 보안 및 개인정보 보호 > Health Connect</code> 메뉴에서 건강 데이터 접근 권한을 철회할 수 있으며, 앱 내에서 루틴 기록을 삭제하여 기기에 저장된 데이터를 즉시 파기할 수 있습니다.</li>
-                <li><strong>Health Connect 정책 준수 선언</strong>: <strong>캐치노트(CatchNotes)의 헬스 커넥트(Health Connect)로부터 수신된 정보의 사용 및 다른 앱으로의 전송은 제한적 사용 요구사항(Limited Use requirements)을 포함한 <a href="https://support.google.com/googleplay/android-developer/answer/9888379" target="_blank">Google Health Connect 권한 정책</a>을 엄격히 준수합니다.</strong></li>
-            </ol>
-
-            <h3>제5조 (개인정보의 보유 및 파기)</h3>
-            <ol>
-                <li>회사는 회원 탈퇴 시 사용자의 개인정보를 지체 없이 파기하는 것을 원칙으로 합니다.</li>
-                <li>단, 관련 법령(전자상거래법 등)에 따라 보존할 필요가 있는 결제 증빙 정보(영수증 기록 등)는 해당 법령에서 정한 기간 동안 보관한 후 파기합니다.</li>
-                <li>파기 시에는 전자적 파일 형태의 정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 삭제합니다.</li>
-            </ol>
-
-            <h3>제6조 (사용자의 권리 및 거부권)</h3>
-            <ol>
-                <li>사용자는 언제든지 앱 내 설정을 통해 본인의 개인정보를 확인 및 수정하거나, 계정 탈퇴를 통해 개인정보 제공 동의를 철회할 수 있습니다.</li>
-                <li>사용자가 개인정보의 오류에 대한 정정을 요청한 경우, 정정을 완료하기 전까지 해당 개인정보를 이용 또는 제공하지 않습니다.</li>
-                <li>서비스 이용에 필요한 최소한의 정보 제공에 동의하지 않을 경우, 회원 가입 및 동기화 서비스 이용이 제한될 수 있습니다.</li>
-            </ol>
-
-            <h3>제7조 (개인정보 보호책임자 및 연락처)</h3>
-            <p>회사는 사용자의 개인정보를 보호하고 관련 불만을 처리하기 위해 아래와 같이 연락처를 운영하고 있습니다.</p>
-            <ul>
-                <li><strong>담당 부서</strong>: BKSoft 운영팀</li>
-                <li><strong>이메일</strong>: <a href="mailto:ezupsoft@gmail.com">support@ezupsoft.com</a></li>
-                <li><strong>문의 방법</strong>: 앱 내 '피드백/문의' 메뉴 또는 상기 이메일</li>
-            </ul>
-
-            <div class="footer">
-                공고 일자: 2024년 4월 2일 | 개정 일자: 2026년 8월 17일
-            </div>
-        </div>
-
-        <div id="lang-en" style="display:none;">
-            <h1>Catch Notes Privacy Policy</h1>
-            <p><strong>BKSoft</strong> (hereinafter referring to as "the Company") values the privacy of our users and
-                establishes this Privacy Policy to comply with relevant laws and regulations.</p>
-
-            <h3>Article 1 (Collected Information)</h3>
-            <ol>
-                <li><strong>At Login</strong>: Email address, Name/Nickname, Profile picture (via Google or other social
-                    logins).</li>
-                <li><strong>At Purchase</strong>: Subscription status, period, receipt number (Detailed credit card info
-                    is managed by Apple/Google, not the Company).</li>
-                <li><strong>Automatically Collected</strong>: Device ID, Device model, OS version, access logs, and
-                    usage statistics.</li>
-                <li><strong>Health & Activity Data (Optional)</strong>: Steps, Sleep duration and analysis, Active Calories Burned, Hydration, and Physical Activity Recognition.
-                    <br><em>* Accessed and collected via Android <strong>Health Connect</strong> API only after explicit user permission.</em></li>
-            </ol>
-
-            <h3>Article 2 (Purpose of Collection)</h3>
-            <ol>
-                <li><strong>Service Management</strong>: Member identification, data synchronization, and customer
-                    support.</li>
-                <li><strong>Habit Routine Tracking & Statistics</strong>: Automatically tracking completion of daily user-defined routines (e.g., daily steps goal, sleep tracking, water intake, active workout calories) and displaying progress statistics and charts.</li>
-                <li><strong>Premium Benefits</strong>: Verification of subscription status and purchase restoration.
-                </li>
-                <li><strong>Security & Improvements</strong>: Prevention of abnormal use, bug analysis, and new feature
-                    development.</li>
-            </ol>
-
-            <h3>Article 3 (Third-Party Services & Entrustment)</h3>
-            <p>To provide seamless services, the Company utilizes the following third-party services:</p>
-            <ul>
-                <li><strong>Google Firebase</strong>: Authentication, real-time database, and app log analysis.</li>
-                <li><strong>Google Drive</strong>: <strong>Synchronization and backup of user notes and media (images,
-                        audio) to the user's personal Google Drive.</strong> (The Company does not collect or access the
-                    original data stored in your private drive).</li>
-                <li><strong>RevenueCat</strong>: Management of in-app purchase receipts and subscription status.</li>
-                <li><strong>Google Play / Apple App Store</strong>: Payment processing and app distribution.</li>
-            </ul>
-            <p>The use and transfer of raw or derived user data received from Google Workspace APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
-
-            <h3>Article 4 (Health Data Processing & Limited Use Policy)</h3>
-            <p>The Company applies strict security and privacy standards to protect your health data:</p>
-            <ol>
-                <li><strong>Local Storage Only</strong>: Health data obtained via Health Connect is processed and stored <strong>solely on the user's local device storage (SQLite)</strong>. It is never uploaded to or stored on the Company's external servers.</li>
-                <li><strong>Prohibition of Third-Party Sharing & Advertising</strong>: The Company never sells, leases, or transfers health data to third parties, nor does it use health data for advertising, marketing, or profiling.</li>
-                <li><strong>Permission Revocation & Deletion</strong>: Users can revoke access permissions at any time via <code>Device Settings > Security & Privacy > Health Connect</code>, or delete stored routine history within the app.</li>
-                <li><strong>Health Connect Limited Use Statement</strong>: <strong>CatchNotes' use of information received from Health Connect will adhere to the <a href="https://support.google.com/googleplay/android-developer/answer/9888379" target="_blank">Health Connect Permissions policy</a>, including the Limited Use requirements.</strong></li>
-            </ol>
-
-            <h3>Article 5 (Retention and Destruction)</h3>
-            <p>The Company destroys personal information without delay upon membership withdrawal, except for payment
-                records required to be kept by law (e.g., E-commerce Act).</p>
-
-            <h3>Article 6 (User Rights)</h3>
-            <p>Users can check, modify their information, or request account deletion at any time via in-app settings.
-            </p>
-
-            <h3>Article 7 (Contact Information)</h3>
-            <ul>
-                <li><strong>Email</strong>: <a href="mailto:ezupsoft@gmail.com">ezupsoft@gmail.com</a></li>
-            </ul>
-
-            <div class="footer">
-                Effective Date: April 2, 2024 | Revised Date: August 17, 2026
-            </div>
-        </div>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="https://ezupsoft.com/">Catch Notes · EZUP</a>
+      <nav class="navlinks">
+        <a class="active" href="./privacy.html" id="nav-privacy">Privacy Policy</a>
+        <a href="./terms.html" id="nav-terms">Terms &amp; Refund Policy</a>
+        <a href="https://ezupsoft.com/contact" id="nav-contact">Contact</a>
+      </nav>
     </div>
 
-    <script>
-        function showLang(lang) {
-            document.getElementById('lang-ko').style.display = lang === 'ko' ? 'block' : 'none';
-            document.getElementById('lang-en').style.display = lang === 'en' ? 'block' : 'none';
+    <div class="langs" id="lang-bar">
+      <button class="lang-btn" data-lang="ko">한국어</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
+      <button class="lang-btn" data-lang="zh-TW">繁體中文 (台灣)</button>
+      <button class="lang-btn" data-lang="zh-CN">简体中文</button>
+      <button class="lang-btn" data-lang="es">Español</button>
+      <button class="lang-btn" data-lang="fr">Français</button>
+      <button class="lang-btn" data-lang="de">Deutsch</button>
+    </div>
 
-            const btns = document.querySelectorAll('.btn');
-            btns[0].classList.toggle('active', lang === 'ko');
-            btns[1].classList.toggle('active', lang === 'en');
-        }
-    </script>
+    <main class="card" id="policy-root">
+      <!-- Static SEO / crawler default content (rendered immediately without JS) -->
+      <h1>Catch Notes Privacy Policy (개인정보처리방침)</h1>
+      <div class="meta">App: Catch Notes (com.bksoft.catchnotes) · Operator: BK Soft Inc. (EZUP) · Updated: 2026-11-29 · Contact: dev@bksw.co.kr</div>
+      <p>BK Soft Inc. ("we", "our") respects your privacy and handles personal data transparently in compliance with Korea PIPA, EU/UK GDPR, CCPA, and Google Play policies.</p>
+      <h2>1. Local-First Data Storage</h2>
+      <p>Notes, diaries, memos, routines, schedules, coupons, and locked vault entries are primarily stored locally on your device. We do not collect or sell your private diary content.</p>
+      <h2>2. Optional Cloud Sync &amp; Account</h2>
+      <p>If you choose to sign in, Firebase Authentication processes your email/Google account identifier and Cloud Firestore stores subscription/credit balance metadata. Optional cloud backup uses your personal Google Drive (AppData) with your explicit consent.</p>
+      <h2>3. Subscriptions, Payments &amp; Ads</h2>
+      <p>In-app purchases and subscriptions are processed by Google Play Billing and managed via RevenueCat without storing raw credit card numbers. Ad-supported versions use Google AdMob (with GDPR consent for EEA/UK users).</p>
+      <h2>4. Permissions</h2>
+      <ul>
+        <li>Camera / Photos / Media: Attach photos, scan barcodes/coupons, OCR extraction.</li>
+        <li>Location (Optional): Record current weather/address stamps inside diary or chat notes.</li>
+        <li>Microphone (Optional): Voice memo recording.</li>
+        <li>Calendar / Notifications / Biometrics: Device calendar sync, scheduled reminders, and app/vault PIN or biometric lock.</li>
+      </ul>
+      <h2>5. Data Deletion &amp; Contact</h2>
+      <p>You can delete your account and cloud metadata in App Settings or by emailing <a class="mail" href="mailto:dev@bksw.co.kr">dev@bksw.co.kr</a>.</p>
+    </main>
+  </div>
 
+  <script>
+    const PRIVACY_I18N = {
+      ko: {
+        navPrivacy: "개인정보처리방침",
+        navTerms: "이용약관 및 환불규정",
+        navContact: "문의하기",
+        title: "캐치노트(Catch Notes) 개인정보처리방침",
+        meta: "대상 앱: 캐치노트 (com.bksoft.catchnotes) · 운영사: BK Soft Inc. (EZUP) · 시행일: 2026-11-29 · 문의: dev@bksw.co.kr",
+        sections: [
+          ["1. 총칙 및 로컬 우선 저장 원칙", "BK Soft Inc.(이하 '회사')는 이용자의 개인정보를 소중히 보호하며 개인정보보호법(PIPA), 유럽 GDPR, 미국 CCPA 및 Google Play 정책을 준수합니다. 캐치노트의 다이어리, 메모, 노트, 루틴, 투두, 쿠폰지갑, 비밀보관함 데이터는 원칙적으로 이용자의 기기 내부(로컬 DB)에 저장되며 회사가 임의로 열람·수집·판매하지 않습니다."],
+          ["2. 수집·처리하는 정보 및 목적", "① 회원가입 및 로그인 시(선택): Firebase Authentication을 통해 이메일, UID, 프로필 기본 정보를 처리하며, Cloud Firestore에 구독 등급·AI 크레딧 잔액·백업 메타데이터를 보관합니다.\n② 클라우드 백업(선택): 이용자가 직접 구글 드라이브 백업을 활성화한 경우에만 이용자 본인의 Google Drive 앱 전용 공간에 백업 파일이 저장됩니다.\n③ 인앱 결제 및 구독 관리: Google Play 결제 및 RevenueCat을 통해 구매 영수증 검증과 프리미엄 권한 부여만 수행하며, 신용카드 번호 등 금융정보는 회사가 직접 저장하지 않습니다.\n④ 광고 및 오류 분석: 무료 버전의 광고 제공을 위해 Google AdMob(유럽 EEA/영국 이용자 대상 GDPR 동의 포함) 및 앱 안정성 개선을 위한 Firebase Crashlytics 비식별 오류 로그를 활용할 수 있습니다."],
+          ["3. 선택적 접근 권한 안내", "권한을 허용하지 않아도 기본 노트·다이어리 기능은 이용할 수 있습니다.\n• 카메라 / 사진 및 미디어: 사진 첨부, 쿠폰 바코드 스캔, 이미지 글자 추출(OCR)\n• 위치(선택): 다이어리·채팅노트 작성 시 현재 날씨 및 위치 태그 기록\n• 마이크(선택): 음성 메모 녹음\n• 캘린더 / 알림 / 생체인증: 기기 캘린더 연동, 일정·루틴 푸시 알림, 앱/비밀보관함 잠금 해제"],
+          ["4. 보유 기간 및 삭제·탈퇴 요청", "로컬 데이터는 앱 삭제 시 즉시 파기되며, 클라우드 계정(회원정보·크레딧·백업 기록)은 앱 내 회원탈퇴 메뉴 또는 고객센터(dev@bksw.co.kr) 요청 시 지체 없이 파기합니다. 단, 전자상거래 등 법령상 보존 의무가 있는 결제 기록은 관련 법령 기간 동안 보관 후 파기합니다."],
+          ["5. 개인정보 보호책임자 및 문의처", "운영사: BK Soft Inc. (EZUP) · 이메일: dev@bksw.co.kr\n개인정보 열람, 정정, 삭제 및 처리 정지 요구는 위 이메일로 언제든 접수하실 수 있습니다."]
+        ]
+      },
+      en: {
+        navPrivacy: "Privacy Policy",
+        navTerms: "Terms & Refund Policy",
+        navContact: "Contact",
+        title: "Catch Notes Privacy Policy",
+        meta: "App: Catch Notes (com.bksoft.catchnotes) · Operator: BK Soft Inc. (EZUP) · Effective: 2026-11-29 · Contact: dev@bksw.co.kr",
+        sections: [
+          ["1. Overview & Local-First Privacy", "BK Soft Inc. ('we', 'our') respects your privacy and complies with applicable privacy laws including PIPA, EU/UK GDPR, California CCPA, and Google Play policies. Notes, diaries, memos, routines, tasks, coupons, and locked vault items are stored locally on your device by default. We never sell your personal data or read your private notes."],
+          ["2. Data Processed & Purpose", "• Optional Sign-In & Cloud Metadata: When you sign in, Firebase Authentication processes your email/Google UID, and Cloud Firestore stores entitlement, AI credit balance, and sync metadata.\n• Optional Google Drive Backup: When explicitly enabled, encrypted/packaged backups are stored inside your own Google Drive account.\n• Purchases & Subscriptions: Google Play Billing and RevenueCat verify purchase receipts and manage entitlements. We do not collect or store raw payment card numbers.\n• Ads & Diagnostics: Free tiers may use Google AdMob (with GDPR consent prompts in EEA/UK) and Firebase Crashlytics for anonymous crash diagnostics."],
+          ["3. Optional Device Permissions", "Core note-taking works without granting optional permissions:\n• Camera / Photos: Photo attachments, coupon barcode scanning, OCR.\n• Location (Optional): Weather and location stamps in diary/chat entries.\n• Microphone (Optional): Voice memo recording.\n• Calendar / Notifications / Biometrics: Native calendar sync, reminders, and PIN/biometric vault protection."],
+          ["4. Retention & Data Deletion", "Local data is removed when you uninstall the app or delete notes. You may request account and server metadata deletion anytime inside the app or by emailing dev@bksw.co.kr. Statutory transaction logs are retained only as required by law."],
+          ["5. Contact Us", "Operator: BK Soft Inc. (EZUP)\nEmail: dev@bksw.co.kr"]
+        ]
+      },
+      ja: {
+        navPrivacy: "プライバシーポリシー",
+        navTerms: "利用規約・返金ポリシー",
+        navContact: "お問い合わせ",
+        title: "Catch Notes（キャッチノート）プライバシーポリシー",
+        meta: "対象アプリ: Catch Notes (com.bksoft.catchnotes) · 運営: BK Soft Inc. (EZUP) · 改定日: 2026-11-29 · 連絡先: dev@bksw.co.kr",
+        sections: [
+          ["1. 基本方針（ローカル優先保存）", "BK Soft Inc.（以下「当社」）は個人情報保護法、GDPR、CCPAおよびGoogle Playポリシーを遵守します。日記・メモ・ノート・ルーティン・クーポン・秘密保管庫のデータは原則として端末内（ローカル）に保存され、当社が内容を閲覧・第三者販売することはありません。"],
+          ["2. 取得する情報と利用目的", "• ログイン情報（任意）: Firebase Authenticationによりメールアドレス/UIDを処理し、Cloud Firestoreでサブスクリプション権限やAIクレジット残高を管理します。\n• Googleドライブバックアップ（任意）: ユーザーが有効化した場合のみ、ご自身のGoogleドライブへバックアップされます。\n• 課金・サブスクリプション: Google Play課金およびRevenueCatで決済検証のみ行い、カード番号は保存しません。\n• 広告・障害解析: 無料版ではGoogle AdMobおよびFirebase Crashlyticsによる匿名クラッシュ解析を利用する場合があります。"],
+          ["3. 端末のアクセス権限", "• カメラ/写真: 写真添付、バーコード読取、OCR文字抽出\n• 位置情報（任意）: 天気や場所スタンプの記録\n• マイク（任意）: ボイスメモ録音\n• カレンダー/通知/生体認証: 端末カレンダー同期、リマインダー、パスコード・生体ロック"],
+          ["4. 保存期間・削除請求", "端末内データは削除やアンインストールで消去されます。アカウントおよびクラウドデータの削除はアプリ内設定または dev@bksw.co.kr 宛てにご連絡ください。"],
+          ["5. お問い合わせ窓口", "運営: BK Soft Inc. (EZUP) · Email: dev@bksw.co.kr"]
+        ]
+      },
+      "zh-TW": {
+        navPrivacy: "隱私權政策",
+        navTerms: "服務條款與退款規定",
+        navContact: "聯絡我們",
+        title: "Catch Notes 隱私權政策",
+        meta: "應用程式: Catch Notes (com.bksoft.catchnotes) · 營運方: BK Soft Inc. (EZUP) · 生效日: 2026-11-29 · 聯絡信箱: dev@bksw.co.kr",
+        sections: [
+          ["1. 總則與本機優先儲存原則", "BK Soft Inc.（以下簡稱「本公司」）重視您的隱私並遵守相關個資法規及 Google Play 政策。您的日記、筆記、備忘錄、習慣、待辦事項、優惠券與私密保險箱資料預設皆儲存在您的裝置本機內，本公司不會窺探或出售您的私人內容。"],
+          ["2. 蒐集之資訊與用途", "• 選用登入與雲端狀態：使用登入功能時，透過 Firebase Authentication 處理您的 Email/UID，並於 Cloud Firestore 儲存訂閱狀態與 AI 點數餘額。\n• Google 雲端硬碟備份（選用）：僅在您手動開啟後，將備份儲存於您個人的 Google Drive 空間。\n• 付款與訂閱驗證：透過 Google Play 結帳與 RevenueCat 驗證購買憑證，本公司不儲存信用卡號等金融資訊。\n• 廣告與當機分析：免費版本可能使用 Google AdMob 廣告及 Firebase Crashlytics 匿名錯誤紀錄。"],
+          ["3. 裝置權限說明", "• 相機與相簿：插入照片、掃描條碼/優惠券、OCR 文字辨識。\n• 位置資訊（選用）：於日記中自動記錄天氣與地點標籤。\n• 麥克風（選用）：語音備忘錄錄音。\n• 行事曆／通知／生物辨識：同步系統行事曆、提醒通知與密碼/指紋鎖定保護。"],
+          ["4. 資料保留與刪除申請", "本機資料於移除應用程式後即刪除。如需刪除帳號與雲端中繼資料，可於應用程式設定申請或來信至 dev@bksw.co.kr。"],
+          ["5. 聯絡資訊", "營運方：BK Soft Inc. (EZUP) · Email：dev@bksw.co.kr"]
+        ]
+      },
+      "zh-CN": {
+        navPrivacy: "隐私政策",
+        navTerms: "服务条款与退款政策",
+        navContact: "联系我们",
+        title: "Catch Notes 隐私政策",
+        meta: "应用: Catch Notes (com.bksoft.catchnotes) · 运营方: BK Soft Inc. (EZUP) · 更新日期: 2026-11-29 · 联系邮箱: dev@bksw.co.kr",
+        sections: [
+          ["1. 总则与本地优先存储原则", "BK Soft Inc.（以下简称“我们”）尊重您的隐私并遵守相关数据保护法规与 Google Play 政策。您的日记、笔记、备忘录、习惯、待办及私密保险箱数据默认仅存储在您的设备本地，我们不会查看或出售您的私人内容。"],
+          ["2. 信息收集与用途", "• 登录与云端状态（可选）：通过 Firebase Authentication 处理邮箱/UID，并在 Cloud Firestore 中保存会员状态及 AI 点数余额。\n• Google 云端硬盘备份（可选）：仅在您主动启用后将备份保存至您个人的 Google Drive。\n• 支付与订阅管理：通过 Google Play 结算与 RevenueCat 验证购买凭证，不存储银行卡号。\n• 广告与崩溃分析：免费版本可能使用 Google AdMob 及 Firebase Crashlytics 匿名崩溃日志。"],
+          ["3. 设备权限说明", "• 相机与相册：照片附件、条码/优惠券扫描、OCR 文字提取。\n• 位置（可选）：记录日记中的天气和地点标签。\n• 麦克风（可选）：语音备忘录。\n• 日历/通知/生物识别：日历同步、提醒通知与隐私锁定。"],
+          ["4. 数据保留与删除", "卸载应用即清除本地数据。如需删除账号及云端记录，请在应用内操作或发送邮件至 dev@bksw.co.kr。"],
+          ["5. 联系方式", "运营方：BK Soft Inc. (EZUP) · 邮箱：dev@bksw.co.kr"]
+        ]
+      },
+      es: {
+        navPrivacy: "Política de Privacidad",
+        navTerms: "Términos y Reembolsos",
+        navContact: "Contacto",
+        title: "Política de Privacidad de Catch Notes",
+        meta: "App: Catch Notes (com.bksoft.catchnotes) · Operador: BK Soft Inc. (EZUP) · Vigente: 2026-11-29 · Contacto: dev@bksw.co.kr",
+        sections: [
+          ["1. Privacidad Local Primero", "BK Soft Inc. cumple con el RGPD europeo, CCPA, PIPA y las políticas de Google Play. Tus diarios, notas, rutinas, tareas y bóveda privada se almacenan localmente en tu dispositivo por defecto. Nunca vendemos tus datos ni leemos tus notas privadas."],
+          ["2. Datos Tratados y Finalidad", "• Inicio de sesión opcional: Firebase Authentication procesa tu correo/UID y Cloud Firestore guarda el estado de suscripción y créditos.\n• Copia en Google Drive (opcional): Solo si la activas, la copia se guarda en tu propio Google Drive.\n• Pagos y suscripciones: Gestionados por Google Play y RevenueCat sin almacenar tarjetas.\n• Anuncios y diagnósticos: La versión gratuita usa Google AdMob (con consentimiento RGPD en el EEE/Reino Unido) y Crashlytics anónimo."],
+          ["3. Permisos Opcionales", "• Cámara/Fotos: Adjuntar imágenes, escanear cupones, OCR.\n• Ubicación: Registrar clima y lugar en el diario.\n• Micrófono: Notas de voz.\n• Calendario / Notificaciones / Biometría: Sincronización de eventos, recordatorios y bloqueo privado."],
+          ["4. Eliminación de Datos", "Puedes eliminar tu cuenta desde la app o escribiendo a dev@bksw.co.kr."],
+          ["5. Contacto", "BK Soft Inc. (EZUP) · Email: dev@bksw.co.kr"]
+        ]
+      },
+      fr: {
+        navPrivacy: "Confidentialité",
+        navTerms: "Conditions & Remboursements",
+        navContact: "Contact",
+        title: "Politique de confidentialité de Catch Notes",
+        meta: "Application : Catch Notes (com.bksoft.catchnotes) · Éditeur : BK Soft Inc. (EZUP) · Date : 2026-11-29 · Contact : dev@bksw.co.kr",
+        sections: [
+          ["1. Principe Local-First", "BK Soft Inc. respecte le RGPD européen, la CCPA, la PIPA et les règles de Google Play. Vos journaux, notes, routines, tâches et coffre-fort privé sont stockés localement sur votre appareil par défaut. Nous ne vendons jamais vos données."],
+          ["2. Données traitées", "• Connexion facultative : Firebase Authentication gère votre e-mail/UID et Cloud Firestore conserve votre statut d'abonnement et crédits IA.\n• Sauvegarde Google Drive (facultative) : Enregistrée uniquement dans votre propre Google Drive sur activation.\n• Achats : Traités par Google Play et RevenueCat sans stockage de carte bancaire.\n• Publicités & diagnostics : La version gratuite utilise Google AdMob (avec recueil du consentement RGPD dans l'EEE/R.-U.) et Crashlytics anonyme."],
+          ["3. Autorisations facultatives", "• Appareil photo / Photos : Photos, scan de coupons, OCR.\n• Localisation : Météo et lieu du journal.\n• Microphone : Mémos vocaux.\n• Calendrier / Notifications / Biométrie : Synchronisation, rappels et verrouillage sécurisé."],
+          ["4. Suppression et droits RGPD", "Vous pouvez demander l'accès, la rectification ou la suppression de votre compte via l'application ou par e-mail à dev@bksw.co.kr."],
+          ["5. Contact", "BK Soft Inc. (EZUP) · E-mail : dev@bksw.co.kr"]
+        ]
+      },
+      de: {
+        navPrivacy: "Datenschutz",
+        navTerms: "AGB & Erstattung",
+        navContact: "Kontakt",
+        title: "Datenschutzerklärung für Catch Notes",
+        meta: "App: Catch Notes (com.bksoft.catchnotes) · Anbieter: BK Soft Inc. (EZUP) · Stand: 2026-11-29 · Kontakt: dev@bksw.co.kr",
+        sections: [
+          ["1. Lokale Speicherung an erster Stelle", "BK Soft Inc. hält die DSGVO (GDPR), CCPA, PIPA sowie Google-Play-Richtlinien ein. Tagebücher, Notizen, Routinen, Aufgaben und Tresordaten werden standardmäßig lokal auf Ihrem Gerät gespeichert. Wir verkaufen keine personenbezogenen Daten."],
+          ["2. Verarbeitete Daten & Zwecke", "• Optionale Anmeldung: Firebase Authentication verarbeitet E-Mail/UID; Cloud Firestore speichert Abo-Status und KI-Guthaben.\n• Optionales Google Drive Backup: Wird nur nach Ihrer Aktivierung in Ihrem eigenen Google Drive gespeichert.\n• Käufe & Abos: Abwicklung über Google Play und RevenueCat ohne Speicherung von Kartendaten.\n• Werbung & Fehleranalyse: Die kostenlose Version nutzt Google AdMob (inkl. DSGVO-Einwilligung im EWR/UK) sowie anonymisierte Crashlytics-Logs."],
+          ["3. Optionale Berechtigungen", "• Kamera/Fotos: Fotos anhängen, Gutschein-Barcodes scannen, OCR.\n• Standort: Wetter- und Ortsstempel im Tagebuch.\n• Mikrofon: Sprachnotizen.\n• Kalender / Benachrichtigungen / Biometrie: Terminsynchronisation, Erinnerungen und Tresorschutz."],
+          ["4. Löschung & DSGVO-Rechte", "Sie können Ihr Konto und Cloud-Metadaten jederzeit in der App oder per E-Mail an dev@bksw.co.kr löschen lassen."],
+          ["5. Kontakt", "BK Soft Inc. (EZUP) · E-Mail: dev@bksw.co.kr"]
+        ]
+      }
+    };
+
+    function resolveLang() {
+      const p = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("ezup_policy_lang") || navigator.language || "en";
+      const low = p.toLowerCase().replace("_", "-");
+      if (low.startsWith("zh-tw") || low.startsWith("zh-hk") || low.startsWith("zh-hant")) return "zh-TW";
+      if (low.startsWith("zh")) return "zh-CN";
+      const base = low.split("-")[0];
+      if (PRIVACY_I18N[base]) return base;
+      return "en";
+    }
+
+    function render(lang) {
+      const data = PRIVACY_I18N[lang] || PRIVACY_I18N.en;
+      localStorage.setItem("ezup_policy_lang", lang);
+      document.documentElement.lang = lang;
+      document.title = data.title;
+      document.getElementById("nav-privacy").textContent = data.navPrivacy;
+      document.getElementById("nav-terms").textContent = data.navTerms;
+      document.getElementById("nav-contact").textContent = data.navContact;
+      document.getElementById("nav-terms").href = "./terms.html?lang=" + encodeURIComponent(lang);
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      const root = document.getElementById("policy-root");
+      root.innerHTML = "";
+      const h1 = document.createElement("h1");
+      h1.textContent = data.title;
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = data.meta;
+      root.append(h1, meta);
+
+      data.sections.forEach(([heading, body]) => {
+        const h2 = document.createElement("h2");
+        h2.textContent = heading;
+        root.appendChild(h2);
+        body.split("\n").forEach((line) => {
+          const p = document.createElement("p");
+          p.textContent = line;
+          root.appendChild(p);
+        });
+      });
+
+      const box = document.createElement("div");
+      box.className = "contact-box";
+      box.innerHTML = 'Contact: <a class="mail" href="mailto:dev@bksw.co.kr">dev@bksw.co.kr</a> · <a class="mail" href="./terms.html?lang=' + encodeURIComponent(lang) + '">' + data.navTerms + '</a>';
+      root.appendChild(box);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => render(btn.dataset.lang));
+    });
+    render(resolveLang());
+  </script>
 </body>
-
 </html>

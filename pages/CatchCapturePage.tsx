@@ -475,7 +475,7 @@ export const CatchCapturePage: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="text-lg font-black text-slate-100 mb-0.5">60fps Low-Latency</div>
-                                        <p className="text-slate-400 text-xs">DXGI API 기반 초저지연 그래픽 엔진 캡처</p>
+                                        <p className="text-slate-400 text-xs">{t('catch.spec_fps_desc')}</p>
                                     </div>
                                 </div>
 
@@ -485,7 +485,7 @@ export const CatchCapturePage: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="text-lg font-black text-slate-100 mb-0.5">AI OCR Model</div>
-                                        <p className="text-slate-400 text-xs">인공지능 기반 드래그 영역 문자 즉시 추출</p>
+                                        <p className="text-slate-400 text-xs">{t('catch.spec_ocr_desc')}</p>
                                     </div>
                                 </div>
 
@@ -495,7 +495,7 @@ export const CatchCapturePage: React.FC = () => {
                                     </div>
                                     <div>
                                         <div className="text-lg font-black text-slate-100 mb-0.5">100% Offline</div>
-                                        <p className="text-slate-400 text-xs">보안 유출 없는 컴퓨터 내부 독립 연산</p>
+                                        <p className="text-slate-400 text-xs">{t('catch.spec_offline_desc')}</p>
                                     </div>
                                 </div>
                             </div>

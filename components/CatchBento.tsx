@@ -368,16 +368,16 @@ export const CatchBento: React.FC = () => {
 
                     <div className="flex-1 grid grid-cols-5 md:grid-cols-10 gap-2 bg-white/5 p-4 rounded-2xl border border-white/5 mt-4">
                         {[
-                            { icon: "solar:crop-minimalistic-bold", label: "Area" },
-                            { icon: "solar:clock-circle-bold", label: "Delay" },
-                            { icon: "solar:bolt-bold", label: "Instant" },
-                            { icon: "solar:layers-bold", label: "Multi" },
-                            { icon: "solar:maximize-bold", label: "Full" },
-                            { icon: "solar:target-bold", label: "Fixed" },
-                            { icon: "solar:monitor-bold", label: "Window" },
-                            { icon: "solar:widget-bold", label: "Element" },
-                            { icon: "solar:mouse-circle-bold", label: "Scroll" },
-                            { icon: "solar:album-bold", label: "OCR" }
+                            { icon: "solar:crop-minimalistic-bold", label: t('catch.bento.tool_area') },
+                            { icon: "solar:clock-circle-bold", label: t('catch.bento.tool_delay') },
+                            { icon: "solar:bolt-bold", label: t('catch.bento.tool_instant') },
+                            { icon: "solar:layers-bold", label: t('catch.bento.tool_multi') },
+                            { icon: "solar:maximize-bold", label: t('catch.bento.tool_full') },
+                            { icon: "solar:target-bold", label: t('catch.bento.tool_fixed') },
+                            { icon: "solar:monitor-bold", label: t('catch.bento.tool_window') },
+                            { icon: "solar:widget-bold", label: t('catch.bento.tool_element') },
+                            { icon: "solar:mouse-circle-bold", label: t('catch.bento.tool_scroll') },
+                            { icon: "solar:album-bold", label: t('catch.bento.tool_ocr') }
                         ].map((tool, i) => (
                             <div key={i} className="flex flex-col items-center gap-1.5 group/tool cursor-pointer min-w-0">
                                 <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-500 group-hover/tool:text-white group-hover/tool:bg-green-500/20 group-hover/tool:border-green-500/50 transition-all">

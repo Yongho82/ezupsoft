@@ -4,22 +4,14 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { CatchNotesCarousel } from '../components/CatchNotesCarousel';
 
 export const CatchNotesPage: React.FC = () => {
-    const { t, language } = useLanguage();
+    const { t } = useLanguage();
 
     const handleMicrosoftClick = () => {
-        if (language === 'ko') {
-            alert("빠른 시일 내에 오픈하도록 하겠습니다.");
-        } else {
-            alert("Coming soon! We will open it as soon as possible.");
-        }
+        alert(t('catch_notes.alert_ms'));
     };
 
     const handleAppleClick = () => {
-        if (language === 'ko') {
-            alert("현재 개발 중입니다. 빠른 시일 내에 오픈하도록 하겠습니다.");
-        } else {
-            alert("Currently under development. We will open it as soon as possible.");
-        }
+        alert(t('catch_notes.alert_apple'));
     };
 
     // Scroll-reveal observer
@@ -222,7 +214,7 @@ export const CatchNotesPage: React.FC = () => {
                                 </h2>
                             </div>
                             <p className="text-base text-[#3C1E1E]/70 leading-relaxed font-medium">
-                                목적에 맞춰 내 생각을 깔끔하게 분리 보관할 수 있고, 바탕화면 위젯을 통한 즉시 진입이 가능해 접근성이 극대화됩니다.
+                                {t('catch_notes.chat_sub_desc')}
                             </p>
                             
                             <div className="grid grid-cols-1 gap-5 pt-2">
@@ -230,23 +222,23 @@ export const CatchNotesPage: React.FC = () => {
                                     {
                                         icon: "solar:chat-round-like-bold-duotone",
                                         badge: "01",
-                                        title: "기록의 장벽을 허무는 메신저 인터페이스",
+                                        title: t('catch_notes.chat_item1_title'),
                                         sub: "Zero-Friction Chat UI",
-                                        desc: "무거운 백지 일기장 대신, 카카오톡처럼 나 자신과의 채팅방에 메시지를 툭 던지듯 기록하세요. 각 잡지 않아도 매일 기록하는 습관이 자연스럽게 만들어집니다."
+                                        desc: t('catch_notes.chat_item1_desc')
                                     },
                                     {
                                         icon: "solar:timeline-bold-duotone",
                                         badge: "02",
-                                        title: "시간대별 자동 타임라인 시각화",
+                                        title: t('catch_notes.chat_item2_title'),
                                         sub: "Auto-Timestamp Timeline",
-                                        desc: "기록마다 시각이 자동으로 타임스탬프로 태깅되어 하루의 흐름이 완성됩니다. 오늘 몇 시에 무슨 생각을 했는지 타임머신처럼 한눈에 복기할 수 있습니다."
+                                        desc: t('catch_notes.chat_item2_desc')
                                     },
                                     {
                                         icon: "solar:microphone-bold-duotone",
                                         badge: "03",
-                                        title: "음성 및 미디어 즉각 캡처",
+                                        title: t('catch_notes.chat_item3_title'),
                                         sub: "Instant Media & Audio Notes",
-                                        desc: "키보드가 번거로울 땐 음성 한 마디로, 눈에 담긴 순간은 사진으로 즉시 채팅창에 남기세요. 어떤 상황에서도 기록의 흐름을 놓치지 않습니다."
+                                        desc: t('catch_notes.chat_item3_desc')
                                     }
                                 
                                 ].map((item, i) => (
@@ -428,10 +420,10 @@ export const CatchNotesPage: React.FC = () => {
                             <Icon icon="solar:shield-check-bold-duotone" className="text-[#004ac6] text-5xl" />
                         </div>
                         <h2 className="text-2xl md:text-3xl font-black text-slate-900 leading-tight tracking-tight">
-                            철저한 개인정보 보호와 강력한 보안 시스템
+                            {t('catch_notes.sec_title')}
                         </h2>
                         <p className="text-lg text-slate-500 leading-relaxed font-medium">
-                            캐치노트는 사용자의 사생활을 최우선으로 생각합니다. 이중 보안 장치부터 금융권 수준의 암호화 기술까지 안전하게 기록을 보관하세요.
+                            {t('catch_notes.sec_desc')}
                         </p>
                     </div>
 
@@ -439,33 +431,33 @@ export const CatchNotesPage: React.FC = () => {
                     <div className="space-y-10">
                         <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                             <Icon icon="solar:user-speak-bold-duotone" className="text-[#004ac6] text-3xl" />
-                            <h3 className="text-2xl font-black text-slate-800">사용자 프라이버시 & 보안 기능 (UX)</h3>
+                            <h3 className="text-2xl font-black text-slate-800">{t('catch_notes.sec_ux_title')}</h3>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                             {[
                                 {
                                     icon: "solar:lock-password-bold-duotone",
                                     badgeBg: "bg-blue-600",
-                                    title: "앱 화면 잠금 (PIN/생체)",
-                                    desc: "PIN 번호 또는 지문, Face ID 등의 생체 인증으로 앱 진입을 차단하여 타인에게 기기를 빌려줘도 개인 기록을 완벽 보호합니다."
+                                    title: t('catch_notes.sec_ux_1_title'),
+                                    desc: t('catch_notes.sec_ux_1_desc')
                                 },
                                 {
                                     icon: "solar:hourglass-bold-duotone",
                                     badgeBg: "bg-emerald-500",
-                                    title: "스마트 자동 잠금",
-                                    desc: "앱을 켜두고 자리를 비우거나 백그라운드로 전환했을 때, 설정해 둔 대기 시간이 지나면 자동으로 세션을 즉시 잠급니다."
+                                    title: t('catch_notes.sec_ux_2_title'),
+                                    desc: t('catch_notes.sec_ux_2_desc')
                                 },
                                 {
                                     icon: "solar:lock-keyhole-bold",
                                     badgeBg: "bg-amber-500",
-                                    title: "개별 일기 비밀 잠금",
-                                    desc: "보이고 싶지 않은 민감한 일기는 이중 잠금하여 대시보드, 캘린더, 전체 검색 목록의 미리보기 본문까지 철저하게 숨깁니다."
+                                    title: t('catch_notes.sec_ux_3_title'),
+                                    desc: t('catch_notes.sec_ux_3_desc')
                                 },
                                 {
                                     icon: "solar:gallery-bold-duotone",
                                     badgeBg: "bg-purple-600",
-                                    title: "첨부파일 & 음성 보호",
-                                    desc: "비밀 일기 안에 첨부된 사진, 비디오, 녹음 파일 등 모든 미디어 자산도 일기 잠금 상태와 동기화되어 노출을 방어합니다."
+                                    title: t('catch_notes.sec_ux_4_title'),
+                                    desc: t('catch_notes.sec_ux_4_desc')
                                 }
                             ].map((item, i) => (
                                 <div key={i} data-anim="fade-up" data-delay={String(i * 100)} className="bg-white border border-slate-100 rounded-[2rem] p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full group">
@@ -490,31 +482,31 @@ export const CatchNotesPage: React.FC = () => {
                     <div className="space-y-12">
                         <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
                             <Icon icon="solar:cpu-bold-duotone" className="text-[#004ac6] text-3xl" />
-                            <h3 className="text-2xl font-black text-slate-800">캐치노트 5대 핵심 보안 기술</h3>
+                            <h3 className="text-2xl font-black text-slate-800">{t('catch_notes.sec_core_title')}</h3>
                         </div>
 
                         {/* Mobile view: Clean List/Grid */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:hidden">
                             {[
                                 {
-                                    title: "로컬 저장 (Local-First)",
-                                    desc: "일기, 할 일, 루틴 데이터는 일차적으로 기기 내부 SQLite DB에 저장되어 제조사나 외부 개발자조차 절대 접근할 수 없습니다."
+                                    title: t('catch_notes.sec_core_1_title'),
+                                    desc: t('catch_notes.sec_core_1_desc')
                                 },
                                 {
-                                    title: "개인 구글 드라이브 백업",
-                                    desc: "백업/동기화 시 개발사 서버가 아닌 사용자 본인의 비공개 구글 드라이브를 매개체로 활용하여 금융권 수준의 보안 전송을 보장합니다."
+                                    title: t('catch_notes.sec_core_2_title'),
+                                    desc: t('catch_notes.sec_core_2_desc')
                                 },
                                 {
-                                    title: "하드웨어 암호화 저장",
-                                    desc: "OS 기본 제공 보안 영역(Android Keystore, iOS Keychain)에 인증 정보와 세션 키를 보관하여 물리적 탈취로부터 안전합니다."
+                                    title: t('catch_notes.sec_core_3_title'),
+                                    desc: t('catch_notes.sec_core_3_desc')
                                 },
                                 {
-                                    title: "OS 수준 헬스 커넥트 연동",
-                                    desc: "걸음 수나 수면 등 민감 건강 지표를 동기화할 때 안드로이드 헬스 커넥트 샌드박스를 준수, 최소의 읽기 전용 권한만 기기 내 연산에 사용합니다."
+                                    title: t('catch_notes.sec_core_4_title'),
+                                    desc: t('catch_notes.sec_core_4_desc')
                                 },
                                 {
-                                    title: "Firebase 독립 보안 규칙",
-                                    desc: "엄격한 서버 사이드 보안 규칙(Security Rules)을 기반으로 로그인 사용자(UID)가 본인의 데이터 공간에만 접근 가능하도록 실시간 필터링합니다."
+                                    title: t('catch_notes.sec_core_5_title'),
+                                    desc: t('catch_notes.sec_core_5_desc')
                                 }
                             ].map((item, i) => (
                                 <div key={i} className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
@@ -598,12 +590,12 @@ export const CatchNotesPage: React.FC = () => {
                             {/* Left Text Block 1 (Local Storage) - Blue accent line */}
                             <div data-anim="fade-left" data-delay="100" className="absolute left-[5%] top-[15%] w-[290px] text-right space-y-2">
                                 <div className="flex items-center justify-end gap-2 mb-1">
-                                    <h4 className="text-[15px] font-black text-slate-800">로컬 저장 (Local-First)</h4>
+                                    <h4 className="text-[15px] font-black text-slate-800">{t('catch_notes.sec_core_1_title')}</h4>
                                     <span className="inline-block w-2 h-2 rounded-full bg-blue-600 flex-shrink-0" />
                                 </div>
                                 <div className="border-t border-blue-400/40 pt-2">
                                     <p className="text-slate-500 text-xs leading-relaxed font-medium">
-                                        일기, 할 일, 루틴 데이터는 일차적으로 기기 내부 SQLite DB에 저장되어 제조사나 외부 개발자조차 절대 접근할 수 없습니다.
+                                        {t('catch_notes.sec_core_1_desc')}
                                     </p>
                                 </div>
                             </div>
@@ -611,12 +603,12 @@ export const CatchNotesPage: React.FC = () => {
                             {/* Left Text Block 2 (Google Drive Sync) - Emerald accent line */}
                             <div data-anim="fade-left" data-delay="200" className="absolute left-[5%] bottom-[15%] w-[290px] text-right space-y-2">
                                 <div className="flex items-center justify-end gap-2 mb-1">
-                                    <h4 className="text-[15px] font-black text-slate-800">개인 구글 드라이브 백업</h4>
+                                    <h4 className="text-[15px] font-black text-slate-800">{t('catch_notes.sec_core_2_title')}</h4>
                                     <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
                                 </div>
                                 <div className="border-t border-emerald-400/40 pt-2">
                                     <p className="text-slate-500 text-xs leading-relaxed font-medium">
-                                        백업/동기화 시 개발사 서버가 아닌 사용자 본인의 비공개 구글 드라이브를 매개체로 활용하여 금융권 수준의 보안 전송을 보장합니다.
+                                        {t('catch_notes.sec_core_2_desc')}
                                     </p>
                                 </div>
                             </div>
@@ -625,11 +617,11 @@ export const CatchNotesPage: React.FC = () => {
                             <div data-anim="fade-right" data-delay="100" className="absolute right-[5%] top-[10%] w-[290px] text-left space-y-2">
                                 <div className="flex items-center gap-2 mb-1">
                                     <span className="inline-block w-2 h-2 rounded-full bg-purple-600 flex-shrink-0" />
-                                    <h4 className="text-[15px] font-black text-slate-800">하드웨어 암호화 저장</h4>
+                                    <h4 className="text-[15px] font-black text-slate-800">{t('catch_notes.sec_core_3_title')}</h4>
                                 </div>
                                 <div className="border-t border-purple-400/40 pt-2">
                                     <p className="text-slate-500 text-xs leading-relaxed font-medium">
-                                        OS 기본 제공 보안 영역(Android Keystore, iOS Keychain)에 인증 정보와 세션 키를 보관하여 물리적 탈취로부터 안전합니다.
+                                        {t('catch_notes.sec_core_3_desc')}
                                     </p>
                                 </div>
                             </div>
@@ -638,11 +630,11 @@ export const CatchNotesPage: React.FC = () => {
                             <div data-anim="fade-right" data-delay="200" className="absolute right-[4%] top-[40%] w-[290px] text-left space-y-2">
                                 <div className="flex items-center gap-2 mb-1">
                                     <span className="inline-block w-2 h-2 rounded-full bg-indigo-500 flex-shrink-0" />
-                                    <h4 className="text-[15px] font-black text-slate-800">OS 수준 헬스 커넥트 연동</h4>
+                                    <h4 className="text-[15px] font-black text-slate-800">{t('catch_notes.sec_core_4_title')}</h4>
                                 </div>
                                 <div className="border-t border-indigo-400/40 pt-2">
                                     <p className="text-slate-500 text-xs leading-relaxed font-medium">
-                                        걸음 수나 수면 등 민감 건강 지표를 동기화할 때 안드로이드 헬스 커넥트 샌드박스를 준수, 최소의 읽기 전용 권한만 기기 내 연산에 사용합니다.
+                                        {t('catch_notes.sec_core_4_desc')}
                                     </p>
                                 </div>
                             </div>
@@ -651,11 +643,11 @@ export const CatchNotesPage: React.FC = () => {
                             <div data-anim="fade-right" data-delay="300" className="absolute right-[5%] bottom-[10%] w-[290px] text-left space-y-2">
                                 <div className="flex items-center gap-2 mb-1">
                                     <span className="inline-block w-2 h-2 rounded-full bg-amber-500 flex-shrink-0" />
-                                    <h4 className="text-[15px] font-black text-slate-800">Firebase 독립 보안 규칙</h4>
+                                    <h4 className="text-[15px] font-black text-slate-800">{t('catch_notes.sec_core_5_title')}</h4>
                                 </div>
                                 <div className="border-t border-amber-400/40 pt-2">
                                     <p className="text-slate-500 text-xs leading-relaxed font-medium">
-                                        엄격한 서버 사이드 보안 규칙(Security Rules)을 기반으로 로그인 사용자(UID)가 본인의 데이터 공간에만 접근 가능하도록 실시간 필터링합니다.
+                                        {t('catch_notes.sec_core_5_desc')}
                                     </p>
                                 </div>
                             </div>
@@ -678,7 +670,7 @@ export const CatchNotesPage: React.FC = () => {
                     {/* Top badge */}
                     <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-semibold text-white/80">
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        지금 무료로 시작하세요
+                        {t('catch_notes.cta_badge')}
                     </div>
 
                     {/* Heading */}
@@ -688,7 +680,7 @@ export const CatchNotesPage: React.FC = () => {
 
                     {/* Sub text */}
                     <p className="text-lg text-white/50 font-medium max-w-xl mx-auto leading-relaxed">
-                        캐치노트와 함께 매일의 기록을 더 스마트하게.
+                        {t('catch_notes.cta_sub')}
                     </p>
 
                     {/* CTA Button */}

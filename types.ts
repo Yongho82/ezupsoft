@@ -29,4 +29,4 @@ export interface User {
 
 export type ToolCategory = 'all' | 'dev' | 'design' | 'productivity';
 
-export type Language = 'en' | 'ko' | 'ja' | 'zh' | 'es' | 'fr' | 'de';
+export type Language = 'en' | 'ko' | 'ja' | 'zh' | 'zh-TW' | 'es' | 'fr' | 'de';

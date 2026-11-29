@@ -9,9 +9,10 @@ interface LegalModalProps {
 }
 
 export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const titleKey = type === 'privacy' ? 'legal.privacy_title' : 'legal.terms_title';
   const contentKey = type === 'privacy' ? 'legal.privacy_content' : 'legal.terms_content';
+  const policyLang = language === 'zh' ? 'zh-CN' : language;
 
   // Prevent body scroll when modal is open
   useEffect(() => {
@@ -35,10 +36,17 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         </div>
         
         <div className="flex-1 p-8 overflow-y-auto custom-scrollbar">
-                        <div 
-                            className="text-slate-600 leading-relaxed text-sm md:text-base prose prose-slate max-w-none prose-headings:text-slate-900 prose-strong:text-slate-900"
-                            dangerouslySetInnerHTML={{ __html: t(contentKey) }}
-                        />
+          <div className="prose prose-slate max-w-none">
+            <div
+              className="text-slate-600 leading-relaxed text-sm md:text-base prose prose-slate max-w-none prose-headings:text-slate-900 prose-strong:text-slate-900"
+              dangerouslySetInnerHTML={{ __html: t(contentKey) }}
+            />
+            <div className="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 flex flex-wrap gap-4">
+              <span>Catch Notes (BK Soft Inc.) · dev@bksw.co.kr</span>
+              <a href={`/catchnotes/privacy.html?lang=${policyLang}`} className="text-[#6C5CE7] font-semibold hover:underline">Catch Notes Privacy</a>
+              <a href={`/catchnotes/terms.html?lang=${policyLang}`} className="text-[#6C5CE7] font-semibold hover:underline">Catch Notes Terms &amp; Refund</a>
+            </div>
+          </div>
         </div>
 
         <div className="p-6 border-t border-slate-100 bg-slate-50 flex justify-end">

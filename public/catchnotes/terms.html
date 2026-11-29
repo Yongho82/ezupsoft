@@ -1,252 +1,278 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>캐치노트 이용약관 | CatchNotes Terms of Service</title>
-    <style>
-        :root {
-            --primary-color: #4a90e2;
-            --text-color: #333;
-            --bg-color: #f9f9f9;
-            --container-bg: #fff;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--container-bg);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
-        h1 {
-            color: var(--primary-color);
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-            margin-top: 0;
-        }
-        h2 {
-            font-size: 1.5em;
-            margin-top: 30px;
-            color: #444;
-            border-left: 4px solid var(--primary-color);
-            padding-left: 15px;
-        }
-        h3 {
-            font-size: 1.2em;
-            margin-top: 25px;
-            color: #555;
-        }
-        p, li {
-            font-size: 1em;
-            margin-bottom: 10px;
-        }
-        .version-switcher {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .btn {
-            background: #eee;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9em;
-            transition: all 0.2s;
-        }
-        .btn.active {
-            background: var(--primary-color);
-            color: white;
-        }
-        .footer {
-            margin-top: 40px;
-            font-size: 0.9em;
-            color: #888;
-            text-align: center;
-        }
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catch Notes (캐치노트) - Terms of Service & Refund Policy</title>
+  <meta name="description" content="Official Terms of Service and Refund Policy for Catch Notes (com.bksoft.catchnotes) in 8 languages. Operated by BK Soft Inc. (dev@bksw.co.kr)." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eef2ff;
+      --accent-text: #1e3a8a;
+      --chip-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans TC", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 16px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--text); text-decoration: none; }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    .navlinks a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .navlinks a.active { color: var(--accent-text); }
+    .langs {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
+    }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent-bg); color: var(--accent-text); border-color: #c7d2fe;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 28px 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.3; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    h2 { font-size: 16.5px; margin: 22px 0 8px; color: var(--text); }
+    p, li { font-size: 14.5px; color: #334155; }
+    ul { padding-left: 20px; margin: 8px 0 12px; }
+    .contact-box {
+      margin-top: 24px; padding: 16px; border-radius: 14px; background: var(--chip-bg);
+      font-size: 14px;
+    }
+    a.mail { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+  </style>
 </head>
 <body>
-
-<div class="container">
-    <div class="version-switcher">
-        <button class="btn active" onclick="showLang('ko')">한국어</button>
-        <button class="btn" onclick="showLang('en')">English</button>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="https://ezupsoft.com/">Catch Notes · EZUP</a>
+      <nav class="navlinks">
+        <a href="./privacy.html" id="nav-privacy">Privacy Policy</a>
+        <a class="active" href="./terms.html" id="nav-terms">Terms &amp; Refund Policy</a>
+        <a href="https://ezupsoft.com/contact" id="nav-contact">Contact</a>
+      </nav>
     </div>
 
-    <div id="lang-ko">
-        <h1>캐치노트(CatchNotes) 이용약관</h1>
-        <p>본 약관은 <strong>BKSoft</strong>(이하 "회사")가 제공하는 <strong>캐치노트(CatchNotes)</strong> 모바일 애플리케이션 및 관련 서비스(이하 "서비스")를 이용함에 있어, 회사와 이용자(이하 "회원") 간의 권리, 의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다.</p>
-
-        <h3>제1조 (서비스의 내용 및 제공)</h3>
-        <ol>
-            <li>회사는 회원에게 다음과 같은 디지털 기반의 노트 및 생산성 관리 도구를 제공합니다.
-                <ul>
-                    <li>리치 텍스트 기반의 노트 작성, 편집 및 보관 기능</li>
-                    <li>초단위 기록 및 AI 기반의 스마트 질문/응답 비서 기능</li>
-                    <li>할 일(Todo) 및 루틴(Routine) 관리 서비스</li>
-                    <li>기기간 데이터 동기화 및 클라우드 백업 서비스 (구독 회원 전용)</li>
-                    <li>기타 회사가 개발하여 제공하는 모든 추가 기능</li>
-                </ul>
-            </li>
-            <li>회사는 서비스의 품질 향상을 위해 본 서비스의 내용을 기술적/운영상 필요에 따라 사전 공지 후 변경할 수 있습니다.</li>
-        </ol>
-
-        <h3>제2조 (유료 결제 및 구독 서비스)</h3>
-        <ol>
-            <li>회원은 프리미엄 기능을 이용하기 위해 인앱 결제(In-App Purchase)를 통한 유료 구독 서비스를 이용할 수 있습니다.</li>
-            <li><strong>결제의 주체</strong>: 모든 유료 결제 및 구독 처리는 <strong>Apple App Store</strong> 또는 <strong>Google Play Store</strong>(이하 "스토어")의 결제 시스템을 통해 이루어집니다.</li>
-            <li><strong>자동 갱신</strong>: 자동 갱신형 구독 상품은 현재 구독 기간이 끝나기 최소 24시간 전에 사용자의 스토어 계정 설정에서 해지하지 않으면 동일한 기간으로 자동으로 갱신 및 결제됩니다.</li>
-            <li><strong>환불 정책</strong>:
-                <ul>
-                    <li><strong>모든 환불 요청 및 결제 취소는 각 스토어(Apple/Google)의 정책에 따라 해당 스토어의 고객센터를 통해서만 가능합니다.</strong></li>
-                    <li>회사는 스토어의 결제 시스템을 위탁 이용할 뿐, 결제 대금을 직접 수령하거나 환불을 직접 처리하지 않습니다.</li>
-                </ul>
-            </li>
-            <li>유료 서비스의 요금 및 혜택 내용은 앱 내 결제 화면에 명시된 바에 따릅니다.</li>
-        </ol>
-
-        <h3>제3조 (사용자 콘텐츠의 권리와 책임)</h3>
-        <ol>
-            <li>사용자가 서비스 내에 작성 또는 첨부한 모든 텍스트, 이미지, 오디오 등(이하 "사용자 콘텐츠")에 대한 저작권 및 소유권은 <strong>작성한 사용자 본인</strong>에게 있습니다.</li>
-            <li>회사는 원칙적으로 사용자의 콘텐츠를 열람하거나 제3자에게 제공하지 않으며, 사용자가 동의한 동기화 목적 외에는 사용되지 않습니다.</li>
-            <li>사용자는 본인이 작성한 콘텐츠가 타인의 권리를 침해하거나 법령에 위반되지 않도록 관리할 책임이 있습니다.</li>
-        </ol>
-
-        <h3>제4조 (데이터 백업 및 면책)</h3>
-        <ol>
-            <li><strong>백업의 책임</strong>: 사용자는 서비스 내에 기록된 본인의 데이터에 대해 Google Drive 동기화 등을 통해 백업을 유지할 일차적인 책임이 있습니다.</li>
-            <li><strong>면책 조항</strong>: 회사는 다음 각 호의 사유로 인하여 서비스 제공이 중단되거나 데이터가 손실된 경우 책임을 지지 않습니다.
-                <ul>
-                    <li>천재지변 또는 이에 준하는 불가항력적 상태인 경우</li>
-                    <li>사용자의 귀책사유로 서비스 이용에 장애가 발생하거나 데이터가 삭제된 경우</li>
-                    <li>스토어 또는 클라우드 서버(Google Drive 등)의 일시적 장애나 점검 등으로 인한 경우</li>
-                </ul>
-            </li>
-        </ol>
-
-        <h3>제5조 (이용 제한 및 서비스 종료)</h3>
-        <ol>
-            <li>회사는 사용자가 다음 각 호에 해당하는 경우 사전 통지 없이 서비스 이용을 제한하거나 회원 자격을 상실시킬 수 있습니다.
-                <ul>
-                    <li>타인의 정보를 도용하거나 허위 사실을 기재한 경우</li>
-                    <li>서비스 시스템을 비정상적인 방법으로 공격하거나 운영을 방해하는 경우</li>
-                    <li>법령 또는 본 약관을 위반하는 부정 이용 행위</li>
-                </ul>
-            </li>
-            <li>회사가 경영상의 이유로 서비스를 종료하게 될 경우, 최소 30일 이전에 앱 내 공지사항을 통해 고지하고 회원의 데이터 백업을 지원합니다.</li>
-        </ol>
-
-        <h3>제6조 (준거법 및 재판관할)</h3>
-        <ol>
-            <li>회사와 회원 간에 발생한 분쟁에 대하여는 대한민국 법을 준거법으로 합니다.</li>
-            <li>서비스 이용과 관련하여 발생한 분쟁의 소송은 회사의 본점 소재지를 관할하는 법원을 전속 관할 법원으로 합니다.</li>
-        </ol>
-
-        <div class="footer">
-            공고 일자: 2024년 4월 2일 | 시행 일자: 2024년 4월 2일
-        </div>
+    <div class="langs" id="lang-bar">
+      <button class="lang-btn" data-lang="ko">한국어</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="ja">日本語</button>
+      <button class="lang-btn" data-lang="zh-TW">繁體中文 (台灣)</button>
+      <button class="lang-btn" data-lang="zh-CN">简体中文</button>
+      <button class="lang-btn" data-lang="es">Español</button>
+      <button class="lang-btn" data-lang="fr">Français</button>
+      <button class="lang-btn" data-lang="de">Deutsch</button>
     </div>
 
-    <div id="lang-en" style="display:none;">
-        <h1>Catch Notes Terms of Service</h1>
-        <p>This agreement is intended to stipulate the rights, obligations, and responsibilities between <strong>BKSoft</strong> (hereinafter referring to as "the Company") and the user (hereinafter referring to as "Member") regarding the use of the <strong>Catch Notes (CatchNotes)</strong> mobile application and related services (hereinafter referring to as "Service").</p>
+    <main class="card" id="terms-root">
+      <!-- Static SEO / crawler default content -->
+      <h1>Catch Notes Terms of Service &amp; Refund Policy (이용약관 및 환불규정)</h1>
+      <div class="meta">App: Catch Notes (com.bksoft.catchnotes) · Operator: BK Soft Inc. (EZUP) · Updated: 2026-11-29 · Contact: dev@bksw.co.kr</div>
+      <h2>1. Acceptance of Terms</h2>
+      <p>By using Catch Notes ("the App"), you agree to these Terms of Service provided by BK Soft Inc. ("we", "our").</p>
+      <h2>2. User Content &amp; Backups</h2>
+      <p>You retain full ownership of your notes, diaries, images, and schedules. Because data is stored primarily on your device, we recommend enabling optional Google Drive backup before uninstalling or switching devices.</p>
+      <h2>3. Subscriptions, Lifetime Access &amp; AI Credits</h2>
+      <p>Catch Notes offers auto-renewing subscriptions (Monthly/Annual), one-time Lifetime Premium access, and consumable AI Credits processed through Google Play Billing (or App Store / authorized desktop checkout).</p>
+      <h2>4. Auto-Renewal &amp; Cancellation</h2>
+      <p>Auto-renewing subscriptions renew automatically unless canceled at least 24 hours before the end of the current billing period via Google Play Store &gt; Payments &amp; subscriptions &gt; Subscriptions. Canceling stops future billing while keeping access until the end of the paid period.</p>
+      <h2>5. Refund Policy</h2>
+      <ul>
+        <li>Payments made on Google Play are subject to Google Play's refund rules. Within 48 hours of purchase, refunds can be requested directly in Google Play Order History.</li>
+        <li>Statutory consumer cancellation/withdrawal rights (such as 7 days in South Korea for unused digital goods or 14 days in the EEA/UK where applicable before digital fulfillment begins) are respected.</li>
+        <li>Once AI Credits or digital benefits have been consumed, or a subscription period has been actively used beyond the statutory cooling-off window, partial/pro-rata refunds are generally not available except in cases of verified technical defect or duplicate billing.</li>
+        <li>For billing support or refund inquiries, contact <a class="mail" href="mailto:dev@bksw.co.kr">dev@bksw.co.kr</a> with your Order ID (GPA.xxxx).</li>
+      </ul>
+    </main>
+  </div>
 
-        <h3>Article 1 (Content and Provision of Services)</h3>
-        <ol>
-            <li>The Company provides members with the following digital-based note and productivity management tools:
-                <ul>
-                    <li>Rich-text based note creation, editing, and storage features.</li>
-                    <li>AI-powered smart assistant services for questions and draft writing.</li>
-                    <li>Todo and Routine management services.</li>
-                    <li>Cloud synchronization and backup services (Exclusive to premium members).</li>
-                    <li>Other additional features developed and provided by the Company.</li>
-                </ul>
-            </li>
-            <li>The Company may change the contents of the Service for technical or operational needs to improve quality, in which case the changes will be announced in advance through in-app notices.</li>
-        </ol>
+  <script>
+    const TERMS_I18N = {
+      ko: {
+        navPrivacy: "개인정보처리방침",
+        navTerms: "이용약관 및 환불규정",
+        navContact: "문의하기",
+        title: "캐치노트(Catch Notes) 이용약관 및 환불규정",
+        meta: "대상 앱: 캐치노트 (com.bksoft.catchnotes) · 운영사: BK Soft Inc. (EZUP) · 시행일: 2026-11-29 · 문의: dev@bksw.co.kr",
+        sections: [
+          ["1. 목적 및 약관의 효력", "본 약관은 BK Soft Inc.(이하 '회사')가 제공하는 캐치노트 모바일/데스크톱 애플리케이션(이하 '서비스')의 이용 조건, 유료 구독 및 환불 규정을 정합니다."],
+          ["2. 콘텐츠 소유권 및 백업 책임", "이용자가 서비스 내에 작성한 다이어리, 메모, 사진, 일정 등 모든 콘텐츠의 권리는 이용자에게 있습니다. 캐치노트는 로컬 저장 방식을 기본으로 하므로 기기 변경·앱 삭제 전 설정 내 Google Drive 백업을 권장합니다."],
+          ["3. 유료 서비스(구독 · 평생 소장 · AI 크레딧)", "① 정기 구독(월간/연간): Google Play 스토어를 통해 결제되며, 무료 체험이나 할인 기간 종료 후 만료 24시간 전까지 해지하지 않으면 동일 조건으로 자동 갱신됩니다.\n② 해지 방법: Google Play 스토어 > 결제 및 정기 결제 > 정기 결제에서 언제든 해지할 수 있으며, 해지 후에도 남은 이용 기간 동안 프리미엄 혜택을 유지합니다.\n③ 평생 소장권(일회성) 및 AI 크레딧(소모성): 앱 버전이 서비스되는 동안 영구 권한 또는 AI 기능 사용 포인트로 제공됩니다."],
+          ["4. 청약철회 및 환불 규정", "① Google Play 결제 건은 Google Play 환불 정책의 우선 적용을 받으며, 구매 후 48시간 이내에는 Google Play 주문 내역에서 직접 환불을 신청할 수 있습니다.\n② 전자상거래법에 따라 구매일로부터 7일 이내에 AI 크레딧 또는 유료 콘텐츠를 전혀 사용하지 않은 경우 전액 환불(청약철회)이 가능합니다.\n③ 이미 사용한 AI 크레딧, 디지털 스티커/서식지 해금 또는 사용 기간이 경과한 구독 상품에 대해서는 회사의 중대한 장애나 중복 결제 등 귀책사유가 없는 한 환불이 제한될 수 있습니다.\n④ 중복 결제, 결제 오류 및 환불 문의는 주문번호(GPA.xxxx)와 함께 dev@bksw.co.kr로 보내주시면 신속히 확인·처리해 드립니다."],
+          ["5. 면책 및 준거법", "회사는 천재지변, 스토어 시스템 점검, 이용자 기기 손실(미백업)으로 인한 데이터 유실에 대해 고의·중과실이 없는 한 책임을 지지 않으며, 본 약관은 대한민국 법령을 기준으로 합니다(단, 해외 거주 이용자의 강행 소비자 보호 규정은 우선 존중합니다)."]
+        ]
+      },
+      en: {
+        navPrivacy: "Privacy Policy",
+        navTerms: "Terms & Refund Policy",
+        navContact: "Contact",
+        title: "Catch Notes Terms of Service & Refund Policy",
+        meta: "App: Catch Notes (com.bksoft.catchnotes) · Operator: BK Soft Inc. (EZUP) · Effective: 2026-11-29 · Contact: dev@bksw.co.kr",
+        sections: [
+          ["1. Acceptance of Terms", "By downloading or using Catch Notes ('the App'), you agree to these Terms of Service provided by BK Soft Inc. ('we', 'our')."],
+          ["2. User Content & Backups", "You retain full ownership of all notes, diaries, images, and schedules you create. Since data is primarily stored locally on your device, please enable optional Google Drive Backup before uninstalling or switching devices."],
+          ["3. Subscriptions, Lifetime & AI Credits", "• Auto-Renewing Subscriptions (Monthly/Annual): Billed via Google Play. Subscriptions automatically renew unless canceled at least 24 hours before the end of the current period via Google Play Store > Payments & subscriptions > Subscriptions.\n• Free Trials / Introductory Offers: Unused trial portions are forfeited when purchasing a subscription. Canceling stops future charges while keeping access through the active period.\n• Lifetime Access & AI Credits: One-time Lifetime Premium unlocks premium features; AI Credits are consumable in-app balances."],
+          ["4. Refund Policy", "• Google Play purchases follow Google Play's refund policy. Within 48 hours of purchase, you can request a refund directly via Google Play Order History.\n• Mandatory statutory consumer rights (such as 7-day withdrawal for unused digital items in South Korea or applicable EU/UK 14-day statutory rights prior to digital consumption) are respected.\n• Once AI Credits are consumed or digital items are unlocked/used, refunds are generally unavailable unless caused by a verified technical defect or duplicate charge.\n• For refund assistance or duplicate billing, email dev@bksw.co.kr with your Google Play Order ID (GPA.xxxx)."],
+          ["5. Disclaimer & Contact", "Services are provided 'as is' to the extent permitted by law. Contact: BK Soft Inc. (EZUP) · dev@bksw.co.kr"]
+        ]
+      },
+      ja: {
+        navPrivacy: "プライバシーポリシー",
+        navTerms: "利用規約・返金ポリシー",
+        navContact: "お問い合わせ",
+        title: "Catch Notes（キャッチノート）利用規約および返金ポリシー",
+        meta: "アプリ: Catch Notes (com.bksoft.catchnotes) · 運営: BK Soft Inc. (EZUP) · 改定日: 2026-11-29 · 連絡先: dev@bksw.co.kr",
+        sections: [
+          ["1. 本規約への同意", "本規約は、BK Soft Inc.（以下「当社」）が提供するCatch Notesの利用条件および返金基準を定めるものです。"],
+          ["2. データ所有権とバックアップ", "作成した日記・メモ・画像の権利はユーザーに帰属します。データは端末内保存が基本のため、機種変更や削除前にGoogleドライブバックアップのご利用を推奨します。"],
+          ["3. 有料サブスクリプション・買い切り・AIクレジット", "• 自動更新サブスクリプション（月額・年額）: 期間終了の24時間前までにGoogle Playストアの「お支払いと定期購入」から解約しない限り自動更新されます。\n• 無料トライアル・初回割引期間中に解約した場合も、期間終了まで利用可能です。"],
+          ["4. 返金ポリシー", "• Google Playでの購入はGoogle Playの返金ポリシーが適用されます（購入後48時間以内はGoogle Play購入履歴から返金申請が可能です）。\n• 消費済みのAIクレジットやアンロック済みデジタルアイテムは、重複課金やシステム障害を除き原則返金対象外となります。\n• 決済トラブルや返金のご相談は注文番号（GPA.xxxx）を添えて dev@bksw.co.kr までご連絡ください。"],
+          ["5. お問い合わせ", "BK Soft Inc. (EZUP) · dev@bksw.co.kr"]
+        ]
+      },
+      "zh-TW": {
+        navPrivacy: "隱私權政策",
+        navTerms: "服務條款與退款規定",
+        navContact: "聯絡我們",
+        title: "Catch Notes 服務條款與退款規定",
+        meta: "應用程式: Catch Notes (com.bksoft.catchnotes) · 營運方: BK Soft Inc. (EZUP) · 生效日: 2026-11-29 · 聯絡信箱: dev@bksw.co.kr",
+        sections: [
+          ["1. 條款同意", "使用 BK Soft Inc. 提供的 Catch Notes 應用程式，即表示您同意本服務條款與退款規定。"],
+          ["2. 資料所有權與備份", "您所建立的所有日記、筆記與照片皆歸您所有。由於資料預設儲存於裝置本機，建議於更換裝置或解除安裝前開啟 Google 雲端硬碟備份。"],
+          ["3. 付費訂閱、終身版與 AI 點數", "• 自動續訂方案（月訂／年訂）：透過 Google Play 付款。若未於當期結束前至少 24 小時在 Google Play「付款與訂閱」取消，將自動續訂。\n• 取消訂閱後仍可使用至當期結束，不影響已付費期間之權益。"],
+          ["4. 退款規定", "• 透過 Google Play 進行之交易適用 Google Play 官方退款政策；購買後 48 小時內可直接於 Google Play 訂單紀錄申請退款。\n• 我們依法尊重各地區消費者保護法規定。惟若 AI 點數或數位內容一經消耗／解鎖使用，除重複扣款或經確認之系統異常外，恕不辦理退款。\n• 帳務或重複扣款問題請附訂單編號（GPA.xxxx）來信至 dev@bksw.co.kr。"],
+          ["5. 聯絡資訊", "BK Soft Inc. (EZUP) · dev@bksw.co.kr"]
+        ]
+      },
+      "zh-CN": {
+        navPrivacy: "隐私政策",
+        navTerms: "服务条款与退款政策",
+        navContact: "联系我们",
+        title: "Catch Notes 服务条款与退款政策",
+        meta: "应用: Catch Notes (com.bksoft.catchnotes) · 运营方: BK Soft Inc. (EZUP) · 更新日期: 2026-11-29 · 联系邮箱: dev@bksw.co.kr",
+        sections: [
+          ["1. 条款接受", "使用 BK Soft Inc. 提供的 Catch Notes 即表示您同意本服务条款及退款政策。"],
+          ["2. 内容所有权与备份", "您的日记、笔记与图片归您所有。因数据默认保存在设备本地，卸载或换机前建议开启 Google 云端硬盘备份。"],
+          ["3. 订阅、终身买断与 AI 点数", "月度/年度订阅通过 Google Play 自动续费，您可随时在 Google Play「付款和订阅」中于到期前至少 24 小时取消。"],
+          ["4. 退款政策", "• Google Play 购买适用 Google Play 退款规则（购买 48 小时内可在订单记录中直接申请）。\n• 已消耗的 AI 点数或已使用的数字权益，除重复扣款或技术故障外通常不支持退款。\n• 账单咨询请附订单号（GPA.xxxx）发送邮件至 dev@bksw.co.kr。"],
+          ["5. 联系方式", "BK Soft Inc. (EZUP) · dev@bksw.co.kr"]
+        ]
+      },
+      es: {
+        navPrivacy: "Política de Privacidad",
+        navTerms: "Términos y Reembolsos",
+        navContact: "Contacto",
+        title: "Términos de Servicio y Reembolsos de Catch Notes",
+        meta: "App: Catch Notes (com.bksoft.catchnotes) · Operador: BK Soft Inc. (EZUP) · Vigente: 2026-11-29 · Contacto: dev@bksw.co.kr",
+        sections: [
+          ["1. Aceptación", "Al utilizar Catch Notes, aceptas estos Términos de Servicio de BK Soft Inc."],
+          ["2. Contenido y Copias de Seguridad", "Conservas todos los derechos sobre tus notas y diarios. Recomendamos activar la copia de seguridad en Google Drive antes de desinstalar la app."],
+          ["3. Suscripciones, Licencia Vitalicia y Créditos", "Las suscripciones mensuales/anuales se renuevan automáticamente salvo cancelación al menos 24 horas antes del vencimiento en Google Play > Pagos y suscripciones."],
+          ["4. Política de Reembolsos", "• Los pagos en Google Play se rigen por las normas de Google Play (solicitud directa dentro de las 48 horas desde el historial de pedidos).\n• Respetamos los derechos legales del consumidor aplicables (incluyendo el derecho de desistimiento de 14 días en la UE antes del consumo digital).\n• Una vez consumidos los créditos IA o desbloqueado contenido digital, no proceden reembolsos salvo fallo técnico o cobro duplicado.\n• Consultas de facturación: escribe a dev@bksw.co.kr con tu ID de pedido (GPA.xxxx)."],
+          ["5. Contacto", "BK Soft Inc. (EZUP) · dev@bksw.co.kr"]
+        ]
+      },
+      fr: {
+        navPrivacy: "Confidentialité",
+        navTerms: "Conditions & Remboursements",
+        navContact: "Contact",
+        title: "Conditions d'utilisation et remboursement – Catch Notes",
+        meta: "Application : Catch Notes (com.bksoft.catchnotes) · Éditeur : BK Soft Inc. (EZUP) · Date : 2026-11-29 · Contact : dev@bksw.co.kr",
+        sections: [
+          ["1. Acceptation des conditions", "En utilisant Catch Notes, vous acceptez les présentes conditions de BK Soft Inc."],
+          ["2. Vos contenus & sauvegardes", "Vous restez propriétaire de toutes vos notes et photos. Activez la sauvegarde Google Drive avant de désinstaller l'application."],
+          ["3. Abonnements, Accès à vie & Crédits IA", "Les abonnements mensuels/annuels sont gérés par Google Play et renouvelés automatiquement sauf annulation au moins 24h avant l'échéance dans Google Play > Paiements et abonnements."],
+          ["4. Politique de remboursement", "• Les achats Google Play suivent la politique de remboursement de Google Play (demande directe sous 48h via l'historique des commandes).\n• Les droits légaux applicables (dont le droit de rétractation de 14 jours dans l'UE avant fourniture/consommation immédiate du contenu numérique) sont respectés.\n• Les crédits IA déjà utilisés ne sont pas remboursables sauf dysfonctionnement avéré ou double facturation.\n• Assistance facturation : dev@bksw.co.kr avec votre numéro de commande (GPA.xxxx)."],
+          ["5. Contact", "BK Soft Inc. (EZUP) · dev@bksw.co.kr"]
+        ]
+      },
+      de: {
+        navPrivacy: "Datenschutz",
+        navTerms: "AGB & Erstattung",
+        navContact: "Kontakt",
+        title: "Nutzungsbedingungen & Erstattungsrichtlinie – Catch Notes",
+        meta: "App: Catch Notes (com.bksoft.catchnotes) · Anbieter: BK Soft Inc. (EZUP) · Stand: 2026-11-29 · Kontakt: dev@bksw.co.kr",
+        sections: [
+          ["1. Geltungsbereich", "Mit der Nutzung von Catch Notes akzeptieren Sie diese Nutzungsbedingungen von BK Soft Inc."],
+          ["2. Ihre Inhalte & Backups", "Alle Rechte an Ihren Notizen und Bildern bleiben bei Ihnen. Bitte nutzen Sie das optionale Google Drive Backup vor einer Deinstallation."],
+          ["3. Abonnements, Lifetime-Zugang & KI-Guthaben", "Monats- und Jahresabos verlängern sich automatisch, sofern sie nicht mindestens 24 Stunden vor Ablauf im Google Play Store unter Zahlungen & Abos gekündigt werden."],
+          ["4. Widerruf & Erstattungsrichtlinie", "• Käufe über Google Play unterliegen den Google-Play-Erstattungsregeln (innerhalb von 48 Stunden direkt im Bestellverlauf beantragbar).\n• Gesetzliche Verbraucherrechte (einschließlich des EU-14-Tage-Widerrufsrechts vor Beginn/Verbrauch digitaler Inhalte) bleiben unberührt.\n• Bereits verbrauchte KI-Credits sind außer bei technischen Mängeln oder Doppelabbuchungen von einer Erstattung ausgeschlossen.\n• Fragen zur Abrechnung mit Bestellnummer (GPA.xxxx) bitte an dev@bksw.co.kr."],
+          ["5. Kontakt", "BK Soft Inc. (EZUP) · dev@bksw.co.kr"]
+        ]
+      }
+    };
 
-        <h3>Article 2 (Paid Payments and Subscription Services)</h3>
-        <ol>
-            <li>Members may use paid subscription services through In-App Purchases (IAP) to access premium features.</li>
-            <li><strong>Payment Processing</strong>: All paid payments and subscriptions are processed through the payment systems of the <strong>Apple App Store</strong> or <strong>Google Play Store</strong> (hereinafter referring to as "Store").</li>
-            <li><strong>Auto-Renewal</strong>: Auto-renewing subscription products will automatically renew and be charged for the same period unless canceled in the user’s store account settings at least 24 hours before the end of the current subscription period.</li>
-            <li><strong>Refund Policy</strong>:
-                <ul>
-                    <li><strong>All refund requests and payment cancellations must be processed directly through the respective Store's (Apple/Google) customer center in accordance with their policies.</strong></li>
-                    <li>The Company only utilizes the Store's payment system and does not directly receive payment or process refunds.</li>
-                </ul>
-            </li>
-            <li>Details of the fees and benefits for paid services are as specified on the in-app payment screen.</li>
-        </ol>
-
-        <h3>Article 3 (Rights and Responsibilities for User Content)</h3>
-        <ol>
-            <li>All copyrights and ownership rights to all text, images, and audio (hereinafter referring to as "User Content") created or attached by the user within the Service belong to the <strong>User who created them</strong>.</li>
-            <li>In principle, the Company does not view or provide user content to third parties, and it is not used for purposes other than synchronization as agreed upon by the user.</li>
-            <li>The user is responsible for managing their content so that it does not infringe on the rights of others or violate laws and regulations.</li>
-        </ol>
-
-        <h3>Article 4 (Data Backup and Disclaimer)</h3>
-        <ol>
-            <li><strong>Responsibility for Backup</strong>: Users have the primary responsibility to maintain backups of their own data recorded in the service through methods such as Google Drive synchronization.</li>
-            <li><strong>Disclaimer</strong>: The Company is not liable for any interruption in service or loss of data due to the following reasons:
-                <ul>
-                    <li>Natural disasters or equivalent force majeure.</li>
-                    <li>Failure in service or deletion of data due to the user's intent or negligence.</li>
-                    <li>Temporary failure or maintenance of the Store or cloud servers (e.g., Google Drive).</li>
-                </ul>
-            </li>
-        </ol>
-
-        <h3>Article 5 (Service Restrictions and Termination)</h3>
-        <ol>
-            <li>The Company may restrict the use of the service or terminate membership without prior notice if the user:
-                <ul>
-                    <li>Uses someone else's information or provides false information.</li>
-                    <li>Attacks the service system in an abnormal way or interferes with operations.</li>
-                    <li>Performs illegal or unauthorized use in violation of laws or these Terms.</li>
-                </ul>
-            </li>
-            <li>If the Company terminates the service for business reasons, it will notify users through in-app notices at least 30 days in advance and support data backup for members.</li>
-        </ol>
-
-        <h3>Article 6 (Governing Law and Jurisdiction)</h3>
-        <ol>
-            <li>Disputes between the Company and members shall be governed by the laws of the <strong>Republic of Korea</strong>.</li>
-            <li>Litigation regarding disputes arising from the use of the Service shall be subject to the exclusive jurisdiction of the court having jurisdiction over the location of the Company's headquarters.</li>
-        </ol>
-
-        <div class="footer">
-            Effective Date: April 2, 2024
-        </div>
-    </div>
-</div>
-
-<script>
-    function showLang(lang) {
-        document.getElementById('lang-ko').style.display = lang === 'ko' ? 'block' : 'none';
-        document.getElementById('lang-en').style.display = lang === 'en' ? 'block' : 'none';
-        
-        const btns = document.querySelectorAll('.btn');
-        btns[0].classList.toggle('active', lang === 'ko');
-        btns[1].classList.toggle('active', lang === 'en');
+    function resolveLang() {
+      const p = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("ezup_policy_lang") || navigator.language || "en";
+      const low = p.toLowerCase().replace("_", "-");
+      if (low.startsWith("zh-tw") || low.startsWith("zh-hk") || low.startsWith("zh-hant")) return "zh-TW";
+      if (low.startsWith("zh")) return "zh-CN";
+      const base = low.split("-")[0];
+      if (TERMS_I18N[base]) return base;
+      return "en";
     }
-</script>
 
+    function render(lang) {
+      const data = TERMS_I18N[lang] || TERMS_I18N.en;
+      localStorage.setItem("ezup_policy_lang", lang);
+      document.documentElement.lang = lang;
+      document.title = data.title;
+      document.getElementById("nav-privacy").textContent = data.navPrivacy;
+      document.getElementById("nav-terms").textContent = data.navTerms;
+      document.getElementById("nav-contact").textContent = data.navContact;
+      document.getElementById("nav-privacy").href = "./privacy.html?lang=" + encodeURIComponent(lang);
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      const root = document.getElementById("terms-root");
+      root.innerHTML = "";
+      const h1 = document.createElement("h1");
+      h1.textContent = data.title;
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = data.meta;
+      root.append(h1, meta);
+
+      data.sections.forEach(([heading, body]) => {
+        const h2 = document.createElement("h2");
+        h2.textContent = heading;
+        root.appendChild(h2);
+        body.split("\n").forEach((line) => {
+          const p = document.createElement("p");
+          p.textContent = line;
+          root.appendChild(p);
+        });
+      });
+
+      const box = document.createElement("div");
+      box.className = "contact-box";
+      box.innerHTML = 'Contact: <a class="mail" href="mailto:dev@bksw.co.kr">dev@bksw.co.kr</a> · <a class="mail" href="./privacy.html?lang=' + encodeURIComponent(lang) + '">' + data.navPrivacy + '</a>';
+      root.appendChild(box);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => render(btn.dataset.lang));
+    });
+    render(resolveLang());
+  </script>
 </body>
 </html>
